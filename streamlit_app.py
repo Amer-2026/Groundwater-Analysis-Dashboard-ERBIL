@@ -2047,7 +2047,7 @@ def main():
                 )
                 add_colormap(m, vis_params, selected_map_layer)
 
-                    if st.session_state.get("search_pending"):
+                if st.session_state.get("search_pending"):
                         folium.Marker(
                             location=[
                                 st.session_state.get("search_lat"),
