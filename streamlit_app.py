@@ -2062,14 +2062,14 @@ def main():
                 st.session_state["search_pending"] = False
                 folium.LayerControl().add_to(m)
 
-                    map_data = st_folium(
-                        m,
-                        width=None,
-                        height=850,
-                        returned_objects=["all_drawings"],
-                    )
+                map_data = st_folium(
+                    m,
+                    width=None,
+                    height=850,
+                    returned_objects=["all_drawings"],
+                )
 
-                    drawings = map_data.get("all_drawings") or []
+                drawings = map_data.get("all_drawings") or []
                     latest = None
                     for d in reversed(drawings):
                         geom = (d or {}).get("geometry") or {}
