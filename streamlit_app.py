@@ -2070,12 +2070,12 @@ def main():
                 )
 
                 drawings = map_data.get("all_drawings") or []
-                    latest = None
-                    for d in reversed(drawings):
-                        geom = (d or {}).get("geometry") or {}
-                        if geom.get("type") in ("Point", "LineString", "Polygon"):
-                            latest = d
-                            break
+                latest = None
+                for d in reversed(drawings):
+                    geom = (d or {}).get("geometry") or {}
+                    if geom.get("type") in ("Point", "LineString", "Polygon"):
+                        latest = d
+                        break
 
                     if latest:
                         geom = latest["geometry"]
