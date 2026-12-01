@@ -2063,46 +2063,45 @@ def main():
                     ee_image = ee.Image(selected_asset)
 
                     opacity = st.session_state.get("opacity", 0.7)
-                vis_params = get_vis_params(selected_map_layer, selected_asset)
-                vis_params["opacity"] = opacity
+                    vis_params = get_vis_params(selected_map_layer, selected_asset)
+                    vis_params["opacity"] = opacity
 
-                add_ee_layer(
-                    m,
-                    ee_image,
-                    vis_params,
-                    f"{t(selected_map_layer)} {t('layer')}",
-                )
-                add_colormap(m, vis_params, selected_map_layer)
+                    add_ee_layer(
+                        m,
+                        ee_image,
+                        vis_params,
+                        f"{t(selected_map_layer)} {t('layer')}",
+                    )
+                    add_colormap(m, vis_params, selected_map_layer)
 
-                if st.session_state.get("search_pending"):
-                    folium.Marker(
-                        location=[
-                            st.session_state.get("search_lat"),
-                            st.session_state.get("search_lng"),
-                        ],
-                        popup=f"Searched: {st.session_state.get('search_lat'):.5f}, {st.session_state.get('search_lng'):.5f}",
-                        tooltip="Searched location",
-                        icon=folium.Icon(color="red", icon="map-marker", prefix="fa"),
-                    ).add_to(m)
-                
-                # <--- This line MUST align perfectly with the 'if' above
-                st.session_state["search_pending"] = False
-                folium.LayerControl().add_to(m)
+                    if st.session_state.get("search_pending"):
+                        folium.Marker(
+                            location=[
+                                st.session_state.get("search_lat"),
+                                st.session_state.get("search_lng"),
+                            ],
+                            popup=f"Searched: {st.session_state.get('search_lat'):.5f}, {st.session_state.get('search_lng'):.5f}",
+                            tooltip="Searched location",
+                            icon=folium.Icon(color="red", icon="map-marker", prefix="fa"),
+                        ).add_to(m)
+                    
+                    st.session_state["search_pending"] = False
+                    folium.LayerControl().add_to(m)
 
-                map_data = st_folium(
-                    m,
-                    width=None,
-                    height=850,
-                    returned_objects=["all_drawings"],
-                )
+                    map_data = st_folium(
+                        m,
+                        width=None,
+                        height=850,
+                        returned_objects=["all_drawings"],
+                    )
 
-                drawings = map_data.get("all_drawings") or []
-                latest = None
-                for d in reversed(drawings):
-                    geom = (d or {}).get("geometry") or {}
-                    if geom.get("type") in ("Point", "LineString", "Polygon"):
-                        latest = d
-                        break
+                    drawings = map_data.get("all_drawings") or []
+                    latest = None
+                    for d in reversed(drawings):
+                        geom = (d or {}).get("geometry") or {}
+                        if geom.get("type") in ("Point", "LineString", "Polygon"):
+                            latest = d
+                            break
 
                     if latest:
                         geom = latest["geometry"]
