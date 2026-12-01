@@ -1980,6 +1980,9 @@ def main():
                         with st.container(key="location_form_wrap"):
                             st.markdown("### 📍 Specify Location")
                             st.caption("Enter coordinates in Decimal Degrees (DD). Example: 36.19120, 44.00940")
+                            
+                            # NOTE: Make sure your lat_val, lng_val, and OK/Cancel buttons are indented 
+                            # exactly here (32 spaces in) to stay inside the white form box!
 
                             col_lat, col_lng = st.columns(2)
                             with col_lat:
