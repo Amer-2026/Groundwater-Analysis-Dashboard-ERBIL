@@ -1919,15 +1919,35 @@ def main():
 
                 # ---- LEFT COLUMN: MAP ----
                 with map_col:
-                    _h_col1, _h_col2 = st.columns([5, 1.2])
+                    _h_col1, _h_col2, _h_col3 = st.columns([3.5, 1.5, 1.2])
                     
                     with _h_col1:
                         st.markdown(
                             f"<h3 style='margin:0; padding-top:4px;'>🗺️ {t('interactive_map')}</h3>",
                             unsafe_allow_html=True,
                         )
-                            
+
+                    available_layers = []
+                    if st.session_state.sel_abs != "Off":
+                        available_layers.append(st.session_state.sel_abs)
+                    if st.session_state.sel_rc != "Off":
+                        available_layers.append(st.session_state.sel_rc)
+                    if st.session_state.sel_ana != "Off":
+                        available_layers.append(st.session_state.sel_ana)
+                        
+                    if not available_layers:
+                        available_layers = ["abstraction_mm"]
+
                     with _h_col2:
+                        selected_map_layer = st.selectbox(
+                            "Map Display Layer",
+                            options=available_layers,
+                            format_func=lambda x: t(f"nav_{x}") if f"nav_{x}" in TRANSLATIONS["en"] else x,
+                            label_visibility="collapsed",
+                            key="map_layer_selector"
+                        )
+                            
+                    with _h_col3:
                         if st.button("📍 Specify Location", key="open_specify_location", use_container_width=True):
                             st.session_state.show_location_form = not st.session_state.get("show_location_form", False)
                             st.rerun()
@@ -1975,7 +1995,7 @@ def main():
                     selected_date = datetime.strptime(st.session_state.current_date, "%Y-%m")
                     selected_year_month = selected_date.strftime("%Y_%m")
 
-                    search_param = st.session_state.current_parameter
+                    search_param = selected_map_layer
 
                     if search_param == "recharge_mm":
                         search_param = "recharge"  
@@ -2016,16 +2036,11 @@ def main():
                     ee_image = ee.Image(selected_asset)
 
                     opacity = st.session_state.get("opacity", 0.7)
-                    vis_params = get_vis_params(st.session_state.current_parameter, selected_asset)
-                    vis_params["opacity"] = opacity
-
-                    add_ee_layer(
-                        m,
-                        ee_image,
-                        vis_params,
-                        f"{t(st.session_state.current_parameter)} {t('layer')}",
-                    )
-                    add_colormap(m, vis_params, st.session_state.current_parameter)
+vis_params = get_vis_params(selected_map_layer, selected_asset)
+# ...
+f"{t(selected_map_layer)} {t('layer')}",
+)
+add_colormap(m, vis_params, selected_map_layer)
 
                     if st.session_state.get("search_pending"):
                         folium.Marker(
