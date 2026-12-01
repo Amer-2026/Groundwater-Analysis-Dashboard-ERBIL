@@ -2036,11 +2036,16 @@ def main():
                     ee_image = ee.Image(selected_asset)
 
                     opacity = st.session_state.get("opacity", 0.7)
-vis_params = get_vis_params(selected_map_layer, selected_asset)
-# ...
-f"{t(selected_map_layer)} {t('layer')}",
-)
-add_colormap(m, vis_params, selected_map_layer)
+                vis_params = get_vis_params(selected_map_layer, selected_asset)
+                vis_params["opacity"] = opacity
+
+                add_ee_layer(
+                    m,
+                    ee_image,
+                    vis_params,
+                    f"{t(selected_map_layer)} {t('layer')}",
+                )
+                add_colormap(m, vis_params, selected_map_layer)
 
                     if st.session_state.get("search_pending"):
                         folium.Marker(
