@@ -2410,7 +2410,7 @@ def main():
             except Exception as e:
                 st.error(f"{t('error_map')}: {str(e)}")
                 st.error(traceback.format_exc())
-                    # ---- Related Resources ----
+    # ---- Related Resources ----
     st.markdown("---")
     st.markdown("### 🔗 Related Resources")
     
@@ -2432,7 +2432,7 @@ def main():
            🌍 FAO WaPOR Data Portal
         </a>
         
-        <a href="https://www.un-ihe.org/node/118" target="_blank" style="
+        <a href="https://www.un-ihe.org/" target="_blank" style="
             background-color: #1a0a2e; 
             color: #ffffff; 
             padding: 10px 20px; 
