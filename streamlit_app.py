@@ -1154,8 +1154,7 @@ def main():
             box-shadow: 0 0 24px rgba(232, 28, 255, 0.35) !important;
         }
         /* ===== Specify Location button — Dark Purple Theme ===== */
-        div[class*="st-key-open_specify_location"] button,
-        html body div[class*="st-key-open_specify_location"] button {
+        button[key="open_specify_location"] {
             background-color: #1a0a2e !important;
             background: #1a0a2e !important;
             color: #ffffff !important;
@@ -1171,12 +1170,9 @@ def main():
         }
 
         /* Force override for hover, focus, and active states */
-        div[class*="st-key-open_specify_location"] button:hover,
-        div[class*="st-key-open_specify_location"] button:focus,
-        div[class*="st-key-open_specify_location"] button:active,
-        html body div[class*="st-key-open_specify_location"] button:hover,
-        html body div[class*="st-key-open_specify_location"] button:focus,
-        html body div[class*="st-key-open_specify_location"] button:active {
+        button[key="open_specify_location"]:hover,
+        button[key="open_specify_location"]:focus,
+        button[key="open_specify_location"]:active {
             background-color: #1a0a2e !important; /* Keep it dark */
             background: #1a0a2e !important;
             color: #ffffff !important;
@@ -1185,10 +1181,9 @@ def main():
         }
 
         /* Strip any background colors Streamlit tries to apply to inner elements */
-        div[class*="st-key-open_specify_location"] button *,
-        div[class*="st-key-open_specify_location"] button:hover *,
-        div[class*="st-key-open_specify_location"] button:focus *,
-        html body div[class*="st-key-open_specify_location"] button * {
+        button[key="open_specify_location"] *,
+        button[key="open_specify_location"]:hover *,
+        button[key="open_specify_location"]:focus * {
             color: #ffffff !important;
             background-color: transparent !important;
             font-weight: 700 !important;
