@@ -1153,6 +1153,58 @@ def main():
             overflow: hidden !important;
             box-shadow: 0 0 24px rgba(232, 28, 255, 0.35) !important;
         }
+        /* ===== Specify Location button — Dark Purple Theme ===== */
+        div[class*="st-key-open_specify_location"] button,
+        div[class*="st-key-open_specify_location"] .stButton > button,
+        html body div[class*="st-key-open_specify_location"] button,
+        html body div[class*="st-key-open_specify_location"] .stButton > button,
+        html body button[key="open_specify_location"] {
+            background-color: #1a0a2e !important;
+            background: #1a0a2e !important;
+            color: #ffffff !important;
+            border: 1px solid #B429F9 !important;
+            border-radius: 8px !important;
+            font-weight: 700 !important;
+            padding: 0 !important;
+            min-height: 38px !important;
+            height: 38px !important;
+            font-size: 14px !important;
+            line-height: 38px !important;
+            box-shadow: none !important;
+            transform: none !important;
+            transition: all 0.3s ease !important;
+        }
+
+        /* Hover State */
+        div[class*="st-key-open_specify_location"] button:hover,
+        html body div[class*="st-key-open_specify_location"] button:hover,
+        html body button[key="open_specify_location"]:hover {
+            background-color: #2d1b4e !important;
+            background: #2d1b4e !important;
+            border-color: #e81cff !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 10px rgba(232, 28, 255, 0.4) !important;
+            transform: none !important;
+        }
+
+        /* Text color inside the button */
+        div[class*="st-key-open_specify_location"] button *,
+        html body div[class*="st-key-open_specify_location"] button * {
+            color: #ffffff !important;
+            background-color: transparent !important;
+            font-weight: 700 !important;
+            font-size: 14px !important;
+        }
+
+        /* Strip any inner element backgrounds Streamlit tries to apply */
+        div[data-testid="stButton"] button[key="open_specify_location"] *,
+        button[key="open_specify_location"] *,
+        button[key="open_specify_location"]:hover * {
+            color: #ffffff !important;
+            background-color: transparent !important;
+            font-weight: 700 !important;
+            font-size: 14px !important;
+        }
 
         /* Location Form */
         div[class*="st-key-location_form_wrap"] {
@@ -1408,9 +1460,8 @@ def main():
         div[data-testid="stSelectbox"]:has(input[aria-label="Map Display Layer"]) > div > div:hover {
             border-color: #e81cff !important;
         }
-                /* ===== Specify Location Button (Ultimate Override) ===== */
-        /* Target the button using its specific key attribute */
-        button[key="open_specify_location"] {
+        /* ===== NUCLEAR OPTION: Specify Location Button ===== */
+        div[data-testid="stButton"]:has(button[key="open_specify_location"]) button {
             background-color: #1a0a2e !important;
             background: #1a0a2e !important;
             color: #ffffff !important;
@@ -1426,65 +1477,23 @@ def main():
         }
 
         /* Hover, Focus, and Active states */
-        button[key="open_specify_location"]:hover,
-        button[key="open_specify_location"]:focus,
-        button[key="open_specify_location"]:active {
-            background-color: #1a0a2e !important; 
+        div[data-testid="stButton"]:has(button[key="open_specify_location"]) button:hover,
+        div[data-testid="stButton"]:has(button[key="open_specify_location"]) button:focus,
+        div[data-testid="stButton"]:has(button[key="open_specify_location"]) button:active {
+            background-color: #1a0a2e !important;
             background: #1a0a2e !important;
             color: #ffffff !important;
-            border-color: #e81cff !important; /* Neon pink border */
+            border-color: #e81cff !important;
             box-shadow: 0 0 10px rgba(232, 28, 255, 0.4) !important;
         }
 
-        /* Strip inner backgrounds and text colors */
-        button[key="open_specify_location"] *,
-        button[key="open_specify_location"]:hover *,
-        button[key="open_specify_location"]:focus *,
-        button[key="open_specify_location"]:active * {
+        /* Kill inner backgrounds */
+        div[data-testid="stButton"]:has(button[key="open_specify_location"]) button *,
+        div[data-testid="stButton"]:has(button[key="open_specify_location"]) button:hover * {
             color: #ffffff !important;
             background-color: transparent !important;
             font-weight: 700 !important;
             font-size: 14px !important;
-        }
-                /* ===== FINAL FIX FOR SPECIFY LOCATION BUTTON ===== */
-        /* This targets the container wrapper Streamlit creates for the key */
-        div.st-key-open_specify_location button {
-            background-color: #1a0a2e !important;
-            background-image: none !important;
-            border: 1px solid #B429F9 !important;
-            border-radius: 8px !important;
-            height: 38px !important;
-            min-height: 38px !important;
-            box-shadow: none !important;
-            transition: all 0.3s ease !important;
-        }
-
-        /* Force text to be white */
-        div.st-key-open_specify_location button p,
-        div.st-key-open_specify_location button div,
-        div.st-key-open_specify_location button span {
-            color: #ffffff !important;
-            font-weight: 700 !important;
-            font-size: 14px !important;
-            background-color: transparent !important;
-        }
-
-        /* HOVER STATE: Force dark background and Pink border */
-        div.st-key-open_specify_location button:hover,
-        div.st-key-open_specify_location button:focus,
-        div.st-key-open_specify_location button:active {
-            background-color: #1a0a2e !important;
-            background-image: none !important;
-            border-color: #e81cff !important; /* Neon pink */
-            box-shadow: 0 0 10px rgba(232, 28, 255, 0.4) !important;
-        }
-
-        /* Force text to stay white on hover */
-        div.st-key-open_specify_location button:hover p,
-        div.st-key-open_specify_location button:hover div,
-        div.st-key-open_specify_location button:hover span {
-            color: #ffffff !important;
-            background-color: transparent !important;
         }
     </style>
     """
