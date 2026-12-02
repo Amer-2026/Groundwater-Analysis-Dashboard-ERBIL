@@ -1495,6 +1495,44 @@ def main():
             font-weight: 700 !important;
             font-size: 14px !important;
         }
+                /* ===== Related Resources Buttons ===== */
+        .resource-btn-fao {
+            background-color: #1a0a2e !important;
+            color: #B429F9 !important; /* Purple text */
+            padding: 10px 20px !important;
+            border: 2px solid #B429F9 !important; /* Purple border */
+            border-radius: 8px !important;
+            text-decoration: none !important; /* Removes the underline */
+            font-weight: bold !important;
+            transition: all 0.3s ease !important;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3) !important;
+            display: inline-block !important;
+        }
+        
+        .resource-btn-fao:hover {
+            border-color: #e81cff !important;
+            box-shadow: 0 0 15px rgba(232, 28, 255, 0.6) !important;
+            color: #e81cff !important;
+        }
+
+        .resource-btn-ihe {
+            background-color: #1a0a2e !important;
+            color: #26C5F3 !important; /* Cyan text */
+            padding: 10px 20px !important;
+            border: 2px solid #26C5F3 !important; /* Cyan border */
+            border-radius: 8px !important;
+            text-decoration: none !important; /* Removes the underline */
+            font-weight: bold !important;
+            transition: all 0.3s ease !important;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3) !important;
+            display: inline-block !important;
+        }
+
+        .resource-btn-ihe:hover {
+            border-color: #e81cff !important;
+            box-shadow: 0 0 15px rgba(38, 197, 243, 0.6) !important;
+            color: #e81cff !important;
+        }
     </style>
     """
     
