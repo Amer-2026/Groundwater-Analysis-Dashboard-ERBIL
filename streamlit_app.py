@@ -1153,7 +1153,7 @@ def main():
             overflow: hidden !important;
             box-shadow: 0 0 24px rgba(232, 28, 255, 0.35) !important;
         }
-                /* ===== Specify Location button — Dark Purple Theme ===== */
+        /* ===== Specify Location button — Dark Purple Theme ===== */
         div[class*="st-key-open_specify_location"] button,
         div[class*="st-key-open_specify_location"] .stButton > button,
         html body div[class*="st-key-open_specify_location"] button,
@@ -1162,7 +1162,7 @@ def main():
             background-color: #1a0a2e !important;
             background: #1a0a2e !important;
             color: #ffffff !important;
-            border: 1px solid #B429F9 !important;
+            border: 1px solid #B429F9 !important; /* Purple border by default */
             border-radius: 8px !important;
             font-weight: 700 !important;
             padding: 0 !important;
@@ -1175,13 +1175,15 @@ def main():
             transition: all 0.3s ease !important;
         }
 
-        /* Hover State */
+        /* Hover, Focus, and Active states to force the Pink border */
         div[class*="st-key-open_specify_location"] button:hover,
+        div[class*="st-key-open_specify_location"] button:focus,
+        div[class*="st-key-open_specify_location"] button:active,
         html body div[class*="st-key-open_specify_location"] button:hover,
         html body button[key="open_specify_location"]:hover {
-            background-color: #2d1b4e !important;
-            background: #2d1b4e !important;
-            border-color: #e81cff !important;
+            background-color: #1a0a2e !important; /* Keep background dark */
+            background: #1a0a2e !important;
+            border-color: #e81cff !important; /* NEON PINK border on hover */
             color: #ffffff !important;
             box-shadow: 0 0 10px rgba(232, 28, 255, 0.4) !important;
             transform: none !important;
