@@ -2412,10 +2412,15 @@ def main():
                 st.error(traceback.format_exc())
     # ---- Related Resources ----
     st.markdown("---")
+    
+    # 1. The Title
     st.markdown("### 🔗 Related Resources")
     
-    # We use custom HTML to make the links look like your styled buttons
-    resources_html = """<div style="display: flex; gap: 15px; flex-wrap: wrap;"> <a href="https://data.apps.fao.org/wapor/?lang=en" target="_blank" style="background-color: #1a0a2e; color: #ffffff; padding: 10px 20px; border: 2px solid #B429F9; border-radius: 8px; text-decoration: none; font-weight: bold; transition: all 0.3s ease; box-shadow: 0 4px 6px rgba(0,0,0,0.3);" onmouseover="this.style.borderColor='#e81cff'; this.style.boxShadow='0 0 15px rgba(232, 28, 255, 0.6)'; this.style.color='#e81cff';" onmouseout="this.style.borderColor='#B429F9'; this.style.boxShadow='0 4px 6px rgba(0,0,0,0.3)'; this.style.color='#ffffff';"> 🌍 FAO WaPOR Data Portal </a> <a href="https://www.un-ihe.org/" target="_blank" style="background-color: #1a0a2e; color: #ffffff; padding: 10px 20px; border: 2px solid #26C5F3; border-radius: 8px; text-decoration: none; font-weight: bold; transition: all 0.3s ease; box-shadow: 0 4px 6px rgba(0,0,0,0.3);" onmouseover="this.style.borderColor='#26C5F3'; this.style.boxShadow='0 0 15px rgba(38, 197, 243, 0.6)'; this.style.color='#26C5F3';" onmouseout="this.style.borderColor='#26C5F3'; this.style.boxShadow='0 4px 6px rgba(0,0,0,0.3)'; this.style.color='#ffffff';"> 🎓 IHE Delft Institute for Water Education </a> </div>"""
+    # 2. Add a little space below the title
+    st.markdown("<div style='margin-bottom: 15px;'></div>", unsafe_allow_html=True)
+    
+    # 3. The Buttons (single line HTML to avoid the code-block bug)
+    resources_html = """<div style="display: flex; gap: 15px; flex-wrap: wrap;"> <a href="https://data.apps.fao.org/wapor/?lang=en" target="_blank" style="background-color: #1a0a2e !important; color: #ffffff !important; padding: 10px 20px !important; border: 2px solid #B429F9 !important; border-radius: 8px !important; text-decoration: none !important; font-weight: bold !important; transition: all 0.3s ease !important; box-shadow: 0 4px 6px rgba(0,0,0,0.3) !important; display: inline-block !important;" onmouseover="this.style.borderColor='#e81cff'; this.style.boxShadow='0 0 15px rgba(232, 28, 255, 0.6)'; this.style.color='#e81cff';" onmouseout="this.style.borderColor='#B429F9'; this.style.boxShadow='0 4px 6px rgba(0,0,0,0.3)'; this.style.color='#ffffff';"> 🌍 FAO WaPOR Data Portal </a> <a href="https://www.un-ihe.org/" target="_blank" style="background-color: #1a0a2e !important; color: #ffffff !important; padding: 10px 20px !important; border: 2px solid #26C5F3 !important; border-radius: 8px !important; text-decoration: none !important; font-weight: bold !important; transition: all 0.3s ease !important; box-shadow: 0 4px 6px rgba(0,0,0,0.3) !important; display: inline-block !important;" onmouseover="this.style.borderColor='#26C5F3'; this.style.boxShadow='0 0 15px rgba(38, 197, 243, 0.6)'; this.style.color='#26C5F3';" onmouseout="this.style.borderColor='#26C5F3'; this.style.boxShadow='0 4px 6px rgba(0,0,0,0.3)'; this.style.color='#ffffff';"> 🎓 IHE Delft Institute for Water Education </a> </div>"""
     
     st.markdown(resources_html, unsafe_allow_html=True)
     st.markdown("<br>", unsafe_allow_html=True)
