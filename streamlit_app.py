@@ -1154,35 +1154,46 @@ def main():
             box-shadow: 0 0 24px rgba(232, 28, 255, 0.35) !important;
         }
         /* ===== Specify Location button — Dark Purple Theme ===== */
-        /* Targets the button by its unique HTML key attribute to bypass Streamlit defaults */
-        div[data-testid="stButton"] button[key="open_specify_location"],
-        button[key="open_specify_location"] {
+        div[class*="st-key-open_specify_location"] button,
+        div[class*="st-key-open_specify_location"] .stButton > button,
+        html body div[class*="st-key-open_specify_location"] button,
+        html body div[class*="st-key-open_specify_location"] .stButton > button,
+        html body button[key="open_specify_location"] {
             background-color: #1a0a2e !important;
             background: #1a0a2e !important;
             color: #ffffff !important;
             border: 1px solid #B429F9 !important;
             border-radius: 8px !important;
             font-weight: 700 !important;
-            height: 38px !important;
+            padding: 0 !important;
             min-height: 38px !important;
+            height: 38px !important;
+            font-size: 14px !important;
             line-height: 38px !important;
             box-shadow: none !important;
             transform: none !important;
             transition: all 0.3s ease !important;
         }
 
-        /* Hover, Focus, and Active states */
-        div[data-testid="stButton"] button[key="open_specify_location"]:hover,
-        div[data-testid="stButton"] button[key="open_specify_location"]:focus,
-        div[data-testid="stButton"] button[key="open_specify_location"]:active,
-        button[key="open_specify_location"]:hover,
-        button[key="open_specify_location"]:focus,
-        button[key="open_specify_location"]:active {
-            background-color: #1a0a2e !important; /* Keep it dark */
-            background: #1a0a2e !important;
+        /* Hover State */
+        div[class*="st-key-open_specify_location"] button:hover,
+        html body div[class*="st-key-open_specify_location"] button:hover,
+        html body button[key="open_specify_location"]:hover {
+            background-color: #2d1b4e !important;
+            background: #2d1b4e !important;
+            border-color: #e81cff !important;
             color: #ffffff !important;
-            border-color: #e81cff !important; /* Neon pink border */
             box-shadow: 0 0 10px rgba(232, 28, 255, 0.4) !important;
+            transform: none !important;
+        }
+
+        /* Text color inside the button */
+        div[class*="st-key-open_specify_location"] button *,
+        html body div[class*="st-key-open_specify_location"] button * {
+            color: #ffffff !important;
+            background-color: transparent !important;
+            font-weight: 700 !important;
+            font-size: 14px !important;
         }
 
         /* Strip any inner element backgrounds Streamlit tries to apply */
