@@ -1155,42 +1155,39 @@ def main():
         }
         /* ===== Specify Location button — Dark Purple Theme ===== */
         div[class*="st-key-open_specify_location"] button,
-        div[class*="st-key-open_specify_location"] .stButton > button,
-        html body div[class*="st-key-open_specify_location"] button,
-        html body div[class*="st-key-open_specify_location"] .stButton > button,
-        html body button[key="open_specify_location"] {
+        html body div[class*="st-key-open_specify_location"] button {
             background-color: #1a0a2e !important;
             background: #1a0a2e !important;
             color: #ffffff !important;
-            border: 1px solid #B429F9 !important; /* Purple border by default */
+            border: 1px solid #B429F9 !important;
             border-radius: 8px !important;
             font-weight: 700 !important;
-            padding: 0 !important;
-            min-height: 38px !important;
             height: 38px !important;
-            font-size: 14px !important;
+            min-height: 38px !important;
             line-height: 38px !important;
             box-shadow: none !important;
             transform: none !important;
             transition: all 0.3s ease !important;
         }
 
-        /* Hover, Focus, and Active states to force the Pink border */
+        /* Force override for hover, focus, and active states */
         div[class*="st-key-open_specify_location"] button:hover,
         div[class*="st-key-open_specify_location"] button:focus,
         div[class*="st-key-open_specify_location"] button:active,
         html body div[class*="st-key-open_specify_location"] button:hover,
-        html body button[key="open_specify_location"]:hover {
-            background-color: #1a0a2e !important; /* Keep background dark */
+        html body div[class*="st-key-open_specify_location"] button:focus,
+        html body div[class*="st-key-open_specify_location"] button:active {
+            background-color: #1a0a2e !important; /* Keep it dark */
             background: #1a0a2e !important;
-            border-color: #e81cff !important; /* NEON PINK border on hover */
             color: #ffffff !important;
+            border-color: #e81cff !important; /* Neon pink border */
             box-shadow: 0 0 10px rgba(232, 28, 255, 0.4) !important;
-            transform: none !important;
         }
 
-        /* Text color inside the button */
+        /* Strip any background colors Streamlit tries to apply to inner elements */
         div[class*="st-key-open_specify_location"] button *,
+        div[class*="st-key-open_specify_location"] button:hover *,
+        div[class*="st-key-open_specify_location"] button:focus *,
         html body div[class*="st-key-open_specify_location"] button * {
             color: #ffffff !important;
             background-color: transparent !important;
@@ -2016,7 +2013,7 @@ def main():
                         )
                             
                     with _h_col3:
-                        if st.button("📍 Specify Location", key="open_specify_location", use_container_width=True):
+                        if st.button("📍 Specify Location", key="open_specify_location", use_container_width=True, type="secondary"):
                             st.session_state.show_location_form = not st.session_state.get("show_location_form", False)
                             st.rerun()
 
