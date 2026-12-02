@@ -1154,6 +1154,8 @@ def main():
             box-shadow: 0 0 24px rgba(232, 28, 255, 0.35) !important;
         }
         /* ===== Specify Location button — Dark Purple Theme ===== */
+        /* Targets the button by its unique HTML key attribute to bypass Streamlit defaults */
+        div[data-testid="stButton"] button[key="open_specify_location"],
         button[key="open_specify_location"] {
             background-color: #1a0a2e !important;
             background: #1a0a2e !important;
@@ -1169,7 +1171,10 @@ def main():
             transition: all 0.3s ease !important;
         }
 
-        /* Force override for hover, focus, and active states */
+        /* Hover, Focus, and Active states */
+        div[data-testid="stButton"] button[key="open_specify_location"]:hover,
+        div[data-testid="stButton"] button[key="open_specify_location"]:focus,
+        div[data-testid="stButton"] button[key="open_specify_location"]:active,
         button[key="open_specify_location"]:hover,
         button[key="open_specify_location"]:focus,
         button[key="open_specify_location"]:active {
@@ -1180,10 +1185,10 @@ def main():
             box-shadow: 0 0 10px rgba(232, 28, 255, 0.4) !important;
         }
 
-        /* Strip any background colors Streamlit tries to apply to inner elements */
+        /* Strip any inner element backgrounds Streamlit tries to apply */
+        div[data-testid="stButton"] button[key="open_specify_location"] *,
         button[key="open_specify_location"] *,
-        button[key="open_specify_location"]:hover *,
-        button[key="open_specify_location"]:focus * {
+        button[key="open_specify_location"]:hover * {
             color: #ffffff !important;
             background-color: transparent !important;
             font-weight: 700 !important;
