@@ -1977,7 +1977,7 @@ def main():
                             st.rerun()
 
                         if st.session_state.get("show_location_form", False):
-with st.container(key="location_form_wrap"):
+                        with st.container(key="location_form_wrap"):
                             st.markdown("### 📍 Specify Location")
                             st.caption("Enter coordinates in Decimal Degrees (DD). Example: 36.19120, 44.00940")
                             
