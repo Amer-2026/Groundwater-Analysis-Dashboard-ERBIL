@@ -1153,57 +1153,50 @@ def main():
             overflow: hidden !important;
             box-shadow: 0 0 24px rgba(232, 28, 255, 0.35) !important;
         }
-        /* ===== Specify Location button — Dark Purple Theme ===== */
-        div[class*="st-key-open_specify_location"] button,
-        div[class*="st-key-open_specify_location"] .stButton > button,
-        html body div[class*="st-key-open_specify_location"] button,
-        html body div[class*="st-key-open_specify_location"] .stButton > button,
-        html body button[key="open_specify_location"] {
-            background-color: #1a0a2e !important;
-            background: #1a0a2e !important;
-            color: #ffffff !important;
-            border: 1px solid #B429F9 !important;
-            border-radius: 8px !important;
-            font-weight: 700 !important;
-            padding: 0 !important;
-            min-height: 38px !important;
+        /* ===== Specify Location Button (Exact Match to Abstraction) ===== */
+        
+        /* Target the button inside the custom container */
+        div[class*="st-key-open_specify_location"] button {
+            background-color: #1a0a2e !important; /* Dark purple */
+            border: 1px solid #B429F9 !important; /* Purple border */
+            border-radius: 8px !important; 
             height: 38px !important;
-            font-size: 14px !important;
-            line-height: 38px !important;
+            min-height: 38px !important;
             box-shadow: none !important;
-            transform: none !important;
+            margin-top: 0px !important; 
             transition: all 0.3s ease !important;
         }
 
-        /* Hover State */
+        /* Force text to be white and bold */
+        div[class*="st-key-open_specify_location"] button * {
+            color: #ffffff !important; 
+            font-weight: 700 !important;
+            font-size: 14px !important;
+            background-color: transparent !important; /* Kills green inner background */
+        }
+        
+        /* Kill the inner SVG background */
+        div[class*="st-key-open_specify_location"] button svg {
+            fill: #ffffff !important;
+            background-color: transparent !important;
+        }
+
+        /* HOVER STATE: Force dark background and Pink border */
         div[class*="st-key-open_specify_location"] button:hover,
-        html body div[class*="st-key-open_specify_location"] button:hover,
-        html body button[key="open_specify_location"]:hover {
-            background-color: #2d1b4e !important;
-            background: #2d1b4e !important;
-            border-color: #e81cff !important;
-            color: #ffffff !important;
+        div[class*="st-key-open_specify_location"] button:focus,
+        div[class*="st-key-open_specify_location"] button:active {
+            background-color: #1a0a2e !important; 
+            background: #1a0a2e !important;
+            border-color: #e81cff !important; /* Neon pink */
             box-shadow: 0 0 10px rgba(232, 28, 255, 0.4) !important;
-            transform: none !important;
         }
 
-        /* Text color inside the button */
-        div[class*="st-key-open_specify_location"] button *,
-        html body div[class*="st-key-open_specify_location"] button * {
+        /* Ensure inner text stays white on hover */
+        div[class*="st-key-open_specify_location"] button:hover *,
+        div[class*="st-key-open_specify_location"] button:focus *,
+        div[class*="st-key-open_specify_location"] button:active * {
             color: #ffffff !important;
             background-color: transparent !important;
-            font-weight: 700 !important;
-            font-size: 14px !important;
-        }
-
-        /* Strip any inner element backgrounds Streamlit tries to apply */
-        div[data-testid="stButton"] button[key="open_specify_location"] *,
-        button[key="open_specify_location"] *,
-        button[key="open_specify_location"]:hover * {
-            color: #ffffff !important;
-            background-color: transparent !important;
-            font-weight: 700 !important;
-            font-size: 14px !important;
         }
 
         /* Location Form */
