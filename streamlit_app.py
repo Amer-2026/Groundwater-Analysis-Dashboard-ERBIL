@@ -1460,7 +1460,7 @@ def main():
         div[data-testid="stSelectbox"]:has(input[aria-label="Map Display Layer"]) > div > div:hover {
             border-color: #e81cff !important;
         }
-                /* ===== NUCLEAR OPTION: Specify Location Button ===== */
+        /* ===== NUCLEAR OPTION: Specify Location Button ===== */
         div[data-testid="stButton"]:has(button[key="open_specify_location"]) button {
             background-color: #1a0a2e !important;
             background: #1a0a2e !important;
