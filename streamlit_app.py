@@ -1460,6 +1460,41 @@ def main():
         div[data-testid="stSelectbox"]:has(input[aria-label="Map Display Layer"]) > div > div:hover {
             border-color: #e81cff !important;
         }
+                /* ===== NUCLEAR OPTION: Specify Location Button ===== */
+        div[data-testid="stButton"]:has(button[key="open_specify_location"]) button {
+            background-color: #1a0a2e !important;
+            background: #1a0a2e !important;
+            color: #ffffff !important;
+            border: 1px solid #B429F9 !important;
+            border-radius: 8px !important;
+            font-weight: 700 !important;
+            height: 38px !important;
+            min-height: 38px !important;
+            line-height: 38px !important;
+            box-shadow: none !important;
+            transform: none !important;
+            transition: all 0.3s ease !important;
+        }
+
+        /* Hover, Focus, and Active states */
+        div[data-testid="stButton"]:has(button[key="open_specify_location"]) button:hover,
+        div[data-testid="stButton"]:has(button[key="open_specify_location"]) button:focus,
+        div[data-testid="stButton"]:has(button[key="open_specify_location"]) button:active {
+            background-color: #1a0a2e !important;
+            background: #1a0a2e !important;
+            color: #ffffff !important;
+            border-color: #e81cff !important;
+            box-shadow: 0 0 10px rgba(232, 28, 255, 0.4) !important;
+        }
+
+        /* Kill inner backgrounds */
+        div[data-testid="stButton"]:has(button[key="open_specify_location"]) button *,
+        div[data-testid="stButton"]:has(button[key="open_specify_location"]) button:hover * {
+            color: #ffffff !important;
+            background-color: transparent !important;
+            font-weight: 700 !important;
+            font-size: 14px !important;
+        }
     </style>
     """
     
