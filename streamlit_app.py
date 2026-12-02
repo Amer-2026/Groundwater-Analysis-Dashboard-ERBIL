@@ -1976,14 +1976,12 @@ def main():
                             st.session_state.show_location_form = not st.session_state.get("show_location_form", False)
                             st.rerun()
 
-                        if st.session_state.get("show_location_form", False):
+                    # This if statement MUST be aligned with _h_col1, _h_col2, and _h_col3
+                    if st.session_state.get("show_location_form", False):
                         with st.container(key="location_form_wrap"):
                             st.markdown("### 📍 Specify Location")
                             st.caption("Enter coordinates in Decimal Degrees (DD). Example: 36.19120, 44.00940")
                             
-                            # NOTE: Make sure your lat_val, lng_val, and OK/Cancel buttons are indented 
-                            # exactly here (32 spaces in) to stay inside the white form box!
-
                             col_lat, col_lng = st.columns(2)
                             with col_lat:
                                 lat_val = st.number_input(
@@ -2005,7 +2003,6 @@ def main():
                                     format="%.5f",
                                     key="inline_lng",
                                 )
-
                             col_ok, col_cancel = st.columns([1, 1])
                             with col_ok:
                                 if st.button("✅ OK", key="inline_ok", type="primary", use_container_width=True):
