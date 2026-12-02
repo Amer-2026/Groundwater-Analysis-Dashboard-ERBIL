@@ -1495,14 +1495,14 @@ def main():
             font-weight: 700 !important;
             font-size: 14px !important;
         }
-                /* ===== Related Resources Buttons ===== */
+        /* ===== Related Resources Buttons ===== */
         .resource-btn-fao {
             background-color: #1a0a2e !important;
             color: #B429F9 !important; /* Purple text */
             padding: 10px 20px !important;
-            border: 2px solid #B429F9 !important; /* Purple border */
+            border: none !important; /* <--- REMOVED BORDER */
             border-radius: 8px !important;
-            text-decoration: none !important; /* Removes the underline */
+            text-decoration: none !important; 
             font-weight: bold !important;
             transition: all 0.3s ease !important;
             box-shadow: 0 4px 6px rgba(0,0,0,0.3) !important;
@@ -1510,8 +1510,7 @@ def main():
         }
         
         .resource-btn-fao:hover {
-            border-color: #e81cff !important;
-            box-shadow: 0 0 15px rgba(232, 28, 255, 0.6) !important;
+            box-shadow: 0 0 15px rgba(232, 28, 255, 0.6) !important; /* Kept the hover glow */
             color: #e81cff !important;
         }
 
@@ -1519,9 +1518,9 @@ def main():
             background-color: #1a0a2e !important;
             color: #26C5F3 !important; /* Cyan text */
             padding: 10px 20px !important;
-            border: 2px solid #26C5F3 !important; /* Cyan border */
+            border: none !important; /* <--- REMOVED BORDER */
             border-radius: 8px !important;
-            text-decoration: none !important; /* Removes the underline */
+            text-decoration: none !important; 
             font-weight: bold !important;
             transition: all 0.3s ease !important;
             box-shadow: 0 4px 6px rgba(0,0,0,0.3) !important;
@@ -1529,8 +1528,7 @@ def main():
         }
 
         .resource-btn-ihe:hover {
-            border-color: #e81cff !important;
-            box-shadow: 0 0 15px rgba(38, 197, 243, 0.6) !important;
+            box-shadow: 0 0 15px rgba(38, 197, 243, 0.6) !important; /* Kept the hover glow */
             color: #e81cff !important;
         }
     </style>
