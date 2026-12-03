@@ -473,10 +473,12 @@ def create_base_map(center_lat, center_lon, zoom):
 
     border_css = """
     <style>
-    .folium-map {
-        border: 8px solid #bbc7dc !important;
+    /* Style the map iframe itself to fit the border perfectly */
+    iframe {
+        border: none !important; /* <--- BORDER REMOVED */
         border-radius: 0px !important; 
         box-shadow: none !important;
+        display: block !important;
     }
     
     /* Hide the attribution container to remove the black gap */
