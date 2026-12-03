@@ -474,10 +474,20 @@ def create_base_map(center_lat, center_lon, zoom):
     border_css = """
     <style>
     .folium-map {
-        border: 2px solid #444444 !important; /* Dark gray border */
-        border-radius: 0px !important; /* Removes rounded corners */
+        border: 2px solid #444444 !important; 
+        border-radius: 0px !important; /* REMOVES ROUNDED CORNERS */
         box-shadow: none !important;
     }
+
+    /* HIDES THE LEAFLET / OSM TEXT */
+    .leaflet-control-attribution {
+        display: none !important;
+    }
+    .leaflet-bottom.leaflet-right {
+        display: none !important;
+    }
+    </style>
+    """
     .leaflet-draw-toolbar a { border-radius: 6px !important; margin-bottom: 3px !important; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3) !important; }
     .leaflet-draw-toolbar a:hover { box-shadow: 0 0 10px rgba(232, 28, 255, 0.7) !important; }
     .leaflet-draw-toolbar a.leaflet-draw-toolbar-button-enabled { box-shadow: 0 0 12px rgba(232, 28, 255, 0.9) !important; outline: 2px solid #e81cff !important; }
@@ -1134,7 +1144,7 @@ def main():
             color: #1a0a2e !important;
         }
         
-        /* Header Border and Map Border */
+        /* Header Border */
         div[data-testid="stMarkdownContainer"]:has(h3:contains("Interactive Map")) {
             border: 8px solid #e81cff !important;
             border-radius: 12px !important;
@@ -1143,21 +1153,16 @@ def main():
             background: rgba(232, 28, 255, 0.12) !important;
             box-shadow: 0 0 20px rgba(232, 28, 255, 0.4) !important;
         }
-        /* Map Border - Dark Gray, No Rounded Corners */
-        div.stElementContainer:has(> div > iframe[title="streamlit_folium.st_folium"]) > div,
-        div:has(> iframe[title="streamlit_folium.st_folium"]),
+
+        /* Force Map container to have NO rounded corners and NO border */
         div[data-testid="stIFrame"] {
             border: none !important;
-            border-radius: 12px !important;
+            border-radius: 0px !important; /* REMOVES ROUNDED CORNERS */
             overflow: hidden !important;
             box-shadow: none !important;
+            padding: 0 !important;
         }
-        div[data-testid="stIFrame"] {
-            border: 4px solid #e81cff !important;
-            border-radius: 12px !important;
-            overflow: hidden !important;
-            box-shadow: 0 0 24px rgba(232, 28, 255, 0.35) !important;
-        }
+
         /* ===== Specify Location button — Dark Purple Theme ===== */
         div[class*="st-key-open_specify_location"] button,
         div[class*="st-key-open_specify_location"] .stButton > button,
