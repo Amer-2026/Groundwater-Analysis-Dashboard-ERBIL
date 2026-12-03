@@ -2214,8 +2214,8 @@ def main():
                                     lat_m, lon_m = m.toLatLon(mgrs_str)
                                     final_lat, final_lng = float(lat_m), float(lon_m)
                                     st.caption(f"Parsed WGS84: {final_lat:.5f}, {final_lng:.5f}")
-                                except Exception as e:
-                                    st.error(f"Invalid MGRS string: {e}")
+                                except Exception:
+                                    st.warning("Invalid MGRS string. Please ensure it includes the Zone, Band, Grid Square, and an even number of digits (e.g., 38SMB4130004000).")
 
                             st.markdown("<br>", unsafe_allow_html=True)
 
