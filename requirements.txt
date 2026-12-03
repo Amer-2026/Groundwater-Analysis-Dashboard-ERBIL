@@ -5,3 +5,5 @@ earthengine-api
 pandas
 numpy
 plotly
+pyproj
+mgrs
