@@ -471,7 +471,7 @@ def create_base_map(center_lat, center_lon, zoom):
         lng_formatter=formatter,
     ).add_to(m)
 
-        border_css = """
+    border_css = """
     <style>
     .folium-map {
         border: 2px solid #444444 !important;
