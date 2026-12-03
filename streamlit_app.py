@@ -474,9 +474,17 @@ def create_base_map(center_lat, center_lon, zoom):
     border_css = """
     <style>
     .folium-map {
-        border: 8px solid #bbc7dc !important; /* 8px Light Blue-Gray border */
+        border: 8px solid #bbc7dc !important;
         border-radius: 0px !important; 
         box-shadow: none !important;
+    }
+    
+    /* Hide the attribution container to remove the black gap */
+    .leaflet-control-attribution {
+        display: none !important;
+    }
+    .leaflet-bottom.leaflet-right {
+        display: none !important;
     }
     .leaflet-draw-toolbar a { border-radius: 6px !important; margin-bottom: 3px !important; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3) !important; }
     .leaflet-draw-toolbar a:hover { box-shadow: 0 0 10px rgba(232, 28, 255, 0.7) !important; }
