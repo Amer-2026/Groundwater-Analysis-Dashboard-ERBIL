@@ -471,10 +471,10 @@ def create_base_map(center_lat, center_lon, zoom):
         lng_formatter=formatter,
     ).add_to(m)
 
-    border_css = """
+        border_css = """
     <style>
     .folium-map {
-        border: 2px solid #444444 !important; 
+        border: 2px solid #444444 !important;
         border-radius: 0px !important; /* REMOVES ROUNDED CORNERS */
         box-shadow: none !important;
     }
@@ -486,8 +486,23 @@ def create_base_map(center_lat, center_lon, zoom):
     .leaflet-bottom.leaflet-right {
         display: none !important;
     }
+
+    .leaflet-draw-toolbar a { border-radius: 6px !important; margin-bottom: 3px !important; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3) !important; }
+    .leaflet-draw-toolbar a:hover { box-shadow: 0 0 10px rgba(232, 28, 255, 0.7) !important; }
+    .leaflet-draw-toolbar a.leaflet-draw-toolbar-button-enabled { box-shadow: 0 0 12px rgba(232, 28, 255, 0.9) !important; outline: 2px solid #e81cff !important; }
+    .leaflet-draw-draw-marker { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f1515e'><path d='M12 2C8.1 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3.1-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z'/></svg>") !important; background-size: 22px 22px !important; background-position: center !important; background-repeat: no-repeat !important; background-color: #ffffff !important; }
+    .leaflet-draw-draw-circle { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF6B9D' stroke-width='2.5'><circle cx='12' cy='12' r='8'/></svg>") !important; background-size: 22px 22px !important; background-position: center !important; background-repeat: no-repeat !important; background-color: #ffffff !important; }
+    .leaflet-draw-draw-rectangle { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%232b2b2b'><rect x='4' y='6' width='16' height='12'/></svg>") !important; background-size: 22px 22px !important; background-position: center !important; background-repeat: no-repeat !important; background-color: #ffffff !important; }
+    .leaflet-draw-draw-polygon { background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%234263EB'><polygon points='12,3 21,9 17,20 7,20 3,9'/></svg>") !important; background-size: 22px 22px !important; background-position: center !important; background-repeat: no-repeat !important; background-color: #ffffff !important; }
+    .leaflet-container { cursor: grab !important; }
+    .leaflet-container.leaflet-dragging { cursor: grabbing !important; }
+    .leaflet-container.leaflet-grab { cursor: grab !important; }
+    .leaflet-container.leaflet-grabbing { cursor: grabbing !important; }
+    .leaflet-container.leaflet-crosshair, .leaflet-container.leaflet-crosshair .leaflet-interactive, .leaflet-touch .leaflet-bar a, .leaflet-draw-edit-remove + .leaflet-draw-toolbar a, .leaflet-container.leaflet-draw-edit-remove-active, .leaflet-container.leaflet-draw-edit-edit-active, .leaflet-container.leaflet-draw-edit-remove-active .leaflet-interactive, .leaflet-container.leaflet-draw-edit-edit-active .leaflet-interactive { cursor: default !important; }
     </style>
     """
+
+
     .leaflet-draw-toolbar a { border-radius: 6px !important; margin-bottom: 3px !important; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3) !important; }
     .leaflet-draw-toolbar a:hover { box-shadow: 0 0 10px rgba(232, 28, 255, 0.7) !important; }
     .leaflet-draw-toolbar a.leaflet-draw-toolbar-button-enabled { box-shadow: 0 0 12px rgba(232, 28, 255, 0.9) !important; outline: 2px solid #e81cff !important; }
