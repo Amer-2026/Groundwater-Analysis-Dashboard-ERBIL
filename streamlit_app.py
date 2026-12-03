@@ -1139,9 +1139,8 @@ def main():
             background: rgba(232, 28, 255, 0.12) !important;
             box-shadow: 0 0 20px rgba(232, 28, 255, 0.4) !important;
         }
-        div.stElementContainer:has(> div > iframe[title="streamlit_folium.st_folium"]) > div,
-        div:has(> iframe[title="streamlit_folium.st_folium"]) {
-            border: 2px solid #42047e !important;
+        div[data-testid="stIFrame"] {
+            border: 4px solid #e81cff !important;
             border-radius: 12px !important;
             overflow: hidden !important;
             box-shadow: 0 0 24px rgba(232, 28, 255, 0.35) !important;
