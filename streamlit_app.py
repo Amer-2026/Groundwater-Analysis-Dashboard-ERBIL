@@ -2208,7 +2208,7 @@ def main():
                                     st.error(f"Invalid UTM coordinates: {e}")
 
                             elif coord_type == "MGRS (Military Grid)":
-                                mgrs_str = st.text_input("MGRS String (e.g., 38SMB1234567890)", value="38SMB413000400000", key="mgrs_input")
+                                mgrs_str = st.text_input("MGRS String (e.g., 38SMB4130004000)", value="38SMB4130004000", key="mgrs_input")
                                 try:
                                     m = mgrs.MGRS()
                                     lat_m, lon_m = m.toLatLon(mgrs_str)
