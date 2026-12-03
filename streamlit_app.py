@@ -1595,6 +1595,29 @@ def main():
         div[class*="st-key-location_form_wrap"] div[data-testid="stNumberInput"] label {
             display: none !important;
         }
+
+        /* ===== UTM Input Formatting ===== */
+        /* Remove the extra black gap above the Hemisphere dropdown */
+        div[class*="st-key-location_form_wrap"] div[data-testid="stSelectbox"] {
+            margin-top: -15px !important;
+        }
+        
+        /* Make the Number Input boxes look cleaner inside the white form */
+        div[class*="st-key-location_form_wrap"] div[data-testid="stNumberInput"] input {
+            color: #1a0a2e !important;
+            font-weight: 600 !important;
+            text-align: center !important;
+        }
+
+        /* Style the + and - buttons to be smaller and fit better */
+        div[class*="st-key-location_form_wrap"] div[data-testid="stNumberInput"] button {
+            background-color: #f0f2f6 !important;
+            color: #1a0a2e !important;
+            border: 1px solid #c6c5c1 !important;
+        }
+        div[class*="st-key-location_form_wrap"] div[data-testid="stNumberInput"] button:hover {
+            background-color: #e0e2e6 !important;
+        }
     </style>
     """
     
