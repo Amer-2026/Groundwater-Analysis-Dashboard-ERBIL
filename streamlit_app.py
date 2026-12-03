@@ -1215,25 +1215,74 @@ def main():
             font-size: 14px !important;
         }
 
-        /* Location Form */
+        /* ===== Location Form (Matching the Date Form Design) ===== */
         div[class*="st-key-location_form_wrap"] {
             background-color: #ffffff !important;
-            border: 2px solid #c6c5c1 !important;
+            border: 1px solid #c6c5c1 !important;
             border-radius: 12px !important;
             padding: 20px 24px !important;
-            max-width: 520px !important;
-            margin-top: 12px !important;
-            margin-bottom: 16px !important;
+            width: 100% !important;
+            max-width: 520px !important; 
+            margin-top: 1px !important;
+            margin-bottom: 1px !important;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2) !important;
         }
+
+        /* Text styling (Dark purple text on white background) */
         div[class*="st-key-location_form_wrap"] h3,
+        div[class*="st-key-location_form_wrap"] h4,
         div[class*="st-key-location_form_wrap"] label,
         div[class*="st-key-location_form_wrap"] p,
         div[class*="st-key-location_form_wrap"] .stMarkdown,
-        div[class*="st-key-location_form_wrap"] .stCaption { color: #1a0a2e !important; }
-        div[class*="st-key-location_form_wrap"] input[type="number"] { background-color: #ffffff !important; color: #000000 !important; border: 1px solid #c6c5c1 !important; }
-        div[class*="st-key-location_form_wrap"] div[data-baseweb="input"] { background-color: #ffffff !important; }
-        div[class*="st-key-location_form_wrap"] button:not([kind="primary"]) { background-color: #ffffff !important; color: #1a0a2e !important; border: 1px solid #c6c5c1 !important; border-radius: 6px !important; }
-        div[class*="st-key-location_form_wrap"] button:not([kind="primary"]):hover { background-color: #f0f0f0 !important; }
+        div[class*="st-key-location_form_wrap"] .stCaption {
+            color: #1a0a2e !important;
+        }
+        
+        div[class*="st-key-location_form_wrap"] h3 {
+            font-size: 16px !important; 
+            margin-bottom: 5px !important;
+            margin-top: 0px !important;
+            color: #1a0a2e !important;
+        }
+
+        /* Number input styling */
+        div[class*="st-key-location_form_wrap"] input[type="number"] {
+            background-color: #ffffff !important;
+            color: #000000 !important;
+            border: 1px solid #c6c5c1 !important;
+        }
+        div[class*="st-key-location_form_wrap"] div[data-baseweb="input"] {
+            background-color: #ffffff !important;
+        }
+
+        /* Cancel Button (Light gray with red X) */
+        div[class*="st-key-location_form_wrap"] button:not([kind="primary"]) {
+            background-color: #ffffff !important;
+            color: #1a0a2e !important;
+            border: 1px solid #c6c5c1 !important;
+            border-radius: 6px !important;
+            font-size: 14px !important;
+            height: 38px !important;
+            min-height: 38px !important;
+        }
+        div[class*="st-key-location_form_wrap"] button:not([kind="primary"]):hover {
+            background-color: #f0f2f6 !important;
+        }
+
+        /* OK Button (Green, matching the "Select" button on Date Form) */
+        div[class*="st-key-location_form_wrap"] button[kind="primary"] {
+            background-color: #a8f368 !important;
+            color: #1a0a2e !important;
+            border: none !important;
+            border-radius: 6px !important;
+            font-size: 14px !important;
+            height: 38px !important;
+            min-height: 38px !important;
+        }
+        div[class*="st-key-location_form_wrap"] button[kind="primary"]:hover {
+            background-color: #8fd154 !important;
+            color: #1a0a2e !important;
+        }
 
         /* Stats & Metrics */
         div[class*="st-key-stats_metrics_row"] { margin-top: -50px !important; padding-top: 0 !important; }
