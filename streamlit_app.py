@@ -1591,6 +1591,10 @@ def main():
             box-shadow: 0 0 15px rgba(38, 197, 243, 0.6) !important; 
             color: #ffffff !important; /* Turns white on hover */
         }
+        /* Remove empty label spacing in Location Form */
+        div[class*="st-key-location_form_wrap"] div[data-testid="stNumberInput"] label {
+            display: none !important;
+        }
     </style>
     """
     
