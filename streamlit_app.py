@@ -473,11 +473,14 @@ def create_base_map(center_lat, center_lon, zoom):
 
     border_css = """
     <style>
+        /* Map Border - Dark Gray, No Rounded Corners */
+        div.stElementContainer:has(> div > iframe[title="streamlit_folium.st_folium"]) > div,
+        div:has(> iframe[title="streamlit_folium.st_folium"]),
         div[data-testid="stIFrame"] {
-            border: 4px solid #e81cff !important;
-            border-radius: 12px !important;
+            border: 2px solid #444444 !important; /* Dark gray border */
+            border-radius: 0px !important; /* Removes rounded corners */
             overflow: hidden !important;
-            box-shadow: 0 0 24px rgba(232, 28, 255, 0.35) !important;
+            box-shadow: none !important;
         }
     .leaflet-draw-toolbar a { border-radius: 6px !important; margin-bottom: 3px !important; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3) !important; }
     .leaflet-draw-toolbar a:hover { box-shadow: 0 0 10px rgba(232, 28, 255, 0.7) !important; }
