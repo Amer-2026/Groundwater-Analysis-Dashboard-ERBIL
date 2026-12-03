@@ -1136,19 +1136,19 @@ def main():
         
         /* Header Border and Map Border */
         div[data-testid="stMarkdownContainer"]:has(h3:contains("Interactive Map")) {
-            border: 4px solid #e81cff !important;
+            border: 8px solid #e81cff !important;
             border-radius: 12px !important;
             padding: 8px 18px !important;
             display: inline-block !important;
             background: rgba(232, 28, 255, 0.12) !important;
             box-shadow: 0 0 20px rgba(232, 28, 255, 0.4) !important;
         }
-        /* Map Border - Dark Gray, No Rounded Corners */
+        /* Map Border - Light Blue-Gray, No Rounded Corners */
         div.stElementContainer:has(> div > iframe[title="streamlit_folium.st_folium"]) > div,
         div:has(> iframe[title="streamlit_folium.st_folium"]),
         div[data-testid="stIFrame"] {
-            border: 2px solid #444444 !important; /* Dark gray border */
-            border-radius: 0px !important; /* Removes rounded corners */
+            border: 8px solid #bbc7dc !important; /* 8px Light Blue-Gray border */
+            border-radius: 0px !important; 
             overflow: hidden !important;
             box-shadow: none !important;
         }
