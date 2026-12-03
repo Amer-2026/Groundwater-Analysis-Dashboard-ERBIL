@@ -473,9 +473,9 @@ def create_base_map(center_lat, center_lon, zoom):
 
     border_css = """
     <style>
-        .folium-map {
-        border: 2px solid #444444 !important; /* Dark gray border */
-        border-radius: 0px !important; /* Removes rounded corners */
+    .folium-map {
+        border: 8px solid #bbc7dc !important; /* 8px Light Blue-Gray border */
+        border-radius: 0px !important; 
         box-shadow: none !important;
     }
     .leaflet-draw-toolbar a { border-radius: 6px !important; margin-bottom: 3px !important; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3) !important; }
