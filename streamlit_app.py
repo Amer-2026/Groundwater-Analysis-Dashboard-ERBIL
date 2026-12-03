@@ -1597,26 +1597,39 @@ def main():
         }
 
         /* ===== UTM Input Formatting ===== */
-        /* Remove the extra black gap above the Hemisphere dropdown */
-        div[class*="st-key-location_form_wrap"] div[data-testid="stSelectbox"] {
-            margin-top: -15px !important;
-        }
         
-        /* Make the Number Input boxes look cleaner inside the white form */
-        div[class*="st-key-location_form_wrap"] div[data-testid="stNumberInput"] input {
-            color: #1a0a2e !important;
-            font-weight: 600 !important;
-            text-align: center !important;
+        /* 1. Fix the black gaps above Number Inputs and Selectboxes */
+        div[class*="st-key-location_form_wrap"] div[data-testid="stNumberInput"],
+        div[class*="st-key-location_form_wrap"] div[data-testid="stSelectbox"] {
+            margin-top: -10px !important;
+            margin-bottom: 5px !important;
         }
 
-        /* Style the + and - buttons to be smaller and fit better */
-        div[class*="st-key-location_form_wrap"] div[data-testid="stNumberInput"] button {
-            background-color: #f0f2f6 !important;
-            color: #1a0a2e !important;
-            border: 1px solid #c6c5c1 !important;
+        /* 2. Center the text inside the input boxes */
+        div[class*="st-key-location_form_wrap"] div[data-testid="stNumberInput"] input {
+            text-align: center !important;
+            font-weight: 600 !important;
+            font-size: 14px !important;
         }
-        div[class*="st-key-location_form_wrap"] div[data-testid="stNumberInput"] button:hover {
-            background-color: #e0e2e6 !important;
+
+        /* 3. Style the Hemisphere dropdown to match the inputs */
+        div[class*="st-key-location_form_wrap"] div[data-testid="stSelectbox"] > div > div {
+            background-color: #ffffff !important;
+            border: 1px solid #c6c5c1 !important;
+            border-radius: 8px !important;
+            height: 38px !important;
+            min-height: 38px !important;
+        }
+        
+        div[class*="st-key-location_form_wrap"] div[data-testid="stSelectbox"] > div > div * {
+            color: #1a0a2e !important;
+            font-weight: 600 !important;
+        }
+
+        /* 4. Hide the labels to close the gap */
+        div[class*="st-key-location_form_wrap"] div[data-testid="stNumberInput"] label,
+        div[class*="st-key-location_form_wrap"] div[data-testid="stSelectbox"] label {
+            display: none !important;
         }
     </style>
     """
