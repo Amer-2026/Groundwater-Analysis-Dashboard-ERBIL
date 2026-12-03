@@ -849,7 +849,7 @@ def create_regional_summary_plot(summary_data, parameter, csv_data=None, filenam
 
     # Update layout to match the requested dark/dual-axis style
     fig.update_layout(
-        title=None, # <--- ITEM 1: This removes the chart title
+        title=None, 
         template="plotly_dark", 
         height=350,
         margin=dict(t=80, b=60, l=60, r=60), 
@@ -858,40 +858,39 @@ def create_regional_summary_plot(summary_data, parameter, csv_data=None, filenam
         
         # Left Y-axis (Bars)
         yaxis=dict(
-            title=dict(text=f"Mean {t(parameter)}", font=dict(weight="bold")), # <--- ITEM 2: Added "Mean" word
+            title=dict(text=f"Mean {t(parameter)}", font=dict(weight="bold", color="#e0e0e0")),
             showgrid=True,
             gridcolor="rgba(255,255,255,0.1)",
             zeroline=False,
-            tickfont=dict(weight="bold")
+            tickfont=dict(weight="bold", color="#e0e0e0") # <-- ADDED COLOR
         ),
-        
-        # ... (keep the rest of the layout code exactly the same) ...
         
         # Right Y-axis (Trend Line)
         yaxis2=dict(
-            title=dict(text="Trend", font=dict(weight="bold")), # Made axis title bold
+            title=dict(text="Trend", font=dict(weight="bold", color="#e0e0e0")),
             overlaying="y",
             side="right",
             showgrid=False, 
             zeroline=False,
-            tickfont=dict(weight="bold")
+            tickfont=dict(weight="bold", color="#e0e0e0") # <-- ADDED COLOR
         ),
         
-        # Legend settings
+        # Legend
         legend=dict(
             orientation="h",
             yanchor="bottom",
-            y=1.05,          # Pushed the legend slightly up
-            xanchor="center", # Centered it
-            x=0.5,            # Centered it
+            y=1.05,          
+            xanchor="center", 
+            x=0.5,            
             font=dict(color="#ffffff", weight="bold"),
             bgcolor="rgba(0,0,0,0)"
         ),
         
+        # X-Axis
         xaxis=dict(
             tickangle=45,
             showgrid=False,
-            tickfont=dict(weight="bold") # Made X-axis labels bold
+            tickfont=dict(weight="bold", color="#e0e0e0") # <-- ADDED COLOR
         )
     )
     return fig
