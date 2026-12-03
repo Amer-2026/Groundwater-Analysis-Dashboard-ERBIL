@@ -27,6 +27,8 @@ from folium.plugins import Fullscreen, MousePosition, Draw
 from streamlit_folium import st_folium
 
 import base64
+import pyproj
+import mgrs
 
 def get_base64_image(image_path):
     try:
@@ -2161,37 +2163,74 @@ def main():
                     if st.session_state.get("show_location_form", False):
                         with st.container(key="location_form_wrap"):
                             st.markdown("### 📍 Specify Location")
-                            st.caption("Enter coordinates in Decimal Degrees (DD). Example: 36.19120, 44.00940")
                             
-                            col_lat, col_lng = st.columns(2)
-                            with col_lat:
-                                lat_val = st.number_input(
-                                    "Latitude",
-                                    min_value=-90.0,
-                                    max_value=90.0,
-                                    value=float(st.session_state.get("search_lat") or 36.19),
-                                    step=0.00001,
-                                    format="%.5f",
-                                    key="inline_lat",
-                                )
-                            with col_lng:
-                                lng_val = st.number_input(
-                                    "Longitude",
-                                    min_value=-180.0,
-                                    max_value=180.0,
-                                    value=float(st.session_state.get("search_lng") or 44.01),
-                                    step=0.00001,
-                                    format="%.5f",
-                                    key="inline_lng",
-                                )
+                            # 1. Coordinate System Selector
+                            coord_type = st.radio(
+                                "Select Coordinate System",
+                                ["WGS84 (Decimal Degrees)", "UTM (Meters)", "MGRS (Military Grid)"],
+                                horizontal=True,
+                                label_visibility="collapsed"
+                            )
+                            
+                            st.markdown("<br>", unsafe_allow_html=True)
+                            
+                            final_lat, final_lng = None, None
+
+                            # 2. Render inputs based on the selection
+                            if coord_type == "WGS84 (Decimal Degrees)":
+                                col_lat, col_lng = st.columns(2)
+                                with col_lat:
+                                    lat_val = st.number_input("Latitude", min_value=-90.0, max_value=90.0, value=float(st.session_state.get("search_lat") or 36.19), step=0.00001, format="%.5f", key="wgs_lat")
+                                with col_lng:
+                                    lng_val = st.number_input("Longitude", min_value=-180.0, max_value=180.0, value=float(st.session_state.get("search_lng") or 44.01), step=0.00001, format="%.5f", key="wgs_lng")
+                                final_lat, final_lng = lat_val, lng_val
+
+                            elif coord_type == "UTM (Meters)":
+                                col_zone, col_hem = st.columns(2)
+                                with col_zone:
+                                    utm_zone = st.number_input("UTM Zone (1-60)", min_value=1, max_value=60, value=38, step=1, key="utm_zone")
+                                with col_hem:
+                                    utm_hem = st.selectbox("Hemisphere", ["N", "S"], key="utm_hem")
+                                
+                                col_e, col_n = st.columns(2)
+                                with col_e:
+                                    easting = st.number_input("Easting (m)", value=413000.0, step=10.0, key="utm_e")
+                                with col_n:
+                                    northing = st.number_input("Northing (m)", value=4000000.0, step=10.0, key="utm_n")
+                                
+                                # Convert UTM to WGS84
+                                try:
+                                    utm_crs = f"+proj=utm +zone={utm_zone} {'+south' if utm_hem == 'S' else ''} +datum=WGS84 +units=m +no_defs"
+                                    wgs84_crs = "+proj=longlat +datum=WGS84 +no_defs"
+                                    transformer = pyproj.Transformer.from_crs(utm_crs, wgs84_crs, always_xy=True)
+                                    final_lng, final_lat = transformer.transform(easting, northing)
+                                except Exception as e:
+                                    st.error(f"Invalid UTM coordinates: {e}")
+
+                            elif coord_type == "MGRS (Military Grid)":
+                                mgrs_str = st.text_input("MGRS String (e.g., 38SMB1234567890)", value="38SMB413000400000", key="mgrs_input")
+                                try:
+                                    m = mgrs.MGRS()
+                                    lat_m, lon_m = m.toLatLon(mgrs_str)
+                                    final_lat, final_lng = float(lat_m), float(lon_m)
+                                    st.caption(f"Parsed WGS84: {final_lat:.5f}, {final_lng:.5f}")
+                                except Exception as e:
+                                    st.error(f"Invalid MGRS string: {e}")
+
+                            st.markdown("<br>", unsafe_allow_html=True)
+
+                            # 3. OK and Cancel Buttons
                             col_ok, col_cancel = st.columns([1, 1])
                             with col_ok:
                                 if st.button("✅ OK", key="inline_ok", type="primary", use_container_width=True):
-                                    st.session_state.search_lat = lat_val
-                                    st.session_state.search_lng = lng_val
-                                    st.session_state.search_pending = True
-                                    st.session_state.show_location_form = False
-                                    st.rerun()
+                                    if final_lat is not None and final_lng is not None:
+                                        st.session_state.search_lat = final_lat
+                                        st.session_state.search_lng = final_lng
+                                        st.session_state.search_pending = True
+                                        st.session_state.show_location_form = False
+                                        st.rerun()
+                                    else:
+                                        st.error("Could not convert coordinates. Please check your input.")
                             with col_cancel:
                                 if st.button("❌ Cancel", key="inline_cancel", use_container_width=True):
                                     st.session_state.show_location_form = False
