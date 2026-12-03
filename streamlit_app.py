@@ -1151,11 +1151,11 @@ def main():
             background: rgba(232, 28, 255, 0.12) !important;
             box-shadow: 0 0 20px rgba(232, 28, 255, 0.4) !important;
         }
-        /* Map Border - Light Blue-Gray, No Rounded Corners */
+        /* Map Border - Dark Gray, No Rounded Corners */
         div.stElementContainer:has(> div > iframe[title="streamlit_folium.st_folium"]) > div,
         div:has(> iframe[title="streamlit_folium.st_folium"]),
         div[data-testid="stIFrame"] {
-            border: 8px solid #bbc7dc !important; /* 8px Light Blue-Gray border */
+            border: 8px solid #bbc7dc !important;
             border-radius: 0px !important; 
             overflow: hidden !important;
             box-shadow: none !important;
