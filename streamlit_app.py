@@ -1146,9 +1146,12 @@ def main():
         }
         /* Map Border - Dark Gray, No Rounded Corners */
         div.stElementContainer:has(> div > iframe[title="streamlit_folium.st_folium"]) > div,
-        div:has(> iframe[title="streamlit_folium.st_folium"]) {
-            border: 8px solid #bbc7dc !important;
-            ...
+        div:has(> iframe[title="streamlit_folium.st_folium"]),
+        div[data-testid="stIFrame"] {
+            border: none !important;
+            border-radius: 12px !important;
+            overflow: hidden !important;
+            box-shadow: none !important;
         }
         div[data-testid="stIFrame"] {
             border: 4px solid #e81cff !important;
