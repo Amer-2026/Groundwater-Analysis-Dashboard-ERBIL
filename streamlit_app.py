@@ -2316,7 +2316,9 @@ def main():
                         center_lon = float(_search_lng)
                         zoom = 15
 
-                        m = create_base_map(center_lat, center_lon, zoom)
+                    m = create_base_map(center_lat, center_lon, zoom)
+                    ee_image = ee.Image(selected_asset)
+
                     opacity = st.session_state.get("opacity", 0.7)
                     vis_params = get_vis_params(selected_map_layer, selected_asset)
                     vis_params["opacity"] = opacity
@@ -2341,33 +2343,32 @@ def main():
                         ).add_to(m)
                     
                     st.session_state["search_pending"] = False
-                    # --- DRAW THE SHAPEFILE BORDER (FINAL ATTEMPT) ---
+                    
+                    # --- DRAW THE SHAPEFILE BORDER ---
                     boundary_asset = cfg.get("boundary_asset")
                     if boundary_asset:
                         try:
                             boundary_fc = ee.FeatureCollection(boundary_asset)
                             geojson_data = boundary_fc.getInfo()
                             
-                            # Draw the boundary directly onto the map
                             folium.GeoJson(
                                 geojson_data,
                                 name="Region Boundary",
                                 style_function=lambda x: {
                                     "color": "#e81cff",         # Neon pink
                                     "weight": 4,                # Thicker line
-                                    "fillColor": "#e81cff",     # Pink fill (helps st_folium render it)
+                                    "fillColor": "#e81cff",     # Pink fill
                                     "fillOpacity": 0.1,         # 10% opacity
                                     "dashArray": "5, 5"
                                 }
                             ).add_to(m)
                             
-                            # Add a small debug message (remove this later if it works)
                             st.toast("Boundary Shapefile loaded successfully!", icon="📍")
                             
                         except Exception as e:
                             st.error(f"Could not load boundary: {e}")
 
-                    folium.LayerControl().add_to(m)
+                    # Add Layer Control at the very end
                     folium.LayerControl().add_to(m)
 
                     map_data = st_folium(
