@@ -2359,13 +2359,39 @@ def main():
                     m = create_base_map(center_lat, center_lon, zoom)
                     ee_image = ee.Image(selected_asset)
 
-                    # --- DRAW THE SHAPEFILE BORDER ---
+                    opacity = st.session_state.get("opacity", 0.7)
+                    vis_params = get_vis_params(selected_map_layer, selected_asset)
+                    vis_params["opacity"] = opacity
+
+                    # 1. Draw the image layer
+                    add_ee_layer(
+                        m,
+                        ee_image,
+                        vis_params,
+                        f"{t(selected_map_layer)} {t('layer')}",
+                    )
+                    add_colormap(m, vis_params, selected_map_layer)
+
+                    if st.session_state.get("search_pending"):
+                        folium.Marker(
+                            location=[
+                                st.session_state.get("search_lat"),
+                                st.session_state.get("search_lng"),
+                            ],
+                            popup=f"Searched: {st.session_state.get('search_lat'):.5f}, {st.session_state.get('search_lng'):.5f}",
+                            tooltip="Searched location",
+                            icon=folium.Icon(color="red", icon="map-marker", prefix="fa"),
+                        ).add_to(m)
+                    
+                    st.session_state["search_pending"] = False
+
+                    # 2. Draw the boundary border (on top of the image)
                     boundary_asset = cfg.get("boundary_asset")
                     if boundary_asset:
                         add_shapefile_border(m, boundary_asset, cfg)
-                    
-                    opacity = st.session_state.get("opacity", 0.7)
-                    vis_params = get_vis_params(selected_map_layer, selected_asset)
+
+                    # 3. Add Layer control at the very end
+                    folium.LayerControl().add_to(m)
 
                     map_data = st_folium(
                         m,
