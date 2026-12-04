@@ -2316,7 +2316,7 @@ def main():
                         center_lon = float(_search_lng)
                         zoom = 15
 
-                    m = create_base_map(center_lat, center_lon, zoom)
+                        m = create_base_map(center_lat, center_lon, zoom)
                     opacity = st.session_state.get("opacity", 0.7)
                     vis_params = get_vis_params(selected_map_layer, selected_asset)
                     vis_params["opacity"] = opacity
