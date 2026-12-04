@@ -2318,6 +2318,28 @@ def main():
 
                     m = create_base_map(center_lat, center_lon, zoom)
                     ee_image = ee.Image(selected_asset)
+                                        # --- DRAW THE SHAPEFILE BORDER ---
+                    boundary_asset = cfg.get("boundary_asset")
+                    if boundary_asset:
+                        try:
+                            # Load the shapefile from GEE
+                            boundary_fc = ee.FeatureCollection(boundary_asset)
+                            
+                            # Convert to a Folium GeoJSON layer
+                            geojson_data = boundary_fc.getInfo()
+                            
+                            folium.GeoJson(
+                                geojson_data,
+                                name="Region Boundary",
+                                style_function=lambda x: {
+                                    "color": "#e81cff",       # Neon pink border (matching your theme)
+                                    "weight": 3,              # Border thickness
+                                    "fillColor": "rgba(0,0,0,0)", # Fully transparent fill
+                                    "dashArray": "5, 5"       # Dashed line
+                                }
+                            ).add_to(m)
+                        except Exception as e:
+                            st.warning(f"Could not load boundary shapefile: {e}")
 
                     opacity = st.session_state.get("opacity", 0.7)
                     vis_params = get_vis_params(selected_map_layer, selected_asset)
