@@ -2324,21 +2324,54 @@ def main():
                         try:
                             # Load the shapefile from GEE
                             boundary_fc = ee.FeatureCollection(boundary_asset)
-                            
-                            # Convert to a Folium GeoJSON layer
                             geojson_data = boundary_fc.getInfo()
                             
-                            # Create a styled tooltip (optional, makes it look professional)
-                            folium.GeoJson(
-                                geojson_data,
-                                name="Region Boundary",
-                                style_function=lambda x: {
-                                    "color": "#e81cff",         # Neon pink border
-                                    "weight": 4,                # Slightly thicker line
-                                    "fillColor": "rgba(232, 28, 255, 0.1)", # Very faint pink fill
-                                    "dashArray": "5, 5"         # Dashed line
-                                }
-                            ).add_to(m)
+                            # Create a layer group for the boundary
+                            boundary_layer = folium.FeatureGroup(name="Region Boundary")
+                            
+                            # Iterate through features and draw them manually (Bulletproof method)
+                            for feature in geojson_data.get("features", []):
+                                geom = feature.get("geometry", {})
+                                geom_type = geom.get("type")
+                                coords = geom.get("coordinates")
+                                
+                                if not coords:
+                                    continue
+                                    
+                                # Draw polygons
+                                if geom_type == "Polygon":
+                                    # GeoJSON polygons can have holes, so we draw the outer ring
+                                    for ring in coords:
+                                        # Folium expects [lat, lon], GeoJSON is [lon, lat]
+                                        lat_lon = [[pt[1], pt[0]] for pt in ring]
+                                        folium.Polygon(
+                                            locations=lat_lon,
+                                            color="#e81cff",       # Neon pink
+                                            weight=4,              
+                                            fill=True,
+                                            fill_color="#e81cff",
+                                            fill_opacity=0.1,
+                                            dash_array="5, 5"
+                                        ).add_to(boundary_layer)
+                                
+                                # Draw MultiPolygons
+                                elif geom_type == "MultiPolygon":
+                                    for polygon in coords:
+                                        for ring in polygon:
+                                            lat_lon = [[pt[1], pt[0]] for pt in ring]
+                                            folium.Polygon(
+                                                locations=lat_lon,
+                                                color="#e81cff",
+                                                weight=4,
+                                                fill=True,
+                                                fill_color="#e81cff",
+                                                fill_opacity=0.1,
+                                                dash_array="5, 5"
+                                            ).add_to(boundary_layer)
+                                            
+                            # Add the boundary layer to the map
+                            boundary_layer.add_to(m)
+                            
                         except Exception as e:
                             st.error(f"Could not load boundary shapefile: {e}")
 
