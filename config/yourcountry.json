@@ -8,5 +8,6 @@
   "center_lon": 43.82,
   "zoom": 10,
   "wapor_region_code": "Erbil",
+  "boundary_asset": "projects/grandwateranalysis-sep2026/assets/Erbil_Shamamk",
   "native_scale_m": 20
 }
