@@ -2359,57 +2359,13 @@ def main():
                     m = create_base_map(center_lat, center_lon, zoom)
                     ee_image = ee.Image(selected_asset)
 
-                    opacity = st.session_state.get("opacity", 0.7)
-                    vis_params = get_vis_params(selected_map_layer, selected_asset)
-                    vis_params["opacity"] = opacity
-
-                    add_ee_layer(
-                        m,
-                        ee_image,
-                        vis_params,
-                        f"{t(selected_map_layer)} {t('layer')}",
-                    )
-                    add_colormap(m, vis_params, selected_map_layer)
-
-                    if st.session_state.get("search_pending"):
-                        folium.Marker(
-                            location=[
-                                st.session_state.get("search_lat"),
-                                st.session_state.get("search_lng"),
-                            ],
-                            popup=f"Searched: {st.session_state.get('search_lat'):.5f}, {st.session_state.get('search_lng'):.5f}",
-                            tooltip="Searched location",
-                            icon=folium.Icon(color="red", icon="map-marker", prefix="fa"),
-                        ).add_to(m)
-                    
-                    st.session_state["search_pending"] = False
-                    
                     # --- DRAW THE SHAPEFILE BORDER ---
                     boundary_asset = cfg.get("boundary_asset")
                     if boundary_asset:
-                        try:
-                            boundary_fc = ee.FeatureCollection(boundary_asset)
-                            geojson_data = boundary_fc.getInfo()
-                            
-                            folium.GeoJson(
-                                geojson_data,
-                                name="Region Boundary",
-                                style_function=lambda x: {
-                                    "color": "#e81cff",         # Neon pink
-                                    "weight": 4,                # Thicker line
-                                    "fillColor": "#e81cff",     # Pink fill
-                                    "fillOpacity": 0.1,         # 10% opacity
-                                    "dashArray": "5, 5"
-                                }
-                            ).add_to(m)
-                            
-                            st.toast("Boundary Shapefile loaded successfully!", icon="📍")
-                            
-                        except Exception as e:
-                            st.error(f"Could not load boundary: {e}")
-
-                    # Add Layer Control at the very end
-                    folium.LayerControl().add_to(m)
+                        add_shapefile_border(m, boundary_asset, cfg)
+                    
+                    opacity = st.session_state.get("opacity", 0.7)
+                    vis_params = get_vis_params(selected_map_layer, selected_asset)
 
                     map_data = st_folium(
                         m,
