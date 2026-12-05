@@ -405,9 +405,14 @@ def parse_asset_date(asset_id):
     try:
         parts = asset_id.split("_")
         year, month = parts[-2], parts[-1]
+        
+        # Check if the last two parts are actually numbers (Year and Month)
+        if not (year.isdigit() and month.isdigit()):
+            # If it's not a date (e.g., a shapefile name), skip it silently
+            return None
+            
         return datetime.strptime(f"{year}-{month}-01", "%Y-%m-%d")
     except Exception:
-        st.warning(f"{t('error_parse_date')}: {asset_id}")
         return None
 
 
