@@ -1767,22 +1767,14 @@ def main():
     # Use columns for layout, but force them onto one line with CSS
     c1, c2, c3, c4, c5, c6 = st.columns([3.2, 0.8, 0.7, 0.7, 0.7, 0.7])
     
-    # Info Dropdown (Matches Abstraction/Recharge)
+    # Info Button (Opens Guide Directly)
     with c3:
-        info_labels = ["📄 Indicators Guide"] 
+        pdf_url = "https://raw.githubusercontent.com/Amer-2026/Groundwater-Analysis-Dashboard-ERBIL/main/Indicators%20Guide%20.pdf"
         
-        # Save the selection in session_state so it doesn't reset on rerun
-        if "info_selection" not in st.session_state:
-            st.session_state.info_selection = None
-
-        selected_info = st.selectbox(
-            "Info",
-            options=info_labels,
-            index=None,
-            placeholder="ℹ️ Info",
-            key="info_selector",
-            label_visibility="collapsed",
-            on_change=lambda: st.session_state.update({"info_selection": st.session_state.info_selector})
+        st.link_button(
+            "ℹ️ Info", 
+            pdf_url, 
+            use_container_width=True
         )
         
         # Use the saved session state to determine whether to show the button
