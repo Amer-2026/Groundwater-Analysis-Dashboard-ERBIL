@@ -695,7 +695,7 @@ def add_colormap(m, vis_params, parameter):
 
     # Build tick labels vertically (top to bottom)
     tick_labels = "".join(
-        f'<div style="margin: 4px 0;">{v:,.0f}</div>' # Slightly more margin for bigger font
+        f'<div style="margin: 4px 0;">{v:,.0f}</div>'
         for v in reversed(tick_values)
     )
 
@@ -703,7 +703,7 @@ def add_colormap(m, vis_params, parameter):
     <div style="
         position: absolute;
         top: 50%; 
-        right: 60px; /* <--- MOVED LEFT (Increased from 20px to 60px) */
+        right: 10px; /* <--- MOVED CLOSER TO THE RIGHT EDGE (from 60px to 10px) */
         transform: translateY(-50%); 
         background: transparent; 
         border: none; 
@@ -714,35 +714,35 @@ def add_colormap(m, vis_params, parameter):
         display: flex;
         flex-direction: row; 
         align-items: center;
-        gap: 12px; /* Slightly larger gap between bar and text */
+        gap: 8px; /* Slightly tighter gap */
     ">
-        <!-- 1. The Title (Rotated) - Larger Font -->
+        <!-- 1. The Title (Rotated) -->
         <div style="
             color: #000000; 
             font-weight: 700;
-            font-size: 18px; /* <--- BIGGER FONT */
+            font-size: 18px; 
             writing-mode: vertical-rl; 
             transform: rotate(180deg); 
             text-align: center;
         ">{title}</div>
 
-        <!-- 2. The vertical color bar - Taller (280px) -->
+        <!-- 2. The vertical color bar - THINNER (12px) -->
         <div style="
-            height: 280px; /* <--- TALLER */
-            width: 22px; /* <--- SLIGHTLY WIDER FOR PROPORTION */
+            height: 280px; 
+            width: 12px; /* <--- THINNER (was 22px) */
             border-radius: 3px;
             border: 1px solid rgba(0, 0, 0, 0.5); 
             background: linear-gradient(to top, {vertical_stops}); 
         "></div>
         
-        <!-- 3. The vertical labels - Larger Font -->
+        <!-- 3. The vertical labels -->
         <div style="
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            height: 280px; /* <--- MATCHES BAR HEIGHT */
+            height: 280px; 
             color: #000000; 
-            font-size: 14px; /* <--- BIGGER FONT */
+            font-size: 14px; 
             font-weight: 700;
             text-align: left;
         ">
