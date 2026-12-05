@@ -1817,12 +1817,7 @@ def main():
         # Changed to BLOB instead of RAW, and removed the .pdf extension
         pdf_url = "https://github.com/Amer-2026/Groundwater-Analysis-Dashboard-ERBIL/blob/main/Dashboard%20Guide.pdf"
         
-        st.link_button(
-            "ℹ️ Info", 
-            pdf_url, 
-            use_container_width=True
-        )
-        
+        st.link_button(t("info_btn"), pdf_url, use_container_width=True)
         # Use the saved session state to determine whether to show the button
         active_info = st.session_state.get("info_selection")
         
@@ -1943,7 +1938,7 @@ def main():
         abs_options = ["Off", "abstraction_mm", "abstraction_m3"]
         
         # The first item is always red. The others are green.
-        abs_labels = ["🔴 Abstraction (Off)", f"🟢 {t('nav_abstraction_mm')}", f"🟢 {t('nav_abstraction_m3')}"]
+        abs_labels = [f"🔴 {t('nav_abstraction_mm')} (Off)", f"🟢 {t('nav_abstraction_mm')}", f"🟢 {t('nav_abstraction_m3')}"]
         
         current_abs = st.session_state.get("sel_abs", "abstraction_mm")
         current_abs_idx = abs_options.index(current_abs) if current_abs in abs_options else 1
@@ -1967,7 +1962,7 @@ def main():
         rc_options = ["Off", "recharge_mm", "recharge_m3"]
         
         # The first item is always red. The others are green.
-        rc_labels = ["🔴 Recharge (Off)", f"🟢 {t('nav_recharge_mm')}", f"🟢 {t('nav_recharge_m3')}"]
+        rc_labels = [f"🔴 {t('nav_recharge_mm')} (Off)", f"🟢 {t('nav_recharge_mm')}", f"🟢 {t('nav_recharge_m3')}"]
         
         current_rc = st.session_state.get("sel_rc", "Off")
         current_rc_idx = rc_options.index(current_rc) if current_rc in rc_options else 0
@@ -1991,7 +1986,7 @@ def main():
         ana_options = ["Off", "wsi", "water_balance", "irrigation", "climate_header", "aeti", "pet", "precip", "pwl"]
         
         ana_labels = [
-            "🔴 Analysis (Off)",
+            f"🔴 {t('nav_analysis')} (Off)",
             f"🟢 {t('nav_wsi')}",
             f"🟢 {t('nav_water_balance')}",
             f"🟢 {t('nav_irrigation')}",
