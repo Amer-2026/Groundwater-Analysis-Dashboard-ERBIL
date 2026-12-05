@@ -2355,8 +2355,8 @@ def main():
                                 name="Region Boundary",
                                 style_function=lambda x: {
                                     "color": "#a8f368",                      # Bright Green
-                                    "weight": 4,                             # Thicker line
-                                    "fillColor": "rgba(168, 243, 104, 0.1)", # Faint green fill
+                                    "weight": 4,                             
+                                    "fillColor": "rgba(168, 243, 104, 0.1)", 
                                     "fillOpacity": 0.1,
                                     "smoothFactor": 2,           
                                 }
