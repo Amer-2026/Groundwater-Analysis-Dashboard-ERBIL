@@ -1693,17 +1693,32 @@ def main():
         div[class*="st-key-location_form_wrap"] div[data-testid="stSelectbox"] label {
             display: none !important;
         }
-                /* Force link buttons to be green */
-        div[data-testid="stLinkButton"] button {
+        /* Force link buttons to be green (targeting both stLinkButton and a) */
+        div[data-testid="stLinkButton"] {
+            display: block !important;
+            width: 100% !important;
+        }
+        div[data-testid="stLinkButton"] a {
             background-color: #a8f368 !important;
             color: #1a0a2e !important;
             border: none !important;
             font-weight: 700 !important;
+            font-size: 14px !important;
             border-radius: 8px !important;
+            height: 38px !important;
+            min-height: 38px !important;
+            width: 100% !important;
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+            padding: 0 !important;
+            text-decoration: none !important; /* Removes the underline */
+            box-shadow: none !important;
         }
-        div[data-testid="stLinkButton"] button:hover {
+        div[data-testid="stLinkButton"] a:hover {
             background-color: #8fd154 !important;
             color: #1a0a2e !important;
+            box-shadow: 0 2px 15px rgba(168, 243, 104, 0.4) !important;
         }
     </style>
     """
@@ -1781,7 +1796,8 @@ def main():
     
     # Info Button (Opens Guide Directly)
     with c3:
-        pdf_url = "https://raw.githubusercontent.com/Amer-2026/Groundwater-Analysis-Dashboard-ERBIL/main/Indicators%20Guide%20.pdf"
+        # Changed to BLOB instead of RAW, and removed the .pdf extension
+        pdf_url = "https://github.com/Amer-2026/Groundwater-Analysis-Dashboard-ERBIL/blob/main/Indicators%20Guide%20"
         
         st.link_button(
             "ℹ️ Info", 
