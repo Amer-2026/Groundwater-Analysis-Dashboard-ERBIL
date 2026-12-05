@@ -690,21 +690,21 @@ def add_colormap(m, vis_params, parameter):
     # Build the color gradient vertically (bottom to top)
     vertical_stops = ", ".join(
         f"{color} {int(i * 100 / (n - 1))}%"
-        for i, color in enumerate(reversed(palette)) # Reversed so low values are at the bottom
+        for i, color in enumerate(reversed(palette))
     )
 
     # Build tick labels vertically (top to bottom)
     tick_labels = "".join(
         f'<div style="margin: 2px 0;">{v:,.0f}</div>'
-        for v in reversed(tick_values) # Reversed so max is at the top
+        for v in reversed(tick_values)
     )
 
     legend_html = f"""
     <div style="
         position: absolute;
-        top: 50%; /* Move to middle vertically */
-        right: 20px; /* Move to right side */
-        transform: translateY(-50%); /* Perfectly center vertically */
+        top: 50%; 
+        right: 20px; 
+        transform: translateY(-50%); 
         background: transparent; 
         border: none; 
         padding: 0; 
@@ -712,25 +712,35 @@ def add_colormap(m, vis_params, parameter):
         font-family: 'Source Sans Pro', 'Segoe UI', Arial, sans-serif;
         text-shadow: 1px 1px 2px rgba(255,255,255,0.8); 
         display: flex;
-        flex-direction: row; /* Arrange items side by side */
+        flex-direction: row; 
         align-items: center;
         gap: 10px;
     ">
-        <!-- The vertical color bar -->
+        <!-- 1. The Title (Rotated) - Now on the far left -->
         <div style="
-            height: 150px;
+            color: #000000; 
+            font-weight: 700;
+            font-size: 14px;
+            writing-mode: vertical-rl; 
+            transform: rotate(180deg); 
+            text-align: center;
+        ">{title}</div>
+
+        <!-- 2. The vertical color bar - Taller now (200px) -->
+        <div style="
+            height: 200px; /* <--- INCREASED HEIGHT */
             width: 16px;
             border-radius: 3px;
             border: 1px solid rgba(0, 0, 0, 0.5); 
-            background: linear-gradient(to top, {vertical_stops}); /* Vertical gradient */
+            background: linear-gradient(to top, {vertical_stops}); 
         "></div>
         
-        <!-- The vertical labels -->
+        <!-- 3. The vertical labels - Now on the far right -->
         <div style="
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            height: 150px;
+            height: 200px; /* <--- MATCHES BAR HEIGHT */
             color: #000000; 
             font-size: 11px;
             font-weight: 700;
@@ -738,16 +748,6 @@ def add_colormap(m, vis_params, parameter):
         ">
             {tick_labels}
         </div>
-        
-        <!-- The Title (rotated so it fits nicely) -->
-        <div style="
-            color: #000000; 
-            font-weight: 700;
-            font-size: 14px;
-            writing-mode: vertical-rl; /* Rotates text vertically */
-            transform: rotate(180deg); /* Flips it so it reads bottom to top */
-            text-align: center;
-        ">{title}</div>
     </div>
     """
     m.get_root().html.add_child(folium.Element(legend_html))
