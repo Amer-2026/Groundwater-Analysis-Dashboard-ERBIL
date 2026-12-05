@@ -1779,9 +1779,16 @@ def main():
             label_visibility="collapsed"
         )
         
+        # When the user selects the guide, show a button to open the PDF
         if selected_info == "📄 Indicators Guide":
-            pdf_url = "https://github.com/Amer-2026/Groundwater-Analysis-Dashboard-ERBIL/blob/main/Dashboard_Guide.pdf"
-            st.markdown(f'<meta http-equiv="refresh" content="0; url={pdf_url}">', unsafe_allow_html=True)
+            # NOTE: I replaced the space in the filename with %20 so GitHub can read it!
+            pdf_url = "https://github.com/Amer-2026/Groundwater-Analysis-Dashboard-ERBIL/blob/main/Indicators%20Guide%20.pdf"
+            
+            st.link_button(
+                "📥 Open Guide (PDF)", 
+                pdf_url, 
+                use_container_width=True
+            )
             
     # Reset Button (c4)
     with c4:
