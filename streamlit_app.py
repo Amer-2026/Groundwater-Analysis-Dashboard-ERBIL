@@ -670,8 +670,9 @@ def selection_to_ee_geometry(selection):
 
 def add_colormap(m, vis_params, parameter):
     """Render a custom HTML legend with title on top, units, and clean styling."""
-    # Get the title without adding the unit, since the parameter name already includes it (e.g., mm)
+    # Just use the translation for the title, no units attached!
     title = t(parameter)
+    
     palette = vis_params["palette"]
     vmin = vis_params["min"]
     vmax = vis_params["max"]
