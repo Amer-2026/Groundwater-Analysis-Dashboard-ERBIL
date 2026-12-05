@@ -691,17 +691,16 @@ def add_colormap(m, vis_params, parameter):
         position: absolute;
         bottom: 30px;
         right: 20px;
-        background: rgba(255, 255, 255, 0.85); /* <--- Changed to white/transparent */
-        border: 2px solid rgba(180, 41, 249, 0.8);
-        border-radius: 10px;
-        padding: 12px 16px;
+        background: transparent; /* NO BACKGROUND */
+        border: none; /* NO BORDER */
+        padding: 0; /* REMOVED PADDING */
         min-width: 260px;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
         z-index: 999;
         font-family: 'Source Sans Pro', 'Segoe UI', Arial, sans-serif;
+        text-shadow: 1px 1px 2px rgba(255,255,255,0.8); /* Adds a tiny white glow so text is readable on dark maps */
     ">
         <div style="
-            color: #000000; /* <--- Changed to black text */
+            color: #000000; 
             font-weight: 700;
             font-size: 14px;
             margin-bottom: 10px;
@@ -710,14 +709,14 @@ def add_colormap(m, vis_params, parameter):
         <div style="
             height: 14px;
             border-radius: 3px;
-            border: 1px solid rgba(0, 0, 0, 0.2); /* <--- Darker border for contrast */
+            border: 1px solid rgba(0, 0, 0, 0.5); /* Keeps a thin border around the color bar only */
             background: linear-gradient(to right, {stops});
             margin-bottom: 6px;
         "></div>
         <div style="
             display: flex;
             justify-content: space-between;
-            color: #000000; /* <--- Changed to black text */
+            color: #000000; 
             font-size: 11px;
             font-weight: 600;
         ">{tick_labels}</div>
