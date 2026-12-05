@@ -1,13 +1,13 @@
 {
-  "key": "Iraq",
-  "name_en": "Iraq — Erbil",
-  "name_ar": "العراق — اربيل",
-  "flag": "",
-  "asset_path": "projects/grandwateranalysis-sep2026/assets/GW_Analysis_ERB_9_Sep_2026",
-  "center_lat": 36.05,
-  "center_lon": 43.82,
-  "zoom": 10,
-  "wapor_region_code": "Erbil",
-  "boundary_asset": "projects/ee-amerkhudhur1/assets/L3-ERB-2nov2023",
-  "native_scale_m": 20
+    "key": "Iraq",
+    "name_en": "Iraq — Erbil",
+    "name_ar": "العراق — اربيل",
+    "flag": "🇮🇶",
+    "asset_path": "projects/grandwateranalysis-sep2026/assets/GW_Analysis_ERB_9_Sep_2026",
+    "boundary_asset": "projects/ee-amerkhudhur1/assets/L3-ERB-2nov2023",
+    "center_lat": 36.05,
+    "center_lon": 43.82,
+    "zoom": 10,
+    "wapor_region_code": "Erbil",
+    "native_scale_m": 20
 }
