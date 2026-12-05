@@ -2359,32 +2359,14 @@ def main():
                     m = create_base_map(center_lat, center_lon, zoom)
                     ee_image = ee.Image(selected_asset)
 
-                    # --- DRAW THE BORDER DIRECTLY IN GEE ---
-                    boundary_asset = cfg.get("boundary_asset")
-                    if boundary_asset:
-                        try:
-                            boundary_fc = ee.FeatureCollection(boundary_asset)
-                            boundary_image = ee.Image().byte().paint(
-                                featureCollection=boundary_fc, 
-                                color=1, 
-                                width=4
-                            )
-                            ee_image = ee_image.blend(boundary_image)
-                            
-                            # Setup vis_params AND add the pink border color
-                            vis_params = get_vis_params(selected_map_layer, selected_asset)
-                            vis_params["palette"] = vis_params.get("palette", []) + ["#e81cff"]
-                            vis_params["opacity"] = st.session_state.get("opacity", 0.7)
-                            
-                        except Exception as e:
-                            st.warning(f"⚠️ Could not draw border: {e}")
-                            # Fallback to normal vis_params if border fails
-                            vis_params = get_vis_params(selected_map_layer, selected_asset)
-                            vis_params["opacity"] = st.session_state.get("opacity", 0.7)
-                    else:
-                        vis_params = get_vis_params(selected_map_layer, selected_asset)
-                        vis_params["opacity"] = st.session_state.get("opacity", 0.7)
+                    m = create_base_map(center_lat, center_lon, zoom)
+                    ee_image = ee.Image(selected_asset)
 
+                    opacity = st.session_state.get("opacity", 0.7)
+                    vis_params = get_vis_params(selected_map_layer, selected_asset)
+                    vis_params["opacity"] = opacity
+
+                    # 1. Draw the image layer first
                     add_ee_layer(
                         m,
                         ee_image,
@@ -2392,6 +2374,36 @@ def main():
                         f"{t(selected_map_layer)} {t('layer')}",
                     )
                     add_colormap(m, vis_params, selected_map_layer)
+
+                    # 2. Draw the boundary ON TOP of the image using a simplified GeoJSON
+                    boundary_asset = cfg.get("boundary_asset")
+                    if boundary_asset:
+                        try:
+                            # Fetch the asset
+                            boundary_fc = ee.FeatureCollection(boundary_asset)
+                            
+                            # Simplify the geometry (reduces the number of points by 50m)
+                            # This is CRUCIAL to make Folium render it smoothly!
+                            simplified_fc = boundary_fc.map(lambda f: f.simplify(maxError=50))
+                            
+                            # Get the GeoJSON
+                            geojson_data = simplified_fc.getInfo()
+                            
+                            # Draw it as a smooth, glowing vector
+                            folium.GeoJson(
+                                geojson_data,
+                                name="Region Boundary",
+                                style_function=lambda x: {
+                                    "color": "#26C5F3",          # Cyan border (like your image)
+                                    "weight": 4,                 # Thicker line
+                                    "fillColor": "rgba(38, 197, 243, 0.1)", # Faint cyan fill
+                                    "fillOpacity": 0.1,
+                                    "smoothFactor": 2,           # Smooths out the lines
+                                }
+                            ).add_to(m)
+                            
+                        except Exception as e:
+                            st.warning(f"Could not load boundary: {e}")
 
                     if st.session_state.get("search_pending"):
                         folium.Marker(
