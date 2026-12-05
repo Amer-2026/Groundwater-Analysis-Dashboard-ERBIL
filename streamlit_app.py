@@ -1770,19 +1770,26 @@ def main():
     # Info Dropdown (Matches Abstraction/Recharge)
     with c3:
         info_labels = ["📄 Indicators Guide"] 
+        
+        # Save the selection in session_state so it doesn't reset on rerun
+        if "info_selection" not in st.session_state:
+            st.session_state.info_selection = None
+
         selected_info = st.selectbox(
             "Info",
             options=info_labels,
             index=None,
             placeholder="ℹ️ Info",
             key="info_selector",
-            label_visibility="collapsed"
+            label_visibility="collapsed",
+            on_change=lambda: st.session_state.update({"info_selection": st.session_state.info_selector})
         )
         
-        # When the user selects the guide, show a button to open the PDF
-        if selected_info == "📄 Indicators Guide":
-            # NOTE: I replaced the space in the filename with %20 so GitHub can read it!
-            pdf_url = "https://github.com/Amer-2026/Groundwater-Analysis-Dashboard-ERBIL/blob/main/Indicators%20Guide%20.pdf"
+        # Use the saved session state to determine whether to show the button
+        active_info = st.session_state.get("info_selection")
+        
+        if active_info == "📄 Indicators Guide":
+            pdf_url = "https://raw.githubusercontent.com/Amer-2026/Groundwater-Analysis-Dashboard-ERBIL/main/Indicators%20Guide%20.pdf"
             
             st.link_button(
                 "📥 Open Guide (PDF)", 
