@@ -1851,7 +1851,7 @@ def main():
         
         loc_labels = [
             "▼ Sub-National", 
-            "    Erbil (Shamamk)", 
+            "    Erbil-Shamamk",  # <--- CHANGED NAME HERE
             "▼ National", 
             "    Duhok", 
             "    Hawler (Erbil)", 
