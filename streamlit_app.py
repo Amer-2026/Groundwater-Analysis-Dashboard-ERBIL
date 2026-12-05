@@ -1797,7 +1797,7 @@ def main():
     # Info Button (Opens Guide Directly)
     with c3:
         # Changed to BLOB instead of RAW, and removed the .pdf extension
-        pdf_url = "https://github.com/Amer-2026/Groundwater-Analysis-Dashboard-ERBIL/blob/main/Indicators%20Guide%20"
+        pdf_url = "https://github.com/Amer-2026/Groundwater-Analysis-Dashboard-ERBIL/blob/main/Indicators%20Guide%20.pdf"
         
         st.link_button(
             "ℹ️ Info", 
