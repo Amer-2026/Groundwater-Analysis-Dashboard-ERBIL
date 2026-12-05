@@ -695,7 +695,7 @@ def add_colormap(m, vis_params, parameter):
 
     # Build tick labels vertically (top to bottom)
     tick_labels = "".join(
-        f'<div style="margin: 2px 0;">{v:,.0f}</div>'
+        f'<div style="margin: 4px 0;">{v:,.0f}</div>' # Slightly more margin for bigger font
         for v in reversed(tick_values)
     )
 
@@ -703,7 +703,7 @@ def add_colormap(m, vis_params, parameter):
     <div style="
         position: absolute;
         top: 50%; 
-        right: 20px; 
+        right: 60px; /* <--- MOVED LEFT (Increased from 20px to 60px) */
         transform: translateY(-50%); 
         background: transparent; 
         border: none; 
@@ -714,35 +714,35 @@ def add_colormap(m, vis_params, parameter):
         display: flex;
         flex-direction: row; 
         align-items: center;
-        gap: 10px;
+        gap: 12px; /* Slightly larger gap between bar and text */
     ">
-        <!-- 1. The Title (Rotated) - Now on the far left -->
+        <!-- 1. The Title (Rotated) - Larger Font -->
         <div style="
             color: #000000; 
             font-weight: 700;
-            font-size: 14px;
+            font-size: 18px; /* <--- BIGGER FONT */
             writing-mode: vertical-rl; 
             transform: rotate(180deg); 
             text-align: center;
         ">{title}</div>
 
-        <!-- 2. The vertical color bar - Taller now (200px) -->
+        <!-- 2. The vertical color bar - Taller (280px) -->
         <div style="
-            height: 200px; /* <--- INCREASED HEIGHT */
-            width: 16px;
+            height: 280px; /* <--- TALLER */
+            width: 22px; /* <--- SLIGHTLY WIDER FOR PROPORTION */
             border-radius: 3px;
             border: 1px solid rgba(0, 0, 0, 0.5); 
             background: linear-gradient(to top, {vertical_stops}); 
         "></div>
         
-        <!-- 3. The vertical labels - Now on the far right -->
+        <!-- 3. The vertical labels - Larger Font -->
         <div style="
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            height: 200px; /* <--- MATCHES BAR HEIGHT */
+            height: 280px; /* <--- MATCHES BAR HEIGHT */
             color: #000000; 
-            font-size: 11px;
+            font-size: 14px; /* <--- BIGGER FONT */
             font-weight: 700;
             text-align: left;
         ">
