@@ -1869,7 +1869,7 @@ def main():
         )
 
         mapping_loc = {
-            "    Erbil (Shamamk)": "erbil_shamamk",
+            "    Erbil-Shamamk": "erbil_shamamk",  # <--- UPDATED TO MATCH
             "    Duhok": "duhok",
             "    Hawler (Erbil)": "hawler",
             "    Sulaimaniy": "sulaimaniy",
