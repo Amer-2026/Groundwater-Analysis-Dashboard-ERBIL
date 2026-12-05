@@ -1693,6 +1693,18 @@ def main():
         div[class*="st-key-location_form_wrap"] div[data-testid="stSelectbox"] label {
             display: none !important;
         }
+                /* Force link buttons to be green */
+        div[data-testid="stLinkButton"] button {
+            background-color: #a8f368 !important;
+            color: #1a0a2e !important;
+            border: none !important;
+            font-weight: 700 !important;
+            border-radius: 8px !important;
+        }
+        div[data-testid="stLinkButton"] button:hover {
+            background-color: #8fd154 !important;
+            color: #1a0a2e !important;
+        }
     </style>
     """
     
