@@ -689,27 +689,28 @@ def add_colormap(m, vis_params, parameter):
     legend_html = f"""
     <div style="
         position: absolute;
-        bottom: 30px;
-        right: 20px;
-        background: transparent; /* NO BACKGROUND */
-        border: none; /* NO BORDER */
-        padding: 0; /* REMOVED PADDING */
+        top: 20px; /* <--- CHANGED TO TOP */
+        left: 50%; /* <--- CENTER HORIZONTALLY */
+        transform: translateX(-50%); /* <--- PERFECTLY CENTERS IT */
+        background: transparent; 
+        border: none; 
+        padding: 0; 
         min-width: 260px;
         z-index: 999;
         font-family: 'Source Sans Pro', 'Segoe UI', Arial, sans-serif;
-        text-shadow: 1px 1px 2px rgba(255,255,255,0.8); /* Adds a tiny white glow so text is readable on dark maps */
+        text-shadow: 1px 1px 2px rgba(255,255,255,0.8); 
     ">
         <div style="
             color: #000000; 
             font-weight: 700;
             font-size: 14px;
             margin-bottom: 10px;
-            text-align: left;
+            text-align: center; /* <--- CHANGED TO CENTER TEXT */
         ">{title}</div>
         <div style="
             height: 14px;
             border-radius: 3px;
-            border: 1px solid rgba(0, 0, 0, 0.5); /* Keeps a thin border around the color bar only */
+            border: 1px solid rgba(0, 0, 0, 0.5); 
             background: linear-gradient(to right, {stops});
             margin-bottom: 6px;
         "></div>
