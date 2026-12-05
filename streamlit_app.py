@@ -2364,26 +2364,26 @@ def main():
                     if boundary_asset:
                         try:
                             boundary_fc = ee.FeatureCollection(boundary_asset)
-                            
-                            # Convert the boundary to an image (thickness of 2 pixels)
                             boundary_image = ee.Image().byte().paint(
                                 featureCollection=boundary_fc, 
                                 color=1, 
-                                width=2
+                                width=4
                             )
-                            
-                            # Blend the boundary into the raster image
                             ee_image = ee_image.blend(boundary_image)
                             
+                            # Setup vis_params AND add the pink border color
+                            vis_params = get_vis_params(selected_map_layer, selected_asset)
+                            vis_params["palette"] = vis_params.get("palette", []) + ["#e81cff"]
+                            vis_params["opacity"] = st.session_state.get("opacity", 0.7)
+                            
                         except Exception as e:
-                            st.error(f"Could not draw border: {e}")
-
-                    opacity = st.session_state.get("opacity", 0.7)
-                    vis_params = get_vis_params(selected_map_layer, selected_asset)
-                    vis_params["opacity"] = opacity
-                    
-                    # Add the neon pink color to the palette so the border shows up
-                    vis_params["palette"] = vis_params.get("palette", []) + ["#e81cff"]
+                            st.warning(f"⚠️ Could not draw border: {e}")
+                            # Fallback to normal vis_params if border fails
+                            vis_params = get_vis_params(selected_map_layer, selected_asset)
+                            vis_params["opacity"] = st.session_state.get("opacity", 0.7)
+                    else:
+                        vis_params = get_vis_params(selected_map_layer, selected_asset)
+                        vis_params["opacity"] = st.session_state.get("opacity", 0.7)
 
                     add_ee_layer(
                         m,
