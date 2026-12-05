@@ -412,46 +412,6 @@ def parse_asset_date(asset_id):
 
 
 # ==================== Map helpers ====================
-def add_shapefile_border(m, boundary_asset, cfg):
-    """Bulletproof function to draw a GEE shapefile border on a Folium map."""
-    try:
-        # Load from GEE
-        fc = ee.FeatureCollection(boundary_asset)
-        data = fc.getInfo()
-        
-        # Iterate through features
-        for feature in data.get("features", []):
-            geom = feature.get("geometry", {})
-            geom_type = geom.get("type")
-            coords = geom.get("coordinates")
-            
-            if not coords:
-                continue
-                
-            # Helper to convert [lon, lat] to [lat, lon] and draw
-            def draw_ring(ring):
-                lat_lon = [[pt[1], pt[0]] for pt in ring]
-                folium.PolyLine(
-                    locations=lat_lon,
-                    color="#e81cff",        # Neon pink
-                    weight=5,               # Thick line
-                    opacity=1.0,            # Fully visible
-                    tooltip="Region Boundary"
-                ).add_to(m)
-
-            if geom_type == "Polygon":
-                for ring in coords:
-                    draw_ring(ring)
-            elif geom_type == "MultiPolygon":
-                for polygon in coords:
-                    for ring in polygon:
-                        draw_ring(ring)
-                        
-        return True
-    except Exception as e:
-        import streamlit as st
-        st.error(f"Could not draw border: {e}")
-        return False
 def create_base_map(center_lat, center_lon, zoom):
     """Base map with 4 options: Satellite (default), Streets, Terrain, Humanitarian."""
     m = folium.Map(location=[center_lat, center_lon], zoom_start=zoom,
