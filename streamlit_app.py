@@ -2354,9 +2354,9 @@ def main():
                                 geojson_data,
                                 name="Region Boundary",
                                 style_function=lambda x: {
-                                    "color": "#a8f368",          # <--- CHANGED TO GREEN
-                                    "weight": 4,                 # Thicker line
-                                    "fillColor": "rgba(168, 243, 104, 0.1)", # <--- Faint green fill
+                                    "color": "#a8f368",                      # Bright Green
+                                    "weight": 4,                             # Thicker line
+                                    "fillColor": "rgba(168, 243, 104, 0.1)", # Faint green fill
                                     "fillOpacity": 0.1,
                                     "smoothFactor": 2,           
                                 }
