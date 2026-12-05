@@ -344,8 +344,7 @@ def t(key, **kwargs):
 APP_DIR = Path(__file__).parent
 CONFIG_DIR = APP_DIR / "config"
 
-
-@st.cache_data
+# REMOVED @st.cache_data HERE
 def load_country_configs():
     """Load all country config files."""
     configs = {}
@@ -354,7 +353,8 @@ def load_country_configs():
         for f in sorted(folder.glob("*.json")):
             try:
                 cfg = json.loads(f.read_text(encoding="utf-8"))
-            except (json.JSONDecodeError, OSError):
+            except Exception as e:
+                st.error(f"Failed to read {f.name}: {e}") # <--- ADDED THIS TO SEE ERRORS
                 continue
             if isinstance(cfg, dict) and "key" in cfg and "asset_path" in cfg:
                 configs.setdefault(cfg["key"], cfg)
