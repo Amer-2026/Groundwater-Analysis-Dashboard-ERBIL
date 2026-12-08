@@ -1901,26 +1901,26 @@ def main():
             "halabja"
         ]
         
-       # 1. The translated labels
+        # 1. The translated labels
         loc_labels = [
             f"▼ {t('nav_subnational')}", 
-            "    Erbil-Shamamk", 
+            f"    {t('city_erbil')}",   # <--- Use translation
             f"▼ {t('nav_national')}", 
-            "    Duhok", 
-            "    Hawler-Erbil", 
-            "    Sulaimaniy", 
-            "    Halabja"
+            f"    {t('city_duhok')}",   # <--- Use translation
+            f"    {t('city_hawler')}",  # <--- Use translation
+            f"    {t('city_sulaimaniy')}", # <--- Use translation
+            f"    {t('city_halabja')}"  # <--- Use translation
         ]
 
         # 2. The mapping using the SAME translated labels
         mapping_loc = {
-            f"▼ {t('nav_subnational')}": "subnational_header", # Keep this if you want the header to do nothing
-            "    Erbil-Shamamk": "erbil_shamamk",
-            f"▼ {t('nav_national')}": "national_header",       # Keep this if you want the header to do nothing
-            "    Duhok": "duhok",
-            "    Hawler-Erbil": "hawler",
-            "    Sulaimaniy": "sulaimaniy",
-            "    Halabja": "halabja"
+            f"▼ {t('nav_subnational')}": "subnational_header",
+            f"    {t('city_erbil')}": "erbil_shamamk",  # <--- Match the label
+            f"▼ {t('nav_national')}": "national_header",       
+            f"    {t('city_duhok')}": "duhok",          # <--- Match the label
+            f"    {t('city_hawler')}": "hawler",        # <--- Match the label
+            f"    {t('city_sulaimaniy')}": "sulaimaniy", # <--- Match the label
+            f"    {t('city_halabja')}": "halabja"       # <--- Match the label
         }
 
         selected_label = st.selectbox(
