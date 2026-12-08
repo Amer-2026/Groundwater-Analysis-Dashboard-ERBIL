@@ -1897,13 +1897,13 @@ def main():
         ]
         
         loc_labels = [
-            "▼ Sub-National", 
-            "    Erbil-Shamamk",  # <--- CHANGED NAME HERE
-            "▼ National", 
-            "    Duhok", 
-            "    Hawler (Erbil)", 
-            "    Sulaimaniy", 
-            "    Halabja"
+            f"▼ {t('nav_subnational')}", 
+            f"    {t('nav_erbil')}", 
+            f"▼ {t('nav_national')}", 
+            f"    {t('nav_duhok')}", 
+            f"    {t('nav_hawler')}", 
+            f"    {t('nav_sulaimaniy')}", 
+            f"    {t('nav_halabja')}"
         ]
 
         selected_label = st.selectbox(
