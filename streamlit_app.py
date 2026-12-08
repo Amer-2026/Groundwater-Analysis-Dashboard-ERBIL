@@ -238,6 +238,11 @@ OpenLandMap (خصائص التربة)، تمت المعالجة في Google Eart
         "download_data": "📥 تنزيل البيانات",
         "download_report": "📄 تنزيل التقرير",
         "map_layer_selector": "طبقة عرض الخريطة",
+        "Erbil-Shamamk": "أربيل",
+        "Duhok": "دهوك",
+        "Erbil-Hawler": "هولير",
+        "Sulaimaniy": "السليمانية",
+        "Halabja": "حلبجة",
     },
     "ku": {
         "page_title": "شیکردنەوەی ئاوی ژێرزەوی",
