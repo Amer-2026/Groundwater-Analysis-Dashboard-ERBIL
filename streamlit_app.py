@@ -342,6 +342,11 @@ OpenLandMap (خصائص التربة)، تمت المعالجة في Google Eart
         "download_data": "📥 دابەزاندنی داتا",
         "download_report": "📄 دابەزاندنی ڕاپۆرت",
         "map_layer_selector": "چینی پیشاندانی نەخشە",
+        "city_erbil": "هەولێر - شمامک",
+        "city_duhok": "دهۆک",
+        "city_hawler": "هەولێر",
+        "city_sulaimaniy": "سلێمانی",
+        "city_halabja": "هەلەبجە",
     },
 }
 
