@@ -1748,6 +1748,69 @@ def main():
         div[data-testid="stLinkButton"] a:hover * {
             color: #1a0a2e !important;
         }
+                /* ==========================================
+           RESPONSIVE DESIGN FOR MOBILE & TABLET
+           ========================================== */
+           
+        /* 1. Tablet and smaller screens (below 1024px) */
+        @media (max-width: 1024px) {
+            /* Stack the Map and Statistics vertically instead of side-by-side */
+            div[data-testid="stHorizontalBlock"] {
+                flex-direction: column !important;
+                gap: 1rem !important;
+            }
+            
+            /* Make the map full width */
+            .stFolium, iframe[title="streamlit_folium.st_folium"] {
+                width: 100% !important;
+                height: 500px !important; /* Reduce height on tablet */
+            }
+        }
+
+        /* 2. Mobile screens (below 768px) */
+        @media (max-width: 768px) {
+            /* Adjust the Banner */
+            .banner-inner {
+                flex-direction: column !important;
+                align-items: flex-start !important;
+                gap: 10px !important;
+            }
+            .banner-title h1 {
+                font-size: 1.5rem !important; /* Smaller title on mobile */
+            }
+            .banner-title .welcome {
+                font-size: 0.8rem !important;
+            }
+            
+            /* Fix the Top Navigation Buttons */
+            div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-info_btn"]) {
+                flex-wrap: wrap !important; /* Allow buttons to wrap to a second line */
+                justify-content: center !important;
+            }
+            
+            /* Make all dropdowns and buttons full width */
+            .stSelectbox, .stButton, div[class*="st-key-"] {
+                width: 100% !important;
+            }
+            
+            /* Shrink the Map Legend */
+            div[style*="position: absolute;"][style*="right: 10px;"] {
+                transform: scale(0.7) !important; /* Scale down the legend */
+                transform-origin: right center !important;
+            }
+            
+            /* Adjust charts to be smaller */
+            .js-plotly-plot {
+                height: 250px !important;
+            }
+        }
+
+        /* 3. Hide the Streamlit "Made with Streamlit" footer on mobile to save space */
+        @media (max-width: 768px) {
+            footer {
+                display: none !important;
+            }
+        }
     </style>
     """
     
