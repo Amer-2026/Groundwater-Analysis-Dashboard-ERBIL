@@ -1896,35 +1896,41 @@ def main():
             "halabja"
         ]
         
+       # 1. The translated labels
         loc_labels = [
-            "▼ Sub-National", 
-            "    Erbil-Shamamk",  # <--- CHANGED NAME HERE
-            "▼ National", 
+            f"▼ {t('nav_subnational')}", 
+            "    Erbil-Shamamk", 
+            f"▼ {t('nav_national')}", 
             "    Duhok", 
             "    Hawler (Erbil)", 
             "    Sulaimaniy", 
             "    Halabja"
         ]
 
-        selected_label = st.selectbox(
-            "Region", 
-            options=loc_labels,
-            index=None, 
-            placeholder=f"📍 {t('nav_region')}", # <--- CHANGED TO USE TRANSLATION
-            key="region_selector",
-            label_visibility="collapsed"
-        )
-
+        # 2. The mapping using the SAME translated labels
         mapping_loc = {
-            "    Erbil-Shamamk": "erbil_shamamk",  # <--- UPDATED TO MATCH
+            f"▼ {t('nav_subnational')}": "subnational_header", # Keep this if you want the header to do nothing
+            "    Erbil-Shamamk": "erbil_shamamk",
+            f"▼ {t('nav_national')}": "national_header",       # Keep this if you want the header to do nothing
             "    Duhok": "duhok",
             "    Hawler (Erbil)": "hawler",
             "    Sulaimaniy": "sulaimaniy",
             "    Halabja": "halabja"
         }
 
+        selected_label = st.selectbox(
+            "Region", 
+            options=loc_labels,
+            index=None, 
+            placeholder=f"📍 {t('nav_region')}", 
+            key="region_selector",
+            label_visibility="collapsed"
+        )
+
+        # 3. Handle the selection
         if selected_label is not None:
-            if selected_label in ["▼ Sub-National", "▼ National"]:
+            # If they clicked a header, do nothing
+            if selected_label in [f"▼ {t('nav_subnational')}", f"▼ {t('nav_national')}"]:
                 pass
             else:
                 new_location = mapping_loc.get(selected_label, "erbil_shamamk")
