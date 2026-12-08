@@ -1910,7 +1910,7 @@ def main():
             "Region", 
             options=loc_labels,
             index=None, 
-            placeholder="📍 Region", 
+            placeholder=f"📍 {t('nav_region')}", # <--- CHANGED TO USE TRANSLATION
             key="region_selector",
             label_visibility="collapsed"
         )
