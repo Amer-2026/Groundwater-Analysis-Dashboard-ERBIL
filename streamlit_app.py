@@ -1907,7 +1907,7 @@ def main():
             "    Erbil-Shamamk", 
             f"▼ {t('nav_national')}", 
             "    Duhok", 
-            "    Hawler (Erbil)", 
+            "    Hawler-Erbil", 
             "    Sulaimaniy", 
             "    Halabja"
         ]
@@ -1918,7 +1918,7 @@ def main():
             "    Erbil-Shamamk": "erbil_shamamk",
             f"▼ {t('nav_national')}": "national_header",       # Keep this if you want the header to do nothing
             "    Duhok": "duhok",
-            "    Hawler (Erbil)": "hawler",
+            "    Hawler-Erbil": "hawler",
             "    Sulaimaniy": "sulaimaniy",
             "    Halabja": "halabja"
         }
