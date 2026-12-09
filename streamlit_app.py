@@ -526,7 +526,7 @@ def create_base_map(center_lat, center_lon, zoom):
     .leaflet-container.leaflet-grab { cursor: grab !important; }
     .leaflet-container.leaflet-grabbing { cursor: grabbing !important; }
     .leaflet-container.leaflet-crosshair, .leaflet-container.leaflet-crosshair .leaflet-interactive, .leaflet-touch .leaflet-bar a, .leaflet-draw-edit-remove + .leaflet-draw-toolbar a, .leaflet-container.leaflet-draw-edit-remove-active, .leaflet-container.leaflet-draw-edit-edit-active, .leaflet-container.leaflet-draw-edit-remove-active .leaflet-interactive, .leaflet-container.leaflet-draw-edit-edit-active .leaflet-interactive { cursor: default !important; }
-    </style>
+    
     """
     m.get_root().html.add_child(folium.Element(border_css))
 
@@ -1810,6 +1810,29 @@ def main():
             footer {
                 display: none !important;
             }
+        }
+           /* ==========================================
+           MAKE MAP AND TIME SERIES LOOK LIKE ONE CARD
+           ========================================== */
+           
+        /* Remove the gap between the map iframe and the chart below it */
+        div[data-testid="column"]:has(iframe[title="streamlit_folium.st_folium"]) > div {
+            gap: 0 !important;
+        }
+
+        /* Remove the top margin of the Time Series header */
+        .time-series-section {
+            margin-top: -20px !important;
+            padding: 15px 15px 0px 15px !important;
+            background: #0e1117 !important;
+        }
+
+        /* Make the chart look like it's inside the map card */
+        div[data-testid="column"]:has(iframe[title="streamlit_folium.st_folium"]) .js-plotly-plot {
+            border-radius: 0 0 12px 12px !important;
+            border: 2px solid #444444 !important;
+            border-top: none !important;
+            margin-top: 0 !important;
         }
     </style>
     """
