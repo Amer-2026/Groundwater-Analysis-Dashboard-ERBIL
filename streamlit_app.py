@@ -2768,43 +2768,10 @@ def main():
                     render_regional_summary(st.session_state.sel_rc)
                     render_regional_summary(st.session_state.sel_ana)
 
-                    # ---- Time Series Analysis (ALWAYS OPEN) ----
-                    st.markdown(f'<div class="time-series-section"><h3>📈 {t("time_series_analysis")} <span class="click-message">({t("click_map")})</span></h3></div>', unsafe_allow_html=True)
-
-                    center_lat = float(cfg["center_lat"])
-                    center_lon = float(cfg["center_lon"])
-
-                    if st.session_state.time_series_data:
-                        clicked_lat = st.session_state.last_clicked["lat"]
-                        clicked_lng = st.session_state.last_clicked["lng"]
-
-                        csv_data = to_csv_bytes(st.session_state.time_series_data)
-                        filename = f"{cfg['key']}_{st.session_state.current_parameter}_timeseries_{clicked_lat:.4f}_{clicked_lng:.4f}.csv"
-
-                        fig = create_time_series_plot(
-                            st.session_state.time_series_data,
-                            st.session_state.current_parameter,
-                            clicked_lat,
-                            clicked_lng,
-                            csv_data=csv_data,
-                            filename=filename,
-                        )
-
-                        st.plotly_chart(fig, use_container_width=True)
-
-                        with st.expander(t("raw_data")):
-                            st.dataframe(pd.DataFrame(st.session_state.time_series_data))
-                    else:
-                        fig = create_empty_time_series_plot(
-                            st.session_state.current_parameter,
-                            center_lat,
-                            center_lon
-                        )
-                        st.plotly_chart(fig, use_container_width=True)
-
             except Exception as e:
                 st.error(f"{t('error_map')}: {str(e)}")
                 st.error(traceback.format_exc())
+                
     # ---- Related Resources ----
     st.markdown("---")
     st.markdown("### 🔗 Related Resources")
