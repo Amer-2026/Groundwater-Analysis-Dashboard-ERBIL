@@ -501,8 +501,11 @@ def create_base_map(center_lat, center_lon, zoom):
     border_css = """
     <style>
     .folium-map {
-        border: 2px solid #444444 !important;
-        border-radius: 0px !important; /* REMOVES ROUNDED CORNERS */
+        border-top: 2px solid #444444 !important;
+        border-left: 2px solid #444444 !important;
+        border-right: 2px solid #444444 !important;
+        border-bottom: none !important; /* <--- REMOVE BOTTOM BORDER */
+        border-radius: 12px 12px 0 0 !important; /* Only round top corners */
         box-shadow: none !important;
     }
 
