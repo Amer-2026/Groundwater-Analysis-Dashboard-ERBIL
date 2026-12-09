@@ -2348,9 +2348,9 @@ def main():
                 st.metric(t('mean'), "—")
                 
         else:
-            try:
+            try:  
                 with st.container(key="map_stats_row"):
-                    map_col, stats_col = st.columns(1.2, 0.8])
+                    map_col, stats_col = st.columns([1.2, 0.8]) 
 
                 # ---- LEFT COLUMN: MAP ----
                 with map_col:
@@ -2570,7 +2570,7 @@ def main():
                     map_data = st_folium(
                         m,
                         width=None,
-                        height=850,
+                        height=600, # <--- CHANGED FROM 850 TO 600
                         returned_objects=["all_drawings"],
                     )
 
