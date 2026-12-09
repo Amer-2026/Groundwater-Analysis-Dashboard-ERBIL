@@ -2621,7 +2621,8 @@ def main():
                                     st.session_state.time_series_data = None
 
                                 if geom_type == "Point":
-                                    lng, lat = coords[0], coords[1]
+                                    lng, lat = coords[0], coords[
+                                    1]
                                     st.session_state.last_clicked = {"lat": lat, "lng": lng}
                                 else:
                                     if geom_type == "LineString":
@@ -2631,6 +2632,42 @@ def main():
                                     else:
                                         first = coords[0]
                                     st.session_state.last_clicked = {"lat": first[1], "lng": first[0]}
+                                    
+                    # ==========================================
+                    # MOVED TIME SERIES CHART HERE (Inside Map Col)
+                    # ==========================================
+                    st.markdown(f'<div class="time-series-section" style="margin-top: 20px;"><h3>📈 {t("time_series_analysis")} <span class="click-message">({t("click_map")})</span></h3></div>', unsafe_allow_html=True)
+
+                    center_lat = float(cfg["center_lat"])
+                    center_lon = float(cfg["center_lon"])
+
+                    if st.session_state.time_series_data:
+                        clicked_lat = st.session_state.last_clicked["lat"]
+                        clicked_lng = st.session_state.last_clicked["lng"]
+
+                        csv_data = to_csv_bytes(st.session_state.time_series_data)
+                        filename = f"{cfg['key']}_{st.session_state.current_parameter}_timeseries_{clicked_lat:.4f}_{clicked_lng:.4f}.csv"
+
+                        fig = create_time_series_plot(
+                            st.session_state.time_series_data,
+                            st.session_state.current_parameter,
+                            clicked_lat,
+                            clicked_lng,
+                            csv_data=csv_data,
+                            filename=filename,
+                        )
+
+                        st.plotly_chart(fig, use_container_width=True)
+
+                        with st.expander(t("raw_data")):
+                            st.dataframe(pd.DataFrame(st.session_state.time_series_data))
+                    else:
+                        fig = create_empty_time_series_plot(
+                            st.session_state.current_parameter,
+                            center_lat,
+                            center_lon
+                        )
+                        st.plotly_chart(fig, use_container_width=True)
 
                 # ---- RIGHT COLUMN: STATISTICS ----
                 with stats_col:
