@@ -2792,7 +2792,7 @@ def main():
                         else:
                             st.info(f"No regional summary data available for {param_key}")
 
-                    # 1. Render only the charts that are currently ON
+                    # Render only the charts that are currently ON
                     render_regional_summary(st.session_state.sel_abs)
                     render_regional_summary(st.session_state.sel_rc)
                     render_regional_summary(st.session_state.sel_ana)
