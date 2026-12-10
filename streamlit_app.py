@@ -2797,7 +2797,7 @@ def main():
                     render_regional_summary(st.session_state.sel_rc)
                     render_regional_summary(st.session_state.sel_ana)
                     
-                        # ----------------------
+                    # ----------------------
                             
                             # Get the data for this parameter
                     if st.session_state.date_range:
