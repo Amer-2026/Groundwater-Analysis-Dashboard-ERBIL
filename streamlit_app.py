@@ -501,12 +501,10 @@ def create_base_map(center_lat, center_lon, zoom):
     border_css = """
     <style>
     .folium-map {
-        border-top: 2px solid #444444 !important;
-        border-left: 2px solid #444444 !important;
-        border-right: 2px solid #444444 !important;
-        border-bottom: none !important; /* <--- REMOVE BOTTOM BORDER */
-        border-radius: 12px 12px 0 0 !important; /* Only round top corners */
+        border: 2px solid #444444 !important; /* Full border around map */
+        border-radius: 12px !important; /* Round all corners */
         box-shadow: none !important;
+        height: 100% !important; /* Force full height */
     }
 
     /* HIDES THE LEAFLET / OSM TEXT */
