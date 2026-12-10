@@ -2807,7 +2807,7 @@ def main():
                                 a for a in assets
                                 if start_ym <= "_".join(a.split("_")[-2:]) <= end_ym
                             ]
-    else:
+        else:
                             ranged_assets = assets
 
                         with st.spinner(t("computing")):
