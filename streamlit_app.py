@@ -1817,38 +1817,39 @@ def main():
         }
 
         /* ==========================================
-           MAP AND TIME SERIES LAYOUT (OVERLAY)
+           MAKE MAP AND TIME SERIES ONE CARD
            ========================================== */
            
-        /* 1. Make the map column relative so the chart can anchor to it */
-        div[data-testid="column"]:has(iframe[title="streamlit_folium.st_folium"]) {
-            position: relative !important;
-        }
-
-        /* 2. Remove the gap between map and chart */
+        /* 1. Remove the gap between the map and the chart */
         div[data-testid="column"]:has(iframe[title="streamlit_folium.st_folium"]) > div {
             gap: 0 !important;
         }
 
-        /* 3. Position the Time Series container absolutely at the bottom of the map */
+        /* 2. Make the Time Series header sit flush under the map */
         .time-series-section {
-            position: absolute !important;
-            bottom: 0px !important;
-            left: 0px !important;
-            width: 100% !important;
-            z-index: 1000 !important;
-            background: #0e1117 !important; /* Dark background so it's readable */
+            margin-top: 0px !important;
             padding: 10px 15px !important;
-            border-radius: 0 0 12px 12px !important;
-            border: 2px solid #444444 !important;
-            border-top: none !important;
-            box-shadow: 0 -4px 15px rgba(0,0,0,0.5) !important;
+            background: #0e1117 !important;
+            border-left: 2px solid #444444 !important;
+            border-right: 2px solid #444444 !important;
         }
 
-        /* 4. Make sure the chart itself has no top margin */
-        .time-series-section + div .js-plotly-plot {
+        /* 3. Make the chart look like it's connected to the map card */
+        div[data-testid="column"]:has(iframe[title="streamlit_folium.st_folium"]) .js-plotly-plot {
+            border-bottom-left-radius: 12px !important;
+            border-bottom-right-radius: 12px !important;
+            border-left: 2px solid #444444 !important;
+            border-right: 2px solid #444444 !important;
+            border-bottom: 2px solid #444444 !important;
+            border-top: none !important;
             margin-top: 0 !important;
-            border-radius: 0 0 12px 12px !important;
+        }
+
+        /* 4. Remove the bottom border of the map so it connects to the chart */
+        iframe[title="streamlit_folium.st_folium"] {
+            border-bottom-left-radius: 0 !important;
+            border-bottom-right-radius: 0 !important;
+            border-bottom: none !important;
         }
     </style>
     """
