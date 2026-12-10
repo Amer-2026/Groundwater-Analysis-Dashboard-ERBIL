@@ -823,17 +823,17 @@ def create_empty_time_series_plot(parameter, lat, lon):
         xaxis=dict(
             title=t("date"),
             tickmode="array",
-            tickvals=x_numeric,
-            ticktext=months,
+            tickvals=[], # <--- EMPTY LIST
+            ticktext=[], # <--- EMPTY LIST
             tickangle=45,
             showgrid=True,
         ),
         yaxis=dict(title=t(parameter), showgrid=True, zeroline=True),
-        template="plotly_dark", # <--- CHANGED TO DARK THEME
+        template="plotly_dark",
         height=263,
         margin=dict(t=50, b=80, l=50, r=50),
-        paper_bgcolor="rgba(14, 17, 23, 0.3)", # <--- 70% TRANSPARENT BACKGROUND
-        plot_bgcolor="rgba(14, 17, 23, 0.3)",  # <--- 70% TRANSPARENT BACKGROUND
+        paper_bgcolor="rgba(14, 17, 23, 0.3)",
+        plot_bgcolor="rgba(14, 17, 23, 0.3)",
     )
     return fig
 
