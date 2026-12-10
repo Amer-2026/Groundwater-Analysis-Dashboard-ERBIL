@@ -2764,11 +2764,6 @@ def main():
                         else:
                             st.info(f"No regional summary data available for {t(f'nav_{param_key}') if param_key in ['wsi', 'water_balance', 'irrigation', 'aeti', 'pet', 'precip', 'pwl'] else param_key}")
 
-                    # Render only the charts that are currently ON
-                    render_regional_summary(st.session_state.sel_abs)
-                    render_regional_summary(st.session_state.sel_rc)
-                    render_regional_summary(st.session_state.sel_ana)
-
                 # ---- RIGHT COLUMN: STATISTICS ----
                 with stats_col:
                     # ... (Stats, Regional Summary code) ...
