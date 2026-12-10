@@ -2768,8 +2768,10 @@ def main():
                     render_regional_summary(st.session_state.sel_rc)
                     render_regional_summary(st.session_state.sel_ana)
 
-                    # ---- Time Series Analysis (ALWAYS OPEN) ----
-                    st.markdown(f'<div class="time-series-section"><h3>📈 {t("time_series_analysis")} <span class="click-message">({t("click_map")})</span></h3></div>', unsafe_allow_html=True)
+                    # ==========================================
+                    # MOVED TIME SERIES CHART HERE (Inside Map Col)
+                    # ==========================================
+                    st.markdown(f'<div class="time-series-section" style="margin-top: 20px;"><h3>📈 {t("time_series_analysis")} <span class="click-message">({t("click_map")})</span></h3></div>', unsafe_allow_html=True)
 
                     center_lat = float(cfg["center_lat"])
                     center_lon = float(cfg["center_lon"])
