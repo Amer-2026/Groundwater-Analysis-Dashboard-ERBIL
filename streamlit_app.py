@@ -2756,7 +2756,7 @@ def main():
                                 param_key, 
                                 button_text="📥 Download as CSV",
                             )
-                            st.plotly_chart(fig, use_container_width=True)
+                            st.plotly_chart(fig, use_container_width=True, key=f"regional_chart_{param_key}")
 
                             with st.expander(t("raw_data")):
                                 st.dataframe(pd.DataFrame(summary))
@@ -2801,7 +2801,7 @@ def main():
                             filename=filename,
                         )
 
-                        st.plotly_chart(fig, use_container_width=True)
+                        st.plotly_chart(fig, use_container_width=True, key="time_series_chart_data")
 
                         with st.expander(t("raw_data")):
                             st.dataframe(pd.DataFrame(st.session_state.time_series_data))
@@ -2811,7 +2811,7 @@ def main():
                             center_lat,
                             center_lon
                         )
-                        st.plotly_chart(fig, use_container_width=True)
+                        st.plotly_chart(fig, use_container_width=True, key="time_series_chart_empty")
 
             except Exception as e:
                 st.error(f"{t('error_map')}: {str(e)}")
