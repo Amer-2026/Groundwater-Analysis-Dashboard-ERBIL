@@ -2799,8 +2799,8 @@ def main():
                     
                         # ----------------------
                             
-                        # Get the data for this parameter
-                        if st.session_state.date_range:
+                            # Get the data for this parameter
+                            if st.session_state.date_range:
                             start_ym = st.session_state.date_range[0].strftime("%Y_%m")
                             end_ym = st.session_state.date_range[1].strftime("%Y_%m")
                             ranged_assets = [
