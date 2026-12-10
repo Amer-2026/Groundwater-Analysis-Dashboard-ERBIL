@@ -2570,7 +2570,7 @@ def main():
                     map_data = st_folium(
                         m,
                         width=None,
-                        height=850,
+                        height=400,
                         returned_objects=["all_drawings"],
                     )
 
