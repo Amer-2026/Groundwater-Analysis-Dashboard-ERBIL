@@ -948,7 +948,7 @@ def create_regional_summary_plot(summary_data, parameter, csv_data=None, filenam
     fig.update_layout(
         title=None, 
         template="plotly_dark", 
-        height=400,
+        height=350,
         margin=dict(t=80, b=60, l=60, r=60), 
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
@@ -2570,7 +2570,7 @@ def main():
                     map_data = st_folium(
                         m,
                         width=None,
-                        height=600, # <--- CHANGED FROM 850 TO 600
+                        height=850,
                         returned_objects=["all_drawings"],
                     )
 
@@ -2768,10 +2768,8 @@ def main():
                     render_regional_summary(st.session_state.sel_rc)
                     render_regional_summary(st.session_state.sel_ana)
 
-                    # ==========================================
-                    # MOVED TIME SERIES CHART HERE (Inside Map Col)
-                    # ==========================================
-                    st.markdown(f'<div class="time-series-section" style="margin-top: 20px;"><h3>📈 {t("time_series_analysis")} <span class="click-message">({t("click_map")})</span></h3></div>', unsafe_allow_html=True)
+                    # ---- Time Series Analysis (ALWAYS OPEN) ----
+                    st.markdown(f'<div class="time-series-section"><h3>📈 {t("time_series_analysis")} <span class="click-message">({t("click_map")})</span></h3></div>', unsafe_allow_html=True)
 
                     center_lat = float(cfg["center_lat"])
                     center_lon = float(cfg["center_lon"])
