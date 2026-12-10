@@ -29,6 +29,7 @@ from streamlit_folium import st_folium
 import base64
 import pyproj
 import mgrs
+import uuid
 
 def get_base64_image(image_path):
     try:
