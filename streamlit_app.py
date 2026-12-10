@@ -501,10 +501,10 @@ def create_base_map(center_lat, center_lon, zoom):
     border_css = """
     <style>
     .folium-map {
-        border: 2px solid #444444 !important; /* Full border around map */
-        border-radius: 12px !important; /* Round all corners */
+        border: 2px solid #444444 !important; 
+        border-radius: 12px !important; 
         box-shadow: none !important;
-        height: 100% !important; /* Force full height */
+        height: 100% !important; 
     }
 
     /* HIDES THE LEAFLET / OSM TEXT */
@@ -514,6 +514,9 @@ def create_base_map(center_lat, center_lon, zoom):
     .leaflet-bottom.leaflet-right {
         display: none !important;
     }
+
+    /* Keep your draw toolbar CSS here... */
+    """
 
     .leaflet-draw-toolbar a { border-radius: 6px !important; margin-bottom: 3px !important; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3) !important; }
     .leaflet-draw-toolbar a:hover { box-shadow: 0 0 10px rgba(232, 28, 255, 0.7) !important; }
