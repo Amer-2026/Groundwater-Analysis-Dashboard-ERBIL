@@ -2792,9 +2792,9 @@ def main():
                         else:
                             st.info(f"No regional summary data available for {param_key}")
 
-                except Exception as e:
-                    st.error(f"{t('error_map')}: {str(e)}")
-                    st.error(traceback.format_exc())
+            except Exception as e:
+                st.error(f"{t('error_map')}: {str(e)}")
+                st.error(traceback.format_exc())
     # ---- Related Resources ----
     st.markdown("---")
     st.markdown("### 🔗 Related Resources")
