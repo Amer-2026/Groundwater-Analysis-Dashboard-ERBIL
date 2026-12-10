@@ -1837,10 +1837,8 @@ def main():
         div[data-testid="column"]:has(iframe[title="streamlit_folium.st_folium"]) .js-plotly-plot {
             border-bottom-left-radius: 12px !important;
             border-bottom-right-radius: 12px !important;
-            border-left: 2px solid #444444 !important;
-            border-right: 2px solid #444444 !important;
-            border-bottom: 2px solid #444444 !important;
-            border-top: none !important;
+            /* REMOVED THE BORDER LINES SO IT LOOKS SEAMLESS */
+            border: none !important; 
             margin-top: 0 !important;
         }
 
