@@ -515,9 +515,6 @@ def create_base_map(center_lat, center_lon, zoom):
         display: none !important;
     }
 
-    /* Keep your draw toolbar CSS here... */
-    """
-
     .leaflet-draw-toolbar a { border-radius: 6px !important; margin-bottom: 3px !important; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3) !important; }
     .leaflet-draw-toolbar a:hover { box-shadow: 0 0 10px rgba(232, 28, 255, 0.7) !important; }
     .leaflet-draw-toolbar a.leaflet-draw-toolbar-button-enabled { box-shadow: 0 0 12px rgba(232, 28, 255, 0.9) !important; outline: 2px solid #e81cff !important; }
@@ -530,7 +527,7 @@ def create_base_map(center_lat, center_lon, zoom):
     .leaflet-container.leaflet-grab { cursor: grab !important; }
     .leaflet-container.leaflet-grabbing { cursor: grabbing !important; }
     .leaflet-container.leaflet-crosshair, .leaflet-container.leaflet-crosshair .leaflet-interactive, .leaflet-touch .leaflet-bar a, .leaflet-draw-edit-remove + .leaflet-draw-toolbar a, .leaflet-container.leaflet-draw-edit-remove-active, .leaflet-container.leaflet-draw-edit-edit-active, .leaflet-container.leaflet-draw-edit-remove-active .leaflet-interactive, .leaflet-container.leaflet-draw-edit-edit-active .leaflet-interactive { cursor: default !important; }
-    
+    </style>
     """
     m.get_root().html.add_child(folium.Element(border_css))
 
