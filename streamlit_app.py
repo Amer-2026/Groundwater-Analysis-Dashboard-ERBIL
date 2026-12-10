@@ -1812,27 +1812,36 @@ def main():
                 display: none !important;
             }
         }
-           /* ==========================================
-           MAKE MAP AND TIME SERIES LOOK LIKE ONE CARD
+        /* ==========================================
+           MAP AND TIME SERIES LAYOUT
            ========================================== */
            
-        /* Remove the gap between the map iframe and the chart below it */
+        /* Remove the gap between the map and the chart */
         div[data-testid="column"]:has(iframe[title="streamlit_folium.st_folium"]) > div {
             gap: 0 !important;
         }
 
-        /* Remove the top margin of the Time Series header */
+        /* Adjust the map container to allow full height */
+        div[data-testid="column"]:has(iframe[title="streamlit_folium.st_folium"]) iframe {
+            height: 600px !important; /* Force iframe height */
+            border-bottom-left-radius: 0 !important;
+            border-bottom-right-radius: 0 !important;
+        }
+
+        /* Make the Time Series header sit flush under the map */
         .time-series-section {
-            margin-top: -20px !important;
+            margin-top: 0px !important;
             padding: 15px 15px 0px 15px !important;
             background: #0e1117 !important;
         }
 
-        /* Make the chart look like it's inside the map card */
+        /* Make the chart look like it's connected to the map card */
         div[data-testid="column"]:has(iframe[title="streamlit_folium.st_folium"]) .js-plotly-plot {
-            border-radius: 0 0 12px 12px !important;
-            border: 2px solid #444444 !important;
-            border-top: none !important;
+            border-bottom-left-radius: 12px !important;
+            border-bottom-right-radius: 12px !important;
+            border-left: 2px solid #444444 !important;
+            border-right: 2px solid #444444 !important;
+            border-bottom: 2px solid #444444 !important;
             margin-top: 0 !important;
         }
     </style>
