@@ -2792,53 +2792,9 @@ def main():
                         else:
                             st.info(f"No regional summary data available for {param_key}")
 
-
-                    # Render only the charts that are currently ON
-                    render_regional_summary(st.session_state.sel_abs)
-                    render_regional_summary(st.session_state.sel_rc)
-                    render_regional_summary(st.session_state.sel_ana)
-                    
-                    # ----------------------
-                            
-                            # Get the data for this parameter
-                    if st.session_state.date_range:
-                            start_ym = st.session_state.date_range[0].strftime("%Y_%m")
-                            end_ym = st.session_state.date_range[1].strftime("%Y_%m")
-                            ranged_assets = [
-                                a for a in assets
-                                if start_ym <= "_".join(a.split("_")[-2:]) <= end_ym
-                            ]
-                    else:
-                            ranged_assets = assets
-
-                        with st.spinner(t("computing")):
-                            # FETCH using search_key (e.g., "recharge")
-                            summary = get_regional_summary(
-                                search_key, 
-                                tuple(ranged_assets),
-                                int(cfg.get("native_scale_m", 20)),
-                            )
-                            
-                        if summary:
-                            csv_data = to_csv_bytes(summary, value_col="mean")
-                            filename = f"{cfg['key']}_{param_key}_regional_summary.csv"
-
-                            # PLOT using param_key (e.g., "recharge_mm") so the labels look nice
-                            fig = create_regional_summary_plot(
-                                summary,
-                                param_key, 
-                                button_text="📥 Download as CSV",
-                            )
-                            st.plotly_chart(fig, use_container_width=True, key=f"regional_chart_{param_key}_{uuid.uuid4().hex[:8]}")
-
-                            with st.expander(t("raw_data")):
-                                st.dataframe(pd.DataFrame(summary))
-                        else:
-                            st.info(f"No regional summary data available for {t(f'nav_{param_key}') if param_key in ['wsi', 'water_balance', 'irrigation', 'aeti', 'pet', 'precip', 'pwl'] else param_key}")
-
-            except Exception as e:
-                st.error(f"{t('error_map')}: {str(e)}")
-                st.error(traceback.format_exc())
+                except Exception as e:
+                    st.error(f"{t('error_map')}: {str(e)}")
+                    st.error(traceback.format_exc())
     # ---- Related Resources ----
     st.markdown("---")
     st.markdown("### 🔗 Related Resources")
