@@ -501,10 +501,9 @@ def create_base_map(center_lat, center_lon, zoom):
     border_css = """
     <style>
     .folium-map {
-        border: 2px solid #444444 !important; 
-        border-radius: 12px !important; 
+        border: 2px solid #444444 !important;
+        border-radius: 0px !important; /* REMOVES ROUNDED CORNERS */
         box-shadow: none !important;
-        height: 100% !important; 
     }
 
     /* HIDES THE LEAFLET / OSM TEXT */
@@ -823,17 +822,15 @@ def create_empty_time_series_plot(parameter, lat, lon):
         xaxis=dict(
             title=t("date"),
             tickmode="array",
-            tickvals=[], # <--- EMPTY LIST
-            ticktext=[], # <--- EMPTY LIST
+            tickvals=[],
+            ticktext=[],
             tickangle=45,
             showgrid=True,
         ),
         yaxis=dict(title=t(parameter), showgrid=True, zeroline=True),
-        template="plotly_dark",
+        template="plotly_white",
         height=263,
         margin=dict(t=50, b=80, l=50, r=50),
-        paper_bgcolor="rgba(14, 17, 23, 0.3)",
-        plot_bgcolor="rgba(14, 17, 23, 0.3)",
     )
     return fig
 
@@ -1751,7 +1748,7 @@ def main():
         div[data-testid="stLinkButton"] a:hover * {
             color: #1a0a2e !important;
         }
-        /* ==========================================
+                /* ==========================================
            RESPONSIVE DESIGN FOR MOBILE & TABLET
            ========================================== */
            
@@ -1813,40 +1810,6 @@ def main():
             footer {
                 display: none !important;
             }
-        }
-
-        /* ==========================================
-           MAKE MAP AND TIME SERIES ONE CARD
-           ========================================== */
-           
-        /* 1. Remove the gap between the map and the chart */
-        div[data-testid="column"]:has(iframe[title="streamlit_folium.st_folium"]) > div {
-            gap: 0 !important;
-        }
-
-        /* 2. Make the Time Series header sit flush under the map */
-        .time-series-section {
-            margin-top: 0px !important;
-            padding: 10px 15px !important;
-            background: #0e1117 !important;
-            border-left: 2px solid #444444 !important;
-            border-right: 2px solid #444444 !important;
-        }
-
-        /* 3. Make the chart look like it's connected to the map card */
-        div[data-testid="column"]:has(iframe[title="streamlit_folium.st_folium"]) .js-plotly-plot {
-            border-bottom-left-radius: 12px !important;
-            border-bottom-right-radius: 12px !important;
-            /* REMOVED THE BORDER LINES SO IT LOOKS SEAMLESS */
-            border: none !important; 
-            margin-top: 0 !important;
-        }
-
-        /* 4. Remove the bottom border of the map so it connects to the chart */
-        iframe[title="streamlit_folium.st_folium"] {
-            border-bottom-left-radius: 0 !important;
-            border-bottom-right-radius: 0 !important;
-            border-bottom: none !important;
         }
     </style>
     """
