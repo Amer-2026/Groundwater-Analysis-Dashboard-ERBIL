@@ -2743,9 +2743,9 @@ def main():
                     # ---- Regional Monthly Summary (AUTOMATICALLY OPENS) ----
                     st.markdown(f'<div class="regional-summary-section"><h3>📊 {t("regional_summary")}</h3></div>', unsafe_allow_html=True)
 
-                    def render_regional_summary(param_key):
+                    for param_key in [st.session_state.sel_abs, st.session_state.sel_rc, st.session_state.sel_ana]:
                         if param_key == "Off":
-                            return
+                            continue
                             
                         # Translate the dropdown name to the Earth Engine asset name
                         search_key = param_key
@@ -2791,6 +2791,7 @@ def main():
                                 st.dataframe(pd.DataFrame(summary))
                         else:
                             st.info(f"No regional summary data available for {param_key}")
+
 
                     # Render only the charts that are currently ON
                     render_regional_summary(st.session_state.sel_abs)
