@@ -2350,7 +2350,7 @@ def main():
         else:
             try:
                 with st.container(key="map_stats_row"):
-                    map_col, stats_col = st.columns([1, 1])
+                    map_col, stats_col = st.columns([1.2, 0.8])
 
                 # ---- LEFT COLUMN: MAP ----
                 with map_col:
