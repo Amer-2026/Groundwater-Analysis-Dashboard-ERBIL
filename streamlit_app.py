@@ -1066,9 +1066,9 @@ def main():
         #.main .block-container { padding-top: 0rem !important; padding-bottom: 1rem !important; }
         #div[data-testid="stVerticalBlock"] { background-color: #0e1117 !important; }
 
-        .stApp { background-color: #ededf4 !important; } /* White */
+        .stApp { background-color: #f7f7fc !important; } /* White */
         .main .block-container { padding-top: 0rem !important; padding-bottom: 1rem !important; }
-        div[data-testid="stVerticalBlock"] { background-color: #ededf4 !important; }
+        div[data-testid="stVerticalBlock"] { background-color: #f7f7fc !important; }
 
         /* COSMIC BLOOM BANNER */
         .banner {
