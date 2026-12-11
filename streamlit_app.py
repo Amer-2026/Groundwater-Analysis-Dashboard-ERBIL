@@ -1062,9 +1062,13 @@ def main():
             padding: 0px !important;
         }
         .stApp { margin-top: 0 !important; }
-        .stApp { background-color: #0e1117 !important; }
+        #.stApp { background-color: #0e1117 !important; }
+        #.main .block-container { padding-top: 0rem !important; padding-bottom: 1rem !important; }
+        #div[data-testid="stVerticalBlock"] { background-color: #0e1117 !important; }
+
+        .stApp { background-color: #ffffff !important; } /* White */
         .main .block-container { padding-top: 0rem !important; padding-bottom: 1rem !important; }
-        div[data-testid="stVerticalBlock"] { background-color: #0e1117 !important; }
+        div[data-testid="stVerticalBlock"] { background-color: #ffffff !important; }
 
         /* COSMIC BLOOM BANNER */
         .banner {
@@ -1119,7 +1123,8 @@ def main():
         }
 
         /* Text and Headers */
-        h1, h2, h3, h4, h5, h6, label, .stMarkdown, .stText { color: #e0e0e0 !important; }
+        #h1, h2, h3, h4, h5, h6, label, .stMarkdown, .stText { color: #e0e0e0 !important; }
+        h1, h2, h3, h4, h5, h6, label, .stMarkdown, .stText { color: #1a0a2e !important; } /* Dark text */
         h3 { font-size: 22px !important; }
         .click-message { font-size: 16px !important; color: #26C5F3 !important; font-weight: 400 !important; }
 
@@ -1174,14 +1179,25 @@ def main():
         .time-series-section h3 { margin-top: 25px !important; margin-bottom: 10px !important; }
 
         /* Metric Cards */
+        #div[data-testid="stMetric"] {
+            #background: linear-gradient(135deg, #1a0a2e, #2d1b4e) !important;
+            #padding: 10px !important;
+            #border-radius: 8px !important;
+            #border: 1px solid rgba(180, 41, 249, 0.2) !important;
+        #}
+        #div[data-testid="stMetric"] label { color: #26C5F3 !important; }
+        #div[data-testid="stMetric"] div[data-testid="stMetricValue"] { color: #e0e0e0 !important; }
+
         div[data-testid="stMetric"] {
-            background: linear-gradient(135deg, #1a0a2e, #2d1b4e) !important;
+            background: #f8f9fa !important; /* Light gray */
             padding: 10px !important;
             border-radius: 8px !important;
-            border: 1px solid rgba(180, 41, 249, 0.2) !important;
+            border: 1px solid #e0e0e0 !important;
         }
-        div[data-testid="stMetric"] label { color: #26C5F3 !important; }
-        div[data-testid="stMetric"] div[data-testid="stMetricValue"] { color: #e0e0e0 !important; }
+        div[data-testid="stMetric"] label { color: #B429F9 !important; } /* Purple label */
+        div[data-testid="stMetric"] div[data-testid="stMetricValue"] { color: #1a0a2e !important; } /* Dark text */
+
+        
 
         #/* Alerts & Expanders */
         #.stAlert { background: linear-gradient(135deg, #1a0a2e, #2d1b4e) !important; color: #e0e0e0 !important; }
