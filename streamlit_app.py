@@ -1207,7 +1207,7 @@ def main():
         /* Alerts & Expanders */
         .stAlert { background: #f0f2f6 !important; color: #1a0a2e !important; }
         .streamlit-expanderHeader { background: #f8f9fa !important; color: #1a0a2e !important; }
-        .streamlit-expanderContent { background: #ededf4 !important; color: #1a0a2e !important; }
+        .streamlit-expanderContent { background: #f7f7fc !important; color: #1a0a2e !important; }
 
         /* Map and Iframes */
         .leaflet-control-attribution, .folium-map .leaflet-control-attribution { display: none !important; }
