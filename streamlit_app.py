@@ -1066,9 +1066,9 @@ def main():
         #.main .block-container { padding-top: 0rem !important; padding-bottom: 1rem !important; }
         #div[data-testid="stVerticalBlock"] { background-color: #0e1117 !important; }
 
-        .stApp { background-color: #ffffff !important; } /* White */
+        .stApp { background-color: #ebf4f5 !important; } /* White */
         .main .block-container { padding-top: 0rem !important; padding-bottom: 1rem !important; }
-        div[data-testid="stVerticalBlock"] { background-color: #ffffff !important; }
+        div[data-testid="stVerticalBlock"] { background-color: #ebf4f5 !important; }
 
         /* COSMIC BLOOM BANNER */
         .banner {
@@ -1207,7 +1207,7 @@ def main():
         /* Alerts & Expanders */
         .stAlert { background: #f0f2f6 !important; color: #1a0a2e !important; }
         .streamlit-expanderHeader { background: #f8f9fa !important; color: #1a0a2e !important; }
-        .streamlit-expanderContent { background: #ffffff !important; color: #1a0a2e !important; }
+        .streamlit-expanderContent { background: #ebf4f5 !important; color: #1a0a2e !important; }
 
         /* Map and Iframes */
         .leaflet-control-attribution, .folium-map .leaflet-control-attribution { display: none !important; }
