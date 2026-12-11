@@ -2250,6 +2250,7 @@ def main():
                 
             st.session_state.current_date = st.session_state.date_range[0].strftime("%Y-%m")
             st.session_state.regional_summary_data = None
+            st.session_state.time_series_data = None  # <--- ADD THIS LINE
             st.rerun()
 
     # ===== CUSTOM DATE RANGE TIMELINE =====
