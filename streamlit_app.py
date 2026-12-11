@@ -1083,21 +1083,30 @@ def main():
             #Amer#width: 100% !important;
             #Amer#border-radius: 0;
             #Amer#display: block;
-         /* COSMIC BLOOM BANNER */
+        /* COSMIC BLOOM BANNER */
         .banner {
-            background: linear-gradient(135deg, #0d41e1 0%, #07c8f9 100%);
+            background: linear-gradient(135deg, #0d41e1 0%, #07c8f9 100%) !important; /* Forced Blue Gradient */
             padding: 1rem 3rem 1rem 3rem;
             margin: 0 !important;
-            color: white;
+            color: #ffffff !important; /* Force white text */
             text-shadow: 0 2px 4px rgba(0,0,0,0.4);
-            box-shadow: 0 4px 30px rgba(13, 65, 225, 0.3); /* Updated shadow to match blue */
+            box-shadow: 0 4px 30px rgba(13, 65, 225, 0.3); 
             position: relative;
             overflow: hidden;
             width: 100% !important;
             border-radius: 0;
             display: block;
         }
-            
+        
+        /* Ensure the title inside the banner is white */
+        .banner-title h1 {
+            color: #ffffff !important;
+        }
+        
+        /* Ensure the subtitle is also white */
+        .banner-title .subtitle {
+            color: rgba(255, 255, 255, 0.9) !important;
+        }
         }
         .banner::before {
             content: '';
