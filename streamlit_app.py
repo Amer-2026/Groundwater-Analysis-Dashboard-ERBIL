@@ -1138,9 +1138,10 @@ def main():
         .click-message { font-size: 16px !important; color: #26C5F3 !important; font-weight: 400 !important; }
 
         /* Buttons */
+        /* Buttons (Blue) */
         .stButton > button:not([kind="primary"]) {
-            background-color: #a8f368 !important;
-            color: #1a0a2e !important;
+            background-color: #0d41e1 !important;
+            color: #ffffff !important;
             border: none !important;
             border-radius: 8px !important;
             padding: 0.5rem 1rem !important;
@@ -1156,7 +1157,13 @@ def main():
             height: 38px !important;
             line-height: 1.2 !important;
         }
-        .stButton > button:not([kind="primary"]):hover { background-color: #8fd154 !important; color: #1a0a2e !important; border: none !important; box-shadow: 0 2px 15px rgba(168, 243, 104, 0.4) !important; transform: translateY(-1px) !important; }
+        .stButton > button:not([kind="primary"]):hover { 
+            background-color: #0a32b3 !important; /* Darker blue on hover */
+            color: #ffffff !important; 
+            border: none !important; 
+            box-shadow: 0 2px 15px rgba(13, 65, 225, 0.4) !important; 
+            transform: translateY(-1px) !important; 
+        }
         .stButton > button:not([kind="primary"]):active { transform: translateY(0px) !important; }
         .stButton { display: block !important; width: 100% !important; }
 
