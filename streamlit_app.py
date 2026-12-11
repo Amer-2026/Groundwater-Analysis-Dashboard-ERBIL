@@ -857,22 +857,9 @@ def create_time_series_plot(time_series_data, parameter, lat, lon, csv_data=None
             text=months,
         )
     )
-    if csv_data and filename:
-        b64 = base64.b64encode(csv_data).decode()
-        download_link = f'<a href="data:text/csv;base64,{b64}" download="{filename}" style="background-color:#ffffff;color:#1a0a2e;padding:6px 14px;border-radius:6px;text-decoration:none;font-weight:600;font-size:13px;border:1px solid #ddd;box-shadow:0 2px 8px rgba(0,0,0,0.15);display:inline-block;font-family:sans-serif;">📥 Download as CSV</a>'
-        fig.add_annotation(
-            x=0.98,
-            y=0.98,
-            xref="paper",
-            yref="paper",
-            text=download_link,
-            showarrow=False,
-            font=dict(size=13),
-            bgcolor="rgba(0,0,0,0)",
-            borderpad=0,
-            xanchor="right",
-            yanchor="top",
-        )
+    
+    # (The entire if csv_data and filename: block is deleted here)
+
     fig.update_layout(
         title=t("time_series_title", parameter=t(parameter), lat=f"{lat:.4f}", lon=f"{lon:.4f}"),
         xaxis=dict(
@@ -882,11 +869,19 @@ def create_time_series_plot(time_series_data, parameter, lat, lon, csv_data=None
             ticktext=months,
             tickangle=45,
             showgrid=True,
+            tickfont=dict(color="#e0e0e0", weight="bold"), 
         ),
-        yaxis=dict(title=t(parameter), showgrid=True, zeroline=True),
-        template="plotly_white",
+        yaxis=dict(
+            title=t(parameter), 
+            showgrid=True, 
+            zeroline=True,
+            tickfont=dict(color="#e0e0e0", weight="bold"),
+        ),
+        template="plotly_dark",
         height=263,
         margin=dict(t=50, b=80, l=50, r=50),
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
     )
     return fig
 
