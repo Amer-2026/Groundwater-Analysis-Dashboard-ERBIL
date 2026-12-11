@@ -1183,10 +1183,15 @@ def main():
         div[data-testid="stMetric"] label { color: #26C5F3 !important; }
         div[data-testid="stMetric"] div[data-testid="stMetricValue"] { color: #e0e0e0 !important; }
 
+        #/* Alerts & Expanders */
+        #.stAlert { background: linear-gradient(135deg, #1a0a2e, #2d1b4e) !important; color: #e0e0e0 !important; }
+        #.streamlit-expanderHeader { background: linear-gradient(135deg, #1a0a2e, #2d1b4e) !important; color: #e0e0e0 !important; }
+        #.streamlit-expanderContent { background: linear-gradient(135deg, #1a0a2e, #2d1b4e) !important; color: #e0e0e0 !important; }
+
         /* Alerts & Expanders */
-        .stAlert { background: linear-gradient(135deg, #1a0a2e, #2d1b4e) !important; color: #e0e0e0 !important; }
-        .streamlit-expanderHeader { background: linear-gradient(135deg, #1a0a2e, #2d1b4e) !important; color: #e0e0e0 !important; }
-        .streamlit-expanderContent { background: linear-gradient(135deg, #1a0a2e, #2d1b4e) !important; color: #e0e0e0 !important; }
+        .stAlert { background: #f0f2f6 !important; color: #1a0a2e !important; }
+        .streamlit-expanderHeader { background: #f8f9fa !important; color: #1a0a2e !important; }
+        .streamlit-expanderContent { background: #ffffff !important; color: #1a0a2e !important; }
 
         /* Map and Iframes */
         .leaflet-control-attribution, .folium-map .leaflet-control-attribution { display: none !important; }
