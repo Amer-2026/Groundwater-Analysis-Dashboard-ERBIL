@@ -1444,13 +1444,13 @@ def main():
         }
         
         div[data-testid="stSelectbox"]:has(input[aria-label="Language"]) > div > div * {
-            color: #1a0a2e !important;
+            color: #ffffff !important;
             font-weight: 700 !important;
             font-size: 14px !important;
         }
         
         div[data-testid="stSelectbox"]:has(input[aria-label="Language"]) input::placeholder {
-            color: #1a0a2e !important;
+            color: #ffffff !important;
             font-weight: 700 !important;
             opacity: 1 !important;
         }
