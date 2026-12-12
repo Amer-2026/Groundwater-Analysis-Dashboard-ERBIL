@@ -1248,8 +1248,17 @@ def main():
         .leaflet-control-attribution, .folium-map .leaflet-control-attribution { display: none !important; }
         .stDataFrame { background-color: #1a0a2e !important; }
         .stSidebar { background-color: #0e1117 !important; }
-        hr { border-color: rgba(180, 41, 249, 0.3) !important; }
-        .stCaption { color: #9ca3af !important; }
+        
+        /* Divider Lines */
+        hr {
+            border: none !important;
+            height: 4px !important; 
+            background-color: #0061ff !important; 
+            margin-top: 20px !important; 
+            margin-bottom: 20px !important;
+            border-radius: 2px !important; 
+            box-shadow: 0 0 10px rgba(0, 97, 255, 0.4) !important; 
+        }
 
         /* Parameters */
         div[class*="st-key-param_mm_active"] .stButton > button:not([kind="primary"]),
