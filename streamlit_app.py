@@ -1758,14 +1758,14 @@ def main():
         div[class*="st-key-location_form_wrap"] div[data-testid="stSelectbox"] label {
             display: none !important;
         }
-        /* Force link buttons to be green AND BOLD */
+        /* Force link buttons to be blue (#0d41e1) */
         div[data-testid="stLinkButton"] {
             display: block !important;
             width: 100% !important;
         }
         div[data-testid="stLinkButton"] a {
-            background-color: #a8f368 !important;
-            color: #1a0a2e !important;
+            background-color: #0d41e1 !important;
+            color: #ffffff !important;
             border: none !important;
             border-radius: 8px !important;
             height: 38px !important;
@@ -1779,19 +1779,19 @@ def main():
             box-shadow: none !important;
         }
         
-        /* Force the inner text elements to be BOLD and dark */
+        /* Force the inner text elements to be BOLD and white */
         div[data-testid="stLinkButton"] a * {
             font-weight: 700 !important;
             font-size: 14px !important;
-            color: #1a0a2e !important;
+            color: #ffffff !important;
         }
         
         div[data-testid="stLinkButton"] a:hover {
-            background-color: #8fd154 !important;
-            box-shadow: 0 2px 15px rgba(168, 243, 104, 0.4) !important;
+            background-color: #004ecc !important; /* Darker blue on hover */
+            box-shadow: 0 2px 15px rgba(13, 65, 225, 0.4) !important;
         }
         div[data-testid="stLinkButton"] a:hover * {
-            color: #1a0a2e !important;
+            color: #ffffff !important;
         }
                 /* ==========================================
            RESPONSIVE DESIGN FOR MOBILE & TABLET
