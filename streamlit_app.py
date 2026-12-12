@@ -1118,7 +1118,7 @@ def main():
             font-size: 0.95rem;
             font-weight: 600;
             color: #ffffff !important;
-            background: #4b749f !important; /* Red background */
+            background: #ff5858 !important; /* Red background */
             border: 1px solid #4b749f !important; /* Red border */
             backdrop-filter: blur(10px);
             padding: 0.4rem 0.8rem;
