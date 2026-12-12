@@ -1204,23 +1204,22 @@ def main():
         .time-series-section h3 { margin-top: 25px !important; margin-bottom: 10px !important; }
 
         /* Metric Cards */
-        #div[data-testid="stMetric"] {
-            #background: linear-gradient(135deg, #1a0a2e, #2d1b4e) !important;
-            #padding: 10px !important;
-            #border-radius: 8px !important;
-            #border: 1px solid rgba(180, 41, 249, 0.2) !important;
-        #}
-        #div[data-testid="stMetric"] label { color: #26C5F3 !important; }
-        #div[data-testid="stMetric"] div[data-testid="stMetricValue"] { color: #e0e0e0 !important; }
-
         div[data-testid="stMetric"] {
-            background: #f8f9fa !important; /* Light gray */
+            background: #f8f9fa !important; /* Very light gray */
             padding: 10px !important;
             border-radius: 8px !important;
             border: 1px solid #e0e0e0 !important;
         }
-        div[data-testid="stMetric"] label { color: #B429F9 !important; } /* Purple label */
-        div[data-testid="stMetric"] div[data-testid="stMetricValue"] { color: #1a0a2e !important; } /* Dark text */
+        
+        /* Change the label color to Blue #0061ff */
+        div[data-testid="stMetric"] label { 
+            color: #0061ff !important; 
+            font-weight: 700 !important; /* Optional: make it bold for better visibility */
+        }
+        
+        div[data-testid="stMetric"] div[data-testid="stMetricValue"] { 
+            color: #1a0a2e !important; /* Keep the numbers dark */
+        }
 
         
 
