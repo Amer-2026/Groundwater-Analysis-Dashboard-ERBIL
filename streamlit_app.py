@@ -1546,26 +1546,38 @@ def main():
         }
 
         /* 4. Info & Download (Green) */
+        /* 4. Info & Download & Language (Blue #0061ff) */
         div[data-testid="stSelectbox"]:has(input[aria-label="Info"]) > div > div,
-        div[data-testid="stSelectbox"]:has(input[aria-label="Download"]) > div > div {
-            background-color: #0d41e1 !important;
-            border: 1px solid #0d41e1 !important;
+        div[data-testid="stSelectbox"]:has(input[aria-label="Download"]) > div > div,
+        div[data-testid="stSelectbox"]:has(input[aria-label="Language"]) > div > div {
+            background-color: #0061ff !important;
+            border: 1px solid #0061ff !important;
             border-radius: 8px !important; 
             height: 38px !important;
             min-height: 38px !important;
             box-shadow: none !important;
         }
+        
         div[data-testid="stSelectbox"]:has(input[aria-label="Info"]) > div > div *,
-        div[data-testid="stSelectbox"]:has(input[aria-label="Download"]) > div > div * {
-            color: #ffffff  !important;
+        div[data-testid="stSelectbox"]:has(input[aria-label="Download"]) > div > div *,
+        div[data-testid="stSelectbox"]:has(input[aria-label="Language"]) > div > div * {
+            color: #ffffff !important; /* White text */
             font-weight: 700 !important;
             font-size: 14px !important;
         }
-        div[data-testid="stSelectbox"]:has(input[aria-label="Info"]) input::placeholder,
-        div[data-testid="stSelectbox"]:has(input[aria-label="Download"]) input::placeholder {
-            color: #ffffff  !important;
-            font-weight: 700 !important;
-            opacity: 1 !important;
+        
+        div[data-testid="stSelectbox"]:has(input[aria-label="Info"]) > div > div svg,
+        div[data-testid="stSelectbox"]:has(input[aria-label="Download"]) > div > div svg,
+        div[data-testid="stSelectbox"]:has(input[aria-label="Language"]) > div > div svg {
+            fill: #ffffff !important;
+        }
+
+        /* Hover State */
+        div[data-testid="stSelectbox"]:has(input[aria-label="Info"]) > div > div:hover,
+        div[data-testid="stSelectbox"]:has(input[aria-label="Download"]) > div > div:hover,
+        div[data-testid="stSelectbox"]:has(input[aria-label="Language"]) > div > div:hover {
+            background-color: #004ecc !important; /* Slightly darker blue on hover */
+            border-color: #004ecc !important;
         }
         /* ===== REGION SELECTBOX (Purple & Bold) ===== */
         div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) > div > div {
