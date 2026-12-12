@@ -1395,19 +1395,20 @@ def main():
             background-color: #f0f2f6 !important;
         }
 
-        /* OK Button (Green, matching the "Select" button on Date Form) */
+        /* OK Button (Cyan #60efff) */
         div[class*="st-key-location_form_wrap"] button[kind="primary"] {
-            background-color: #a8f368 !important;
-            color: #1a0a2e !important;
+            background-color: #60efff !important; 
+            color: #1a0a2e !important; 
             border: none !important;
             border-radius: 6px !important;
             font-size: 14px !important;
             height: 38px !important;
             min-height: 38px !important;
+            font-weight: 700 !important;
         }
+        
         div[class*="st-key-location_form_wrap"] button[kind="primary"]:hover {
-            background-color: #8fd154 !important;
-            color: #1a0a2e !important;
+            background-color: #4cd6e6 !important; /* Slightly darker cyan on hover */
         }
 
         /* Stats & Metrics */
