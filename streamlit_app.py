@@ -1550,8 +1550,8 @@ def main():
         div[data-testid="stSelectbox"]:has(input[aria-label="Info"]) > div > div,
         div[data-testid="stSelectbox"]:has(input[aria-label="Download"]) > div > div,
         div[data-testid="stSelectbox"]:has(input[aria-label="Language"]) > div > div {
-            background-color: #0061ff !important;
-            border: 1px solid #0061ff !important;
+            background-color: #0d41e1 !important;
+            border: 1px solid #0d41e1 !important;
             border-radius: 8px !important; 
             height: 38px !important;
             min-height: 38px !important;
