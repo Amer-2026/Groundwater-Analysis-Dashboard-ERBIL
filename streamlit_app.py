@@ -1252,7 +1252,7 @@ def main():
         /* Divider Lines */
         hr {
             border: none !important;
-            height: 3px !important; 
+            height: 2px !important; 
             background-color: #0061ff !important; 
             margin-top: 20px !important; 
             margin-bottom: 20px !important;
