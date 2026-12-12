@@ -2272,15 +2272,21 @@ def main():
             div[class*="st-key-date_form_wrap"] button:not([kind="primary"]):hover {
                 background-color: #f0f2f6 !important;
             }
-            div[class*="st-key-date_form_wrap"] button[kind="primary"] {
-                background-color: #a8f368 !important;
-                color: #1a0a2e !important;
-                border: none !important;
-                font-size: 12px !important;
-                padding: 4px 8px !important;
-                height: 32px !important;
-                min-height: 32px !important;
-            }
+        div[class*="st-key-date_form_wrap"] button[kind="primary"] {
+            background-color: #60efff !important; /* Cyan color */
+            color: #1a0a2e !important; /* Dark text for contrast */
+            border: none !important;
+            font-size: 12px !important;
+            padding: 4px 8px !important;
+            height: 32px !important;
+            min-height: 32px !important;
+            border-radius: 6px !important;
+            font-weight: 700 !important;
+        }
+        
+        div[class*="st-key-date_form_wrap"] button[kind="primary"]:hover {
+            background-color: #4cd6e6 !important; /* Slightly darker cyan on hover */
+        }
             </style>
             """, unsafe_allow_html=True)
 
