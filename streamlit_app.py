@@ -1670,21 +1670,15 @@ def main():
         }
         
         div[data-testid="stExpander"] summary {
-            color: #1a0a2e !important; /* Dark text */
-            font-weight: 600 !important;
+            color: #1a0a2e !important; 
+            font-weight: 700 !important; /* <--- MAKES IT BOLD */
+            text-transform: capitalize !important; /* <--- Capitalizes First Letter */
+            font-size: 15px !important; /* Optional: Slightly larger */
         }
         
         div[data-testid="stExpander"] summary svg {
-            color: #1a0a2e !important; /* Dark arrow icon */
+            color: #1a0a2e !important; 
             fill: #1a0a2e !important;
-        }
-        
-        div[data-testid="stExpander"] summary:hover {
-            color: #0061ff !important; /* Blue on hover */
-        }
-        div[data-testid="stExpander"] summary:hover svg {
-            color: #0061ff !important;
-            fill: #0061ff !important;
         }
                 /* ===== MAP LAYER DROPDOWN ===== */
         div[data-testid="stSelectbox"]:has(input[aria-label="Map Display Layer"]) > div > div {
