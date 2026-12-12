@@ -1169,7 +1169,7 @@ def main():
 
         /* Generate Analysis Button (Red #ff5858) */
         .stButton > button[kind="primary"] {
-            background-color: #f6f151!important;
+            background-color: #0a33f9!important;
             color: white !important;
             border: none !important;
             border-radius: 8px !important;
