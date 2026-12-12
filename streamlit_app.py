@@ -1429,9 +1429,29 @@ def main():
         div[class*="st-key-info_btn"] button:hover { background-color: #8fd154 !important; }
         div[class*="st-key-info_btn"] button * { color: #1a0a2e !important; fill: #1a0a2e !important; }
         
-        div[class*="st-key-reset_btn"] button { background-color: #B429F9 !important; color: #1a0a2e !important; border-radius: 8px !important; height: 38px !important; min-height: 38px !important; width: 100% !important; display: flex !important; justify-content: center !important; align-items: center !important; border: none !important; box-shadow: none !important; }
-        div[class*="st-key-reset_btn"] button:hover { background-color: #9a22d9 !important; }
-        div[class*="st-key-reset_btn"] button * { color: #1a0a2e !important; fill: #1a0a2e !important; }
+        /* Reset Button (Blue #0d41e1) */
+        div[class*="st-key-reset_btn"] button {
+            background-color: #0d41e1 !important;
+            color: #ffffff !important; /* White text */
+            border-radius: 8px !important;
+            height: 38px !important;
+            min-height: 38px !important;
+            width: 100% !important;
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+            border: none !important;
+            box-shadow: none !important;
+            transition: all 0.3s ease !important;
+        }
+        div[class*="st-key-reset_btn"] button:hover {
+            background-color: #004ecc !important; /* Darker blue on hover */
+            box-shadow: 0 2px 15px rgba(13, 65, 225, 0.4) !important;
+        }
+        div[class*="st-key-reset_btn"] button * {
+            color: #ffffff !important; /* White icon and text */
+            fill: #ffffff !important;
+        }
 
         /* Language Button (Green) */
         div[data-testid="stSelectbox"]:has(input[aria-label="Language"]) > div > div {
