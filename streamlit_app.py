@@ -1252,9 +1252,9 @@ def main():
         /* Divider Lines */
         hr {
             border: none !important;
-            height: 4px !important; 
+            height: 2px !important; 
             background-color: #0061ff !important; 
-            margin-top: 5px !important; /* <--- REDUCED FROM 20px TO 5px */
+            margin-top: 2px !important; /* <--- REDUCED FROM 20px TO 5px */
             margin-bottom: 15px !important; /* Keeps space below */
             border-radius: 2px !important; 
             box-shadow: 0 0 10px rgba(0, 97, 255, 0.4) !important; 
