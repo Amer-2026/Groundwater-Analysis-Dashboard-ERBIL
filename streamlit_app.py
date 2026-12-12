@@ -1484,8 +1484,8 @@ def main():
         
         /* 1. Abstraction (Green) */
         div[data-testid="stSelectbox"]:has(input[aria-label="Abstraction"]) > div > div {
-            background-color: #a8f368 !important;
-            border: 1px solid #a8f368 !important;
+            background-color: #0d41e1 !important;
+            border: 1px solid #0d41e1 !important;
             border-radius: 8px !important; 
             height: 38px !important;
             min-height: 38px !important;
@@ -1505,8 +1505,8 @@ def main():
 
         /* 2. Recharge (Green) */
         div[data-testid="stSelectbox"]:has(input[aria-label="Recharge"]) > div > div {
-            background-color: #a8f368 !important;
-            border: 1px solid #a8f368 !important;
+            background-color: #0d41e1 !important;
+            border: 1px solid #0d41e1 !important;
             border-radius: 8px !important; 
             height: 38px !important;
             min-height: 38px !important;
@@ -1526,8 +1526,8 @@ def main():
 
         /* 3. Analysis (Green) */
         div[data-testid="stSelectbox"]:has(input[aria-label="Analysis"]) > div > div {
-            background-color: #a8f368 !important;
-            border: 1px solid #a8f368 !important;
+            background-color: #0d41e1 !important;
+            border: 1px solid #0d41e1 !important;
             border-radius: 8px !important; 
             height: 38px !important;
             min-height: 38px !important;
@@ -1548,8 +1548,8 @@ def main():
         /* 4. Info & Download (Green) */
         div[data-testid="stSelectbox"]:has(input[aria-label="Info"]) > div > div,
         div[data-testid="stSelectbox"]:has(input[aria-label="Download"]) > div > div {
-            background-color: #a8f368 !important;
-            border: 1px solid #a8f368 !important;
+            background-color: #0d41e1 !important;
+            border: 1px solid #0d41e1 !important;
             border-radius: 8px !important; 
             height: 38px !important;
             min-height: 38px !important;
@@ -1569,8 +1569,8 @@ def main():
         }
         /* ===== REGION SELECTBOX (Purple & Bold) ===== */
         div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) > div > div {
-            background-color: #B429F9 !important;
-            border: 1px solid #B429F9 !important;
+            background-color: #0d41e1 !important;
+            border: 1px solid #0d41e1 !important;
             border-radius: 8px !important; 
             height: 38px !important;
             min-height: 38px !important;
