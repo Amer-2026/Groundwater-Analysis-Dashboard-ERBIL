@@ -1663,13 +1663,28 @@ def main():
         }
         
         /* ===== Fix Expander Text Color ===== */
+        div[data-testid="stExpander"] {
+            background-color: #ffffff !important;
+            border: 1px solid #e0e0e0 !important;
+            border-radius: 8px !important;
+        }
+        
         div[data-testid="stExpander"] summary {
-            color: #ffffff !important;
+            color: #1a0a2e !important; /* Dark text */
             font-weight: 600 !important;
         }
+        
         div[data-testid="stExpander"] summary svg {
-            color: #ffffff !important;
-            fill: #ffffff !important;
+            color: #1a0a2e !important; /* Dark arrow icon */
+            fill: #1a0a2e !important;
+        }
+        
+        div[data-testid="stExpander"] summary:hover {
+            color: #0061ff !important; /* Blue on hover */
+        }
+        div[data-testid="stExpander"] summary:hover svg {
+            color: #0061ff !important;
+            fill: #0061ff !important;
         }
                 /* ===== MAP LAYER DROPDOWN ===== */
         div[data-testid="stSelectbox"]:has(input[aria-label="Map Display Layer"]) > div > div {
