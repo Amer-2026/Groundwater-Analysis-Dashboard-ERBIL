@@ -1876,18 +1876,22 @@ def main():
                 display: none !important;
             }
         }
-                /* ===== FORCE WHITE TEXT ON DOWNLOAD AND LANGUAGE BUTTONS ===== */
+        /* ===== FORCE WHITE TEXT ON DOWNLOAD AND LANGUAGE BUTTONS ===== */
         
         /* Target every single element inside these two selectboxes */
         div[data-testid="stSelectbox"]:has(input[aria-label="Download"]) *,
         div[data-testid="stSelectbox"]:has(input[aria-label="Language"]) *,
         div[data-testid="stSelectbox"]:has(input[aria-label="Download"]) input,
-        div[data-testid="stSelectbox"]:has(input[aria-label="Language"]) input,
+        div[data-testid="stSelectbox"]:has(input[aria-label="Language"]) input {
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+        }
+
+        /* Fix the white square around the dropdown arrows */
         div[data-testid="stSelectbox"]:has(input[aria-label="Download"]) svg,
         div[data-testid="stSelectbox"]:has(input[aria-label="Language"]) svg {
-            color: #ffffff !important;
             fill: #ffffff !important;
-            -webkit-text-fill-color: #ffffff !important; /* Safari/Chrome specific override */
+            background-color: transparent !important; /* <--- ADDED THIS LINE */
         }
     </style>
     """
