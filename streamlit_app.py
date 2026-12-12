@@ -1565,8 +1565,7 @@ def main():
             opacity: 1 !important;
         }
 
-        /* 4. Info & Download (Green) */
-        /* 4. Info & Download & Language (Blue #0061ff) */
+        /* 4. Info & Download & Language (Blue #0d41e1) */
         div[data-testid="stSelectbox"]:has(input[aria-label="Info"]) > div > div,
         div[data-testid="stSelectbox"]:has(input[aria-label="Download"]) > div > div,
         div[data-testid="stSelectbox"]:has(input[aria-label="Language"]) > div > div {
@@ -1596,9 +1595,10 @@ def main():
         div[data-testid="stSelectbox"]:has(input[aria-label="Info"]) > div > div:hover,
         div[data-testid="stSelectbox"]:has(input[aria-label="Download"]) > div > div:hover,
         div[data-testid="stSelectbox"]:has(input[aria-label="Language"]) > div > div:hover {
-            background-color: #004ecc !important; /* Slightly darker blue on hover */
+            background-color: #004ecc !important; 
             border-color: #004ecc !important;
         }
+        
         /* ===== REGION SELECTBOX (Purple & Bold) ===== */
         div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) > div > div {
             background-color: #0d41e1 !important;
