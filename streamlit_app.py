@@ -1450,7 +1450,7 @@ def main():
         }
         
         div[data-testid="stSelectbox"]:has(input[aria-label="Language"]) input::placeholder {
-            color: #ffffff !important;
+            color: #1a0a2e !important;
             font-weight: 700 !important;
             opacity: 1 !important;
         }
