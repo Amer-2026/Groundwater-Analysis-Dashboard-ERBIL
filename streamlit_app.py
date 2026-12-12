@@ -1493,7 +1493,7 @@ def main():
             margin-top: 0px !important; 
         }
         div[data-testid="stSelectbox"]:has(input[aria-label="Abstraction"]) > div > div * {
-            color: #1a0a2e !important;
+            color: #ffffff !important;
             font-weight: 700 !important;
             font-size: 14px !important;
         }
