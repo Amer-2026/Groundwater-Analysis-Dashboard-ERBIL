@@ -1671,16 +1671,24 @@ def main():
         
         div[data-testid="stExpander"] summary {
             color: #1a0a2e !important; 
-            font-weight: 700 !important; /* <--- MAKES IT BOLD */
-            text-transform: capitalize !important; /* <--- Capitalizes First Letter */
-            font-size: 15px !important; /* Optional: Slightly larger */
+            font-weight: 700 !important; 
+            text-transform: capitalize !important; 
+            font-size: 15px !important; 
+        }
+
+        /* ADD THIS BLOCK TO BOLD THE INNER TEXT */
+        div[data-testid="stExpander"] summary p,
+        div[data-testid="stExpander"] summary span {
+            font-weight: 700 !important;
+            color: #1a0a2e !important;
         }
         
         div[data-testid="stExpander"] summary svg {
             color: #1a0a2e !important; 
             fill: #1a0a2e !important;
         }
-                /* ===== MAP LAYER DROPDOWN ===== */
+        
+        /* ===== MAP LAYER DROPDOWN ===== */
         div[data-testid="stSelectbox"]:has(input[aria-label="Map Display Layer"]) > div > div {
             background-color: #1a0a2e !important; /* Dark purple */
             border: 1px solid #B429F9 !important; /* Purple border */
