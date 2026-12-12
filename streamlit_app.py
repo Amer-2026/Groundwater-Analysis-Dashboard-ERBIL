@@ -1435,8 +1435,8 @@ def main():
 
         /* Language Button (Green) */
         div[data-testid="stSelectbox"]:has(input[aria-label="Language"]) > div > div {
-            background-color: #60efff !important;
-            border: 1px solid #60efff !important;
+            background-color: #0d41e1 !important;
+            border: 1px solid #0d41e1 !important;
             border-radius: 8px !important; 
             height: 38px !important;
             min-height: 38px !important;
