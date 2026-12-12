@@ -1514,12 +1514,12 @@ def main():
             margin-top: 0px !important; 
         }
         div[data-testid="stSelectbox"]:has(input[aria-label="Recharge"]) > div > div * {
-            color: #1a0a2e !important;
+            color: #ffffff  !important;
             font-weight: 700 !important;
             font-size: 14px !important;
         }
         div[data-testid="stSelectbox"]:has(input[aria-label="Recharge"]) input::placeholder {
-            color: #1a0a2e !important;
+            color: #ffffff  !important;
             font-weight: 700 !important;
             opacity: 1 !important;
         }
@@ -1557,13 +1557,13 @@ def main():
         }
         div[data-testid="stSelectbox"]:has(input[aria-label="Info"]) > div > div *,
         div[data-testid="stSelectbox"]:has(input[aria-label="Download"]) > div > div * {
-            color: #1a0a2e !important;
+            color: #ffffff  !important;
             font-weight: 700 !important;
             font-size: 14px !important;
         }
         div[data-testid="stSelectbox"]:has(input[aria-label="Info"]) input::placeholder,
         div[data-testid="stSelectbox"]:has(input[aria-label="Download"]) input::placeholder {
-            color: #1a0a2e !important;
+            color: #ffffff  !important;
             font-weight: 700 !important;
             opacity: 1 !important;
         }
