@@ -1498,7 +1498,7 @@ def main():
             font-size: 14px !important;
         }
         div[data-testid="stSelectbox"]:has(input[aria-label="Abstraction"]) input::placeholder {
-            color: #1a0a2e !important;
+            color: #ffffff !important;
             font-weight: 700 !important;
             opacity: 1 !important;
         }
