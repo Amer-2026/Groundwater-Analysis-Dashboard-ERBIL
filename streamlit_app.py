@@ -940,32 +940,32 @@ def create_regional_summary_plot(summary_data, parameter, csv_data=None, filenam
         )
     )
 
-    # Update layout to match the requested dark/dual-axis style
+    # Update layout to match the light/white theme
     fig.update_layout(
         title=None, 
-        template="plotly_dark", 
+        template="plotly_white", # <--- Changed to light theme
         height=350,
         margin=dict(t=80, b=60, l=60, r=60), 
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
+        paper_bgcolor="rgba(255,255,255,0)", # Transparent background
+        plot_bgcolor="rgba(255,255,255,0)",
         
         # Left Y-axis (Bars)
         yaxis=dict(
-            title=dict(text=f"Mean {t(parameter)}", font=dict(weight="bold", color="#e0e0e0")),
+            title=dict(text=f"Mean {t(parameter)}", font=dict(weight="bold", color="#1a0a2e")), # Dark text
             showgrid=True,
-            gridcolor="rgba(255,255,255,0.1)",
+            gridcolor="rgba(0,0,0,0.1)", # Light gray grid lines
             zeroline=False,
-            tickfont=dict(weight="bold", color="#e0e0e0") # <-- ADDED COLOR
+            tickfont=dict(weight="bold", color="#1a0a2e") # Dark numbers
         ),
         
         # Right Y-axis (Trend Line)
         yaxis2=dict(
-            title=dict(text="Trend", font=dict(weight="bold", color="#e0e0e0")),
+            title=dict(text="Trend", font=dict(weight="bold", color="#1a0a2e")), # Dark text
             overlaying="y",
             side="right",
             showgrid=False, 
             zeroline=False,
-            tickfont=dict(weight="bold", color="#e0e0e0") # <-- ADDED COLOR
+            tickfont=dict(weight="bold", color="#1a0a2e")
         ),
         
         # Legend
@@ -975,19 +975,18 @@ def create_regional_summary_plot(summary_data, parameter, csv_data=None, filenam
             y=1.05,          
             xanchor="center", 
             x=0.5,            
-            font=dict(color="#ffffff", weight="bold"),
-            bgcolor="rgba(0,0,0,0)"
+            font=dict(color="#1a0a2e", weight="bold"), # Dark legend text
+            bgcolor="rgba(255,255,255,0)"
         ),
         
         # X-Axis
         xaxis=dict(
             tickangle=45,
             showgrid=False,
-            tickfont=dict(weight="bold", color="#e0e0e0") # <-- ADDED COLOR
+            tickfont=dict(weight="bold", color="#1a0a2e") # Dark years
         )
     )
     return fig
-
 
 # ==================== Main app ====================
 def main():
