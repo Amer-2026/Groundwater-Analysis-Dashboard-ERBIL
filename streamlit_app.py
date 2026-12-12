@@ -1535,12 +1535,12 @@ def main():
             margin-top: 0px !important; 
         }
         div[data-testid="stSelectbox"]:has(input[aria-label="Analysis"]) > div > div * {
-            color: #60efff !important;
+            color: #ffffff !important;
             font-weight: 700 !important;
             font-size: 14px !important;
         }
         div[data-testid="stSelectbox"]:has(input[aria-label="Analysis"]) input::placeholder {
-            color: #60efff !important;
+            color: #ffffff !important;
             font-weight: 700 !important;
             opacity: 1 !important;
         }
