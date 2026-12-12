@@ -1167,8 +1167,9 @@ def main():
         .stButton > button:not([kind="primary"]):active { transform: translateY(0px) !important; }
         .stButton { display: block !important; width: 100% !important; }
 
+        /* Generate Analysis Button (Red #ff5858) */
         .stButton > button[kind="primary"] {
-            background-color: #696eff !important;
+            background-color: #ff5858 !important;
             color: white !important;
             border: none !important;
             border-radius: 8px !important;
@@ -1185,9 +1186,17 @@ def main():
             height: 38px !important;
             line-height: 1.2 !important;
         }
-        .stButton > button[kind="primary"]:hover { background-color: #4f54d4 !important; color: white !important; box-shadow: 0 2px 15px rgba(105, 110, 255, 0.5) !important; transform: translateY(-1px) !important; }
-        .stButton > button[kind="primary"]:active { transform: translateY(0px) !important; }
-        .stDownloadButton:not(div[data-testid="stDialog"] .stDownloadButton) { display: none !important; }
+        
+        .stButton > button[kind="primary"]:hover { 
+            background-color: #e64a4a !important; /* Slightly darker red on hover */
+            color: white !important; 
+            box-shadow: 0 2px 15px rgba(255, 88, 88, 0.5) !important; /* Red glow */
+            transform: translateY(-1px) !important; 
+        }
+        
+        .stButton > button[kind="primary"]:active { 
+            transform: translateY(0px) !important; 
+        }
 
         /* Spacing */
         .stats-section { margin-top: 0 !important; }
