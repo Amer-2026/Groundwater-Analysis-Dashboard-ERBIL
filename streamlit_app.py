@@ -1117,9 +1117,9 @@ def main():
         .banner-title .welcome {
             font-size: 0.95rem;
             font-weight: 600;
-            color: #ffffff;
-            background: rgba(241, 81, 94, 0.85);
-            border: 1px solid rgba(241, 81, 94, 1);
+            color: #ffffff !important;
+            background: #ff5858 !important; /* Red background */
+            border: 1px solid #ff5858 !important; /* Red border */
             backdrop-filter: blur(10px);
             padding: 0.4rem 0.8rem;
             border-radius: 8px;
@@ -1128,7 +1128,7 @@ def main():
             width: fit-content;
             max-width: fit-content;
             text-shadow: 0 1px 6px rgba(0, 0, 0, 0.3);
-            box-shadow: 0 4px 16px rgba(241, 81, 94, 0.5);
+            box-shadow: 0 4px 16px rgba(255, 88, 88, 0.5); /* Red glow */
             text-align: left;
         }
 
