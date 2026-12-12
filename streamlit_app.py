@@ -1205,10 +1205,21 @@ def main():
 
         /* Metric Cards */
         div[data-testid="stMetric"] {
-            background: #f8f9fa !important; /* Very light gray */
+            background: #f8f9fa !important; 
             padding: 10px !important;
             border-radius: 8px !important;
             border: 1px solid #e0e0e0 !important;
+            margin-top: 15px !important; /* <--- ADDS SPACE ABOVE THE BOXES */
+            margin-bottom: 15px !important; /* Optional: Adds space below too */
+        }
+        
+        div[data-testid="stMetric"] label { 
+            color: #0061ff !important; 
+            font-weight: 700 !important; 
+        }
+        
+        div[data-testid="stMetric"] div[data-testid="stMetricValue"] { 
+            color: #1a0a2e !important; 
         }
         
         /* Change the label color to Blue #0061ff */
