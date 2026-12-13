@@ -942,7 +942,7 @@ def create_regional_summary_plot(summary_data, parameter, csv_data=None, filenam
             x=months_lbl, 
             y=df["mean"],
             name=t(parameter),
-            marker_color="#26C5F3", # Cyan color
+            marker_color="#60efff", # <--- CHANGED TO NEW CYAN
             opacity=0.8,
         )
     )
