@@ -945,9 +945,11 @@ def create_regional_summary_plot(summary_data, parameter, csv_data=None, filenam
         template="plotly_white", 
         height=400, 
         autosize=True, 
-        margin=dict(t=60, b=80, l=60, r=60), 
+        margin=dict(t=60, b=120, l=60, r=60), # <--- INCREASED 'b' FROM 80 TO 120
         paper_bgcolor="rgba(255,255,255,0)",
         plot_bgcolor="rgba(255,255,255,0)",
+        
+        # ... rest of your layout ...
         
         # Left Y-axis (Bars)
         yaxis=dict(
@@ -1947,12 +1949,10 @@ def main():
             background-color: #ffffff !important;
             margin-top: 10px !important;
             margin-bottom: 20px !important;
-            
-            /* These 3 lines remove the scrollbar and fix the squishing */
-            overflow: hidden !important; 
+            overflow: visible !important; /* <--- CHANGED FROM HIDDEN TO VISIBLE */
             height: auto !important;
-            min-height: 450px !important; /* Gives enough room for the chart */
         }
+        
     </style>
     """
     
