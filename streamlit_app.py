@@ -1941,10 +1941,10 @@ def main():
         
         /* ===== Plotly Chart Background ===== */
         div[data-testid="stPlotlyChart"] {
-            border: none !important; /* Removes the border */
+            border: none !important; /* <--- ENSURES NO BORDER */
             border-radius: 8px !important;
-            padding: 15px !important; /* Adds space inside */
-            background-color: #555555 !important; /* Dark gray background */
+            padding: 15px !important; 
+            background-color: #555555 !important; 
             margin-top: 10px !important;
             margin-bottom: 20px !important;
             overflow: visible !important; 
