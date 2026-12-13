@@ -808,24 +808,23 @@ def create_empty_time_series_plot(parameter, lat, lon):
             marker=dict(size=8, color="#B429F9"),
         )
     )
+    
     fig.add_annotation(
-        x=0.5,
-        y=0.5,
-        xref="pa    fig.add_annotation(
         x=0.5,
         y=0.5,
         xref="paper",
         yref="paper",
         text=t("click_to_view"),
         showarrow=False,
-        font=dict(size=16, color="#ffffff"), # White text
+        font=dict(size=16, color="#ffffff"),
         align="center",
     )
+    
     fig.update_layout(
         title=dict(
             text=t("time_series_title", parameter=t(parameter), lat=f"{lat:.4f}", lon=f"{lon:.4f}"),
             font=dict(color="#ffffff", size=14),
-            y=0.95, # <--- PUSHES TITLE DOWN SLIGHTLY
+            y=0.95,
             x=0.05,
             xanchor="left"
         ),
@@ -849,46 +848,7 @@ def create_empty_time_series_plot(parameter, lat, lon):
         template="plotly_dark", 
         height=400, 
         autosize=True, 
-        margin=dict(t=80, b=80, l=60, r=40), # <--- ADJUSTED MARGINS
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
-    )
-    return figper",
-        yref="paper",
-        text=t("click_to_view"),
-        showarrow=False,
-        font=dict(size=16, color="#ffffff"), # <--- CHANGED TO WHITE
-        align="center",
-    )
-    fig.update_layout(
-        title=dict(
-            text=t("time_series_title", parameter=t(parameter), lat=f"{lat:.4f}", lon=f"{lon:.4f}"),
-            font=dict(color="#ffffff", size=14),
-            y=0.95,
-            x=0.05,
-            xanchor="left"
-        ),
-        xaxis=dict(
-            title=dict(text=t("date"), font=dict(color="#ffffff")), # White axis title
-            tickmode="array",
-            tickvals=x_numeric,
-            ticktext=months,
-            tickangle=45,
-            showgrid=True,
-            gridcolor="rgba(255,255,255,0.2)",
-            tickfont=dict(color="#ffffff") # White dates
-        ),
-        yaxis=dict(
-            title=dict(text=t(parameter), font=dict(color="#ffffff")), # White axis title
-            showgrid=True, 
-            zeroline=True,
-            gridcolor="rgba(255,255,255,0.2)",
-            tickfont=dict(color="#ffffff") # White numbers
-        ),
-        template="plotly_dark", 
-        height=400, 
-        autosize=True, 
-        margin=dict(t=80, b=80, l=60, r=40), 
+        margin=dict(t=80, b=80, l=60, r=40),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
     )
