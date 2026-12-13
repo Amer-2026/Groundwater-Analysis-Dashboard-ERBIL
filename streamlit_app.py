@@ -942,20 +942,20 @@ def create_regional_summary_plot(summary_data, parameter, csv_data=None, filenam
 
     fig.update_layout(
         title=None, 
-        template="plotly_dark", # <--- CHANGED TO DARK THEME
+        template="plotly_dark", 
         height=400, 
         autosize=True, 
         margin=dict(t=60, b=120, l=60, r=60), 
-        paper_bgcolor="rgba(0,0,0,0)", # Transparent to let the CSS background show
+        paper_bgcolor="rgba(0,0,0,0)", 
         plot_bgcolor="rgba(0,0,0,0)",
         
         # Left Y-axis (Bars)
         yaxis=dict(
             title=dict(text=f"Mean {t(parameter)}", font=dict(weight="bold", color="#ffffff")),
             showgrid=True,
-            gridcolor="rgba(255,255,255,0.2)", # Light gray grid
+            gridcolor="rgba(255,255,255,0.2)", 
             zeroline=False,
-            tickfont=dict(weight="bold", color="#ffffff") # White text
+            tickfont=dict(weight="bold", color="#ffffff") 
         ),
         
         # Right Y-axis (Trend Line)
@@ -975,7 +975,7 @@ def create_regional_summary_plot(summary_data, parameter, csv_data=None, filenam
             y=1.05,          
             xanchor="center", 
             x=0.5,            
-            font=dict(color="#ffffff", weight="bold"), # White legend text
+            font=dict(color="#ffffff", weight="bold"), 
             bgcolor="rgba(0,0,0,0)"
         ),
         
@@ -983,7 +983,7 @@ def create_regional_summary_plot(summary_data, parameter, csv_data=None, filenam
         xaxis=dict(
             tickangle=45,
             showgrid=False,
-            tickfont=dict(weight="bold", color="#ffffff") # White years
+            tickfont=dict(weight="bold", color="#ffffff") 
         )
     )
     return fig
