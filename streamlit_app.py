@@ -953,26 +953,15 @@ def create_regional_summary_plot(summary_data, parameter, csv_data=None, filenam
         )
     )
 
-    #fig.update_layout(
-        #title=None, 
-        #template="plotly_dark", 
-        #height=400, 
-        #autosize=True, 
-        #margin=dict(t=60, b=120, l=60, r=60), 
-        #paper_bgcolor="rgba(0,0,0,0)", 
-        #plot_bgcolor="rgba(0,0,0,0)",
-        
     fig.update_layout(
-        # ... (keep your existing title and axis code) ...
+        title=None, 
         template="plotly_dark", 
         height=400, 
         autosize=True, 
-        margin=dict(t=60, b=120, l=60, r=60), # <--- MATCHES REGIONAL SUMMARY
+        margin=dict(t=60, b=120, l=60, r=60), 
         paper_bgcolor="rgba(0,0,0,0)", 
         plot_bgcolor="rgba(0,0,0,0)",
-        
-        # ... (keep the rest of your layout) ...
-    )
+    
         
         # Left Y-axis (Bars)
         yaxis=dict(
