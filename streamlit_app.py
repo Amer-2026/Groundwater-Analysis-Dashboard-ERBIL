@@ -965,8 +965,10 @@ def create_regional_summary_plot(summary_data, parameter, csv_data=None, filenam
         height=400, 
         autosize=True, 
         margin=dict(t=60, b=120, l=60, r=60), 
-        paper_bgcolor="rgba(0,0,0,0)", 
-        plot_bgcolor="rgba(0,0,0,0)",
+        
+        # CHANGE THESE TWO LINES TO CYAN
+        paper_bgcolor="#60efff", 
+        plot_bgcolor="#60efff",
     
         
         # Left Y-axis (Bars)
