@@ -1965,7 +1965,7 @@ def main():
             border: none !important; 
             border-radius: 8px !important;
             padding: 5px !important; 
-            background-color: #000000 !important; /* <--- CHANGED TO BLACK */
+            background-color: #eef2f3 !important; /* <--- CHANGED TO LIGHT GRAY */
             margin-top: 10px !important;
             margin-bottom: 20px !important;
             overflow: hidden !important; 
