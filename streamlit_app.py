@@ -815,7 +815,7 @@ def create_empty_time_series_plot(parameter, lat, lon):
         yref="paper",
         text=t("click_to_view"),
         showarrow=False,
-        font=dict(size=16, color="#888888"),
+        font=dict(size=16, color="#ffffff"), # <--- CHANGED TO WHITE
         align="center",
     )
     fig.update_layout(
