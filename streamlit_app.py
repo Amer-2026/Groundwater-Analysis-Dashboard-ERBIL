@@ -962,7 +962,7 @@ def create_regional_summary_plot(summary_data, parameter, csv_data=None, filenam
         #paper_bgcolor="rgba(0,0,0,0)", 
         #plot_bgcolor="rgba(0,0,0,0)",
         
-        fig.update_layout(
+    fig.update_layout(
         # ... (keep your existing title and axis code) ...
         template="plotly_dark", 
         height=400, 
