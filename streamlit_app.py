@@ -1962,14 +1962,14 @@ def main():
         
         /* ===== Plotly Chart Background ===== */
         div[data-testid="stPlotlyChart"] {
-            border: none !important;
+            border: none !important; 
             border-radius: 8px !important;
-            padding: 5px !important; /* Reduced padding */
-            background-color: #555555 !important; 
+            padding: 5px !important; 
+            background-color: #000000 !important; /* <--- CHANGED TO BLACK */
             margin-top: 10px !important;
             margin-bottom: 20px !important;
-            overflow: hidden !important; /* Hide scrollbars */
-            height: 420px !important; /* Force exact height */
+            overflow: hidden !important; 
+            height: 420px !important; 
         }
         
     </style>
