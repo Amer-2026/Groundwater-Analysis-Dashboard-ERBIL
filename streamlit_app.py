@@ -1207,9 +1207,9 @@ def main():
             background: #f8f9fa !important; 
             padding: 10px !important;
             border-radius: 8px !important;
-            border: 1px solid #e0e0e0 !important;
-            margin-top: 15px !important; /* <--- ADDS SPACE ABOVE THE BOXES */
-            margin-bottom: 15px !important; /* Optional: Adds space below too */
+            border: 2px solid #0061ff !important; /* <--- THICKER BORDER (2px) and Blue color */
+            margin-top: 15px !important; 
+            margin-bottom: 15px !important; 
         }
         
         div[data-testid="stMetric"] label { 
