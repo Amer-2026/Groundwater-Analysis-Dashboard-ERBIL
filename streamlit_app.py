@@ -943,11 +943,14 @@ def create_regional_summary_plot(summary_data, parameter, csv_data=None, filenam
     # Update layout to match the light/white theme
     fig.update_layout(
         title=None, 
-        template="plotly_white", # <--- Changed to light theme
-        height=300,
-        margin=dict(t=80, b=60, l=60, r=60), 
-        paper_bgcolor="rgba(255,255,255,0)", # Transparent background
+        template="plotly_white", 
+        height=400, # Good height, not too tall
+        autosize=True, # <--- ADD THIS
+        margin=dict(t=60, b=80, l=60, r=60), # <--- REDUCED TOP MARGIN (from 80 to 60)
+        paper_bgcolor="rgba(255,255,255,0)",
         plot_bgcolor="rgba(255,255,255,0)",
+        # ... rest of your layout ...
+    )
         
         # Left Y-axis (Bars)
         yaxis=dict(
