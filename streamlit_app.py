@@ -940,14 +940,15 @@ def create_regional_summary_plot(summary_data, parameter, csv_data=None, filenam
         )
     )
 
-    # Update layout to match the light/white theme
-    # Update layout to match the light/white theme
     fig.update_layout(
         title=None, 
         template="plotly_white", 
-        height=450, # <--- CHANGED FROM 350 TO 450
-        margin=dict(t=80, b=60, l=60, r=60), 
-        # ... rest of the layout ...
+        height=400, # Good height, not too tall
+        autosize=True, # <--- ADD THIS
+        margin=dict(t=60, b=80, l=60, r=60), # <--- REDUCED TOP MARGIN (from 80 to 60)
+        paper_bgcolor="rgba(255,255,255,0)",
+        plot_bgcolor="rgba(255,255,255,0)",
+        # ... rest of your layout ...
     )
         
         # Left Y-axis (Bars)
@@ -1941,7 +1942,6 @@ def main():
         }
         
         /* ===== Add Borders to Plotly Charts ===== */
-        /* This targets the container of all Plotly charts */
         div[data-testid="stPlotlyChart"] {
             border: 2px solid #444444 !important;
             border-radius: 8px !important;
@@ -1949,6 +1949,11 @@ def main():
             background-color: #ffffff !important;
             margin-top: 10px !important;
             margin-bottom: 20px !important;
+            
+            /* These 3 lines remove the scrollbar and fix the squishing */
+            overflow: hidden !important; 
+            height: auto !important;
+            min-height: 450px !important; /* Gives enough room for the chart */
         }
     </style>
     """
