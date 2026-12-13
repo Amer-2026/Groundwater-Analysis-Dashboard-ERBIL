@@ -944,7 +944,7 @@ def create_regional_summary_plot(summary_data, parameter, csv_data=None, filenam
     fig.update_layout(
         title=None, 
         template="plotly_white", # <--- Changed to light theme
-        height=600,
+        height=300,
         margin=dict(t=80, b=60, l=60, r=60), 
         paper_bgcolor="rgba(255,255,255,0)", # Transparent background
         plot_bgcolor="rgba(255,255,255,0)",
