@@ -841,8 +841,9 @@ def create_empty_time_series_plot(parameter, lat, lon):
             tickfont=dict(color="#ffffff")
         ),
         template="plotly_dark", 
-        height=400, # <--- CHANGED FROM 263 TO 400
-        margin=dict(t=50, b=80, l=50, r=50),
+        height=400, 
+        autosize=True, # Added to ensure it fills the space
+        margin=dict(t=10, b=120, l=60, r=60), # <--- UPDATED MARGINS
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
     )
