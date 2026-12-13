@@ -821,7 +821,7 @@ def create_empty_time_series_plot(parameter, lat, lon):
     fig.update_layout(
         title=dict(
             text=t("time_series_title", parameter=t(parameter), lat=f"{lat:.4f}", lon=f"{lon:.4f}"),
-            font=dict(color="#ffffff") # White title
+            font=dict(color="#ffffff") 
         ),
         xaxis=dict(
             title=t("date"),
@@ -830,8 +830,8 @@ def create_empty_time_series_plot(parameter, lat, lon):
             ticktext=[],
             tickangle=45,
             showgrid=True,
-            gridcolor="rgba(255,255,255,0.2)", # Light grid
-            tickfont=dict(color="#ffffff") # White text
+            gridcolor="rgba(255,255,255,0.2)",
+            tickfont=dict(color="#ffffff")
         ),
         yaxis=dict(
             title=t(parameter), 
@@ -840,10 +840,10 @@ def create_empty_time_series_plot(parameter, lat, lon):
             gridcolor="rgba(255,255,255,0.2)",
             tickfont=dict(color="#ffffff")
         ),
-        template="plotly_dark", # <--- CHANGED TO DARK THEME
-        height=263,
+        template="plotly_dark", 
+        height=400, # <--- CHANGED FROM 263 TO 400
         margin=dict(t=50, b=80, l=50, r=50),
-        paper_bgcolor="rgba(0,0,0,0)", # Transparent
+        paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
     )
     return fig
