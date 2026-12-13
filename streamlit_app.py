@@ -2001,14 +2001,14 @@ def main():
         
         /* ===== Plotly Chart Background ===== */
         div[data-testid="stPlotlyChart"] {
-            border: none !important; /* <--- ENSURES NO BORDER */
+            border: none !important;
             border-radius: 8px !important;
-            padding: 15px !important; 
+            padding: 5px !important; /* Reduced padding */
             background-color: #555555 !important; 
             margin-top: 10px !important;
             margin-bottom: 20px !important;
-            overflow: visible !important; 
-            height: auto !important;
+            overflow: hidden !important; /* Hide scrollbars */
+            height: 420px !important; /* Force exact height */
         }
         
     </style>
