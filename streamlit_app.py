@@ -1938,6 +1938,17 @@ def main():
             fill: #ffffff !important;
             background-color: transparent !important; /* <--- ADDED THIS LINE */
         }
+        
+        /* ===== Add Borders to Plotly Charts ===== */
+        /* This targets the container of all Plotly charts */
+        div[data-testid="stPlotlyChart"] {
+            border: 2px solid #444444 !important;
+            border-radius: 8px !important;
+            padding: 10px !important;
+            background-color: #ffffff !important;
+            margin-top: 10px !important;
+            margin-bottom: 20px !important;
+        }
     </style>
     """
     
