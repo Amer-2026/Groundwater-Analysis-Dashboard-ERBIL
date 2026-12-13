@@ -1941,15 +1941,15 @@ def main():
             background-color: transparent !important; /* <--- ADDED THIS LINE */
         }
         
-        /* ===== Add Borders to Plotly Charts ===== */
+        /* ===== Plotly Chart Background ===== */
         div[data-testid="stPlotlyChart"] {
-            border: 2px solid #444444 !important;
+            border: none !important; /* Removes the border */
             border-radius: 8px !important;
-            padding: 10px !important;
-            background-color: #ffffff !important;
+            padding: 15px !important; /* Adds space inside */
+            background-color: #555555 !important; /* Dark gray background */
             margin-top: 10px !important;
             margin-bottom: 20px !important;
-            overflow: visible !important; /* <--- CHANGED FROM HIDDEN TO VISIBLE */
+            overflow: visible !important; 
             height: auto !important;
         }
         
