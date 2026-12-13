@@ -943,26 +943,24 @@ def create_regional_summary_plot(summary_data, parameter, csv_data=None, filenam
     fig.update_layout(
         title=None, 
         template="plotly_white", 
-        height=400, # Good height, not too tall
-        autosize=True, # <--- ADD THIS
-        margin=dict(t=60, b=80, l=60, r=60), # <--- REDUCED TOP MARGIN (from 80 to 60)
+        height=400, 
+        autosize=True, 
+        margin=dict(t=60, b=80, l=60, r=60), 
         paper_bgcolor="rgba(255,255,255,0)",
         plot_bgcolor="rgba(255,255,255,0)",
-        # ... rest of your layout ...
-    )
         
         # Left Y-axis (Bars)
         yaxis=dict(
-            title=dict(text=f"Mean {t(parameter)}", font=dict(weight="bold", color="#1a0a2e")), # Dark text
+            title=dict(text=f"Mean {t(parameter)}", font=dict(weight="bold", color="#1a0a2e")),
             showgrid=True,
-            gridcolor="rgba(0,0,0,0.1)", # Light gray grid lines
+            gridcolor="rgba(0,0,0,0.1)",
             zeroline=False,
-            tickfont=dict(weight="bold", color="#1a0a2e") # Dark numbers
+            tickfont=dict(weight="bold", color="#1a0a2e")
         ),
         
         # Right Y-axis (Trend Line)
         yaxis2=dict(
-            title=dict(text="Trend", font=dict(weight="bold", color="#1a0a2e")), # Dark text
+            title=dict(text="Trend", font=dict(weight="bold", color="#1a0a2e")),
             overlaying="y",
             side="right",
             showgrid=False, 
@@ -977,7 +975,7 @@ def create_regional_summary_plot(summary_data, parameter, csv_data=None, filenam
             y=1.05,          
             xanchor="center", 
             x=0.5,            
-            font=dict(color="#1a0a2e", weight="bold"), # Dark legend text
+            font=dict(color="#1a0a2e", weight="bold"),
             bgcolor="rgba(255,255,255,0)"
         ),
         
@@ -985,7 +983,7 @@ def create_regional_summary_plot(summary_data, parameter, csv_data=None, filenam
         xaxis=dict(
             tickangle=45,
             showgrid=False,
-            tickfont=dict(weight="bold", color="#1a0a2e") # Dark years
+            tickfont=dict(weight="bold", color="#1a0a2e")
         )
     )
     return fig
