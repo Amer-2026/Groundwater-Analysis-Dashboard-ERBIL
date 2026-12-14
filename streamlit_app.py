@@ -858,7 +858,7 @@ def create_time_series_plot(time_series_data, parameter, lat, lon, csv_data=None
     months = [d.strftime("%Y-%m") for d in df["date"]]
     x_numeric = list(range(len(months)))
     fig = go.Figure()
-        fig.add_trace(
+    fig.add_trace(
         go.Scatter(
             x=x_numeric,
             y=df["value"].tolist(),
