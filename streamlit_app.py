@@ -858,13 +858,13 @@ def create_time_series_plot(time_series_data, parameter, lat, lon, csv_data=None
     months = [d.strftime("%Y-%m") for d in df["date"]]
     x_numeric = list(range(len(months)))
     fig = go.Figure()
-    fig.add_trace(
+        fig.add_trace(
         go.Scatter(
             x=x_numeric,
             y=df["value"].tolist(),
             mode="lines+markers",
-            line=dict(color="#B429F9", width=2),
-            marker=dict(size=8, color="#B429F9"),
+            line=dict(color="#000000", width=3.5),    # <--- BLACK and 3.5px
+            marker=dict(size=8, color="#000000"),      # <--- BLACK markers
             hovertemplate="%{text}: %{y:.2f}<extra></extra>",
             text=months,
         )
