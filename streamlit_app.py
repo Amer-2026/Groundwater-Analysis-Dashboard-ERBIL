@@ -945,14 +945,14 @@ def create_regional_summary_plot(summary_data, parameter, csv_data=None, filenam
         )
     )
 
-    # 2. The Trend Line (Pink) on a secondary y-axis
+    # 2. The Trend Line (Black) on a secondary y-axis
     fig.add_trace(
         go.Scatter(
             x=months_lbl,
             y=df["trend"],
             name="12-Month Trend",
             mode="lines",
-            line=dict(color="#000000"", width=3.5),
+            line=dict(color="#000000", width=3.5), # <--- BLACK AND 3.5px THICK
             yaxis="y2"
         )
     )
