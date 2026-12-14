@@ -1217,7 +1217,7 @@ def main():
         
         /* Pull the Time Series title UP to close the gap with the map */
         .time-series-section { 
-            margin-top: -30px !important; /* <--- ADDED THIS */
+            margin-top: -50px !important; /* <--- ADDED THIS */
         }
         .time-series-section h3 { 
             margin-top: 0 !important; /* <--- CHANGED FROM 25px TO 0 */
