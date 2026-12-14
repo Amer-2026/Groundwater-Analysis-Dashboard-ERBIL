@@ -1207,7 +1207,7 @@ def main():
             background: #f8f9fa !important; 
             padding: 10px !important;
             border-radius: 8px !important;
-            border: 2px solid #444444 !important; /* <--- Changed to Dark Gray to match timeline */
+            border: 1.5px solid #444444 !important; /* <--- Changed to Dark Gray to match timeline */
             margin-top: 15px !important; 
             margin-bottom: 15px !important; 
         }
