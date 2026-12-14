@@ -842,7 +842,7 @@ def create_empty_time_series_plot(parameter, lat, lon):
         ),
         paper_bgcolor="#0061ff",  # Blue background
         plot_bgcolor="#0061ff",   # Blue background
-        height=380,
+        height=370,
         margin=dict(t=50, b=80, l=50, r=50),
     )
     return fig
@@ -894,7 +894,7 @@ def create_time_series_plot(time_series_data, parameter, lat, lon, csv_data=None
         ),
         paper_bgcolor="#0061ff",  # Blue background
         plot_bgcolor="#0061ff",   # Blue background
-        height=380,
+        height=370,
         margin=dict(t=50, b=80, l=50, r=50),
     )
     return fig
