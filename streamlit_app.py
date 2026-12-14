@@ -952,7 +952,7 @@ def create_regional_summary_plot(summary_data, parameter, csv_data=None, filenam
             y=df["trend"],
             name="12-Month Trend",
             mode="lines",
-            line=dict(color="#FF6B9D", width=3),
+            line=dict(color="#000000"", width=3.5),
             yaxis="y2"
         )
     )
