@@ -1213,7 +1213,7 @@ def main():
 
         /* Spacing */
         .stats-section { margin-top: 0 !important; }
-        .stats-section h3 { margin-top: 0 !important; padding-top: 4px !important; margin-bottom: 10px !important; }
+        .stats-section h3 { margin-top: 0 !important; padding-top: 4px !important; margin-bottom: 15px !important; }
         
         /* Pull the Time Series title UP to close the gap with the map */
         .time-series-section { 
