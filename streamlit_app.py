@@ -1204,7 +1204,7 @@ def main():
 
         /* Metric Cards */
         div[data-testid="stMetric"] {
-            background: #f8f9fa !important; 
+            background: #d7dce0 !important; 
             padding: 10px !important;
             border-radius: 8px !important;
             border: 1.5px solid #444444 !important; /* <--- Changed to Dark Gray to match timeline */
