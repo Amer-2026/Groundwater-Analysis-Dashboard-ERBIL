@@ -815,21 +815,33 @@ def create_empty_time_series_plot(parameter, lat, lon):
         yref="paper",
         text=t("click_to_view"),
         showarrow=False,
-        font=dict(size=16, color="#888888"),
+        font=dict(size=16, color="#ffffff"),  # White text on blue background
         align="center",
     )
     fig.update_layout(
-        title=t("time_series_title", parameter=t(parameter), lat=f"{lat:.4f}", lon=f"{lon:.4f}"),
+        title=dict(
+            text=t("time_series_title", parameter=t(parameter), lat=f"{lat:.4f}", lon=f"{lon:.4f}"),
+            font=dict(color="#ffffff"),
+        ),
         xaxis=dict(
-            title=t("date"),
+            title=dict(text=t("date"), font=dict(color="#ffffff")),
             tickmode="array",
             tickvals=[],
             ticktext=[],
             tickangle=45,
             showgrid=True,
+            gridcolor="rgba(255,255,255,0.2)",
+            tickfont=dict(color="#ffffff"),
         ),
-        yaxis=dict(title=t(parameter), showgrid=True, zeroline=True),
-        template="plotly_white",
+        yaxis=dict(
+            title=dict(text=t(parameter), font=dict(color="#ffffff")),
+            showgrid=True,
+            zeroline=True,
+            gridcolor="rgba(255,255,255,0.2)",
+            tickfont=dict(color="#ffffff"),
+        ),
+        paper_bgcolor="#0061ff",  # Blue background
+        plot_bgcolor="#0061ff",   # Blue background
         height=263,
         margin=dict(t=50, b=80, l=50, r=50),
     )
@@ -857,33 +869,36 @@ def create_time_series_plot(time_series_data, parameter, lat, lon, csv_data=None
             text=months,
         )
     )
-    
-    # (The entire if csv_data and filename: block is deleted here)
 
     fig.update_layout(
-        title=t("time_series_title", parameter=t(parameter), lat=f"{lat:.4f}", lon=f"{lon:.4f}"),
+        title=dict(
+            text=t("time_series_title", parameter=t(parameter), lat=f"{lat:.4f}", lon=f"{lon:.4f}"),
+            font=dict(color="#ffffff"),
+        ),
         xaxis=dict(
-            title=t("date"),
+            title=dict(text=t("date"), font=dict(color="#ffffff")),
             tickmode="array",
             tickvals=x_numeric,
             ticktext=months,
             tickangle=45,
             showgrid=True,
-            tickfont=dict(color="#e0e0e0", weight="bold"), 
+            gridcolor="rgba(255,255,255,0.2)",
+            tickfont=dict(color="#ffffff", weight="bold"),
         ),
         yaxis=dict(
-            title=t(parameter), 
-            showgrid=True, 
+            title=dict(text=t(parameter), font=dict(color="#ffffff")),
+            showgrid=True,
             zeroline=True,
-            tickfont=dict(color="#e0e0e0", weight="bold"),
+            gridcolor="rgba(255,255,255,0.2)",
+            tickfont=dict(color="#ffffff", weight="bold"),
         ),
-        template="plotly_dark",
+        paper_bgcolor="#0061ff",  # Blue background
+        plot_bgcolor="#0061ff",   # Blue background
         height=263,
         margin=dict(t=50, b=80, l=50, r=50),
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
     )
     return fig
+
 
 def to_csv_bytes(rows, value_col="value"):
     df = pd.DataFrame(rows)
@@ -907,25 +922,24 @@ def create_regional_summary_plot(summary_data, parameter, csv_data=None, filenam
 
     # Sort by date just in case
     df = df.sort_values("date")
-    
+
     # Format dates for the X-axis
     months_lbl = [d.strftime("%Y-%m") for d in df["date"]]
-    
+
     # Calculate a 12-month moving average for the trend line
-    # (min_periods=1 ensures it calculates even if there is less than 12 months of data)
     df["trend"] = df["mean"].rolling(window=12, min_periods=1).mean()
 
     fig = go.Figure()
 
-    # 1. The Main Bars
+    # 1. The Main Bars (Lime Green, no border)
     fig.add_trace(
         go.Bar(
-            x=months_lbl, 
+            x=months_lbl,
             y=df["mean"],
             name=t(parameter),
             marker=dict(
-                color="#cbff49",       # <--- NEW LIME GREEN COLOR
-                line=dict(width=0)     # <--- REMOVES ANY BORDER
+                color="#cbff49",
+                line=dict(width=0)
             ),
             opacity=0.9,
         )
@@ -938,53 +952,48 @@ def create_regional_summary_plot(summary_data, parameter, csv_data=None, filenam
             y=df["trend"],
             name="12-Month Trend",
             mode="lines",
-            line=dict(color="#FF6B9D", width=3), # Pink color
+            line=dict(color="#FF6B9D", width=3),
             yaxis="y2"
         )
     )
 
-    # Update layout to match the light/white theme
+    # Update layout - blue background with white text
     fig.update_layout(
-        title=None, 
-        template="plotly_white", 
+        title=None,
+        template="plotly_white",
         height=350,
-        margin=dict(t=80, b=60, l=60, r=60), 
-        
-        # CHANGE BACKGROUND TO BLUE
+        margin=dict(t=80, b=60, l=60, r=60),
+
         paper_bgcolor="#0061ff",
         plot_bgcolor="#0061ff",
-        
-        # Left Y-axis (Bars) - Change text to WHITE for readability
+
         yaxis=dict(
-            title=dict(text=f"Mean {t(parameter)}", font=dict(weight="bold", color="#ffffff")), 
+            title=dict(text=f"Mean {t(parameter)}", font=dict(weight="bold", color="#ffffff")),
             showgrid=True,
-            gridcolor="rgba(255,255,255,0.2)", # Light grid lines on blue
-            zeroline=False,
-            tickfont=dict(weight="bold", color="#ffffff") # White numbers
-        ),
-        
-        # Right Y-axis (Trend Line) - Change text to WHITE
-        yaxis2=dict(
-            title=dict(text="Trend", font=dict(weight="bold", color="#ffffff")), 
-            overlaying="y",
-            side="right",
-            showgrid=False, 
+            gridcolor="rgba(255,255,255,0.2)",
             zeroline=False,
             tickfont=dict(weight="bold", color="#ffffff")
         ),
-        
-        # Legend - White text
+
+        yaxis2=dict(
+            title=dict(text="Trend", font=dict(weight="bold", color="#ffffff")),
+            overlaying="y",
+            side="right",
+            showgrid=False,
+            zeroline=False,
+            tickfont=dict(weight="bold", color="#ffffff")
+        ),
+
         legend=dict(
             orientation="h",
             yanchor="bottom",
-            y=1.05,          
-            xanchor="center", 
-            x=0.5,            
-            font=dict(color="#ffffff", weight="bold"), 
+            y=1.05,
+            xanchor="center",
+            x=0.5,
+            font=dict(color="#ffffff", weight="bold"),
             bgcolor="rgba(0,0,0,0)"
         ),
-        
-        # X-Axis - White years
+
         xaxis=dict(
             tickangle=45,
             showgrid=False,
