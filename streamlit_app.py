@@ -1213,7 +1213,7 @@ def main():
 
         /* Spacing */
         .stats-section { margin-top: 0 !important; }
-        .stats-section h3 { margin-top: 0 !important; padding-top: 4px !important; margin-bottom: 10px !important; }
+        .stats-section h3 { margin-top: 0 !important; padding-top: 10px !important; margin-bottom: 20px !important; }
         
         /* Pull the Time Series title UP to close the gap with the map */
         .time-series-section { 
@@ -1221,7 +1221,7 @@ def main():
         }
         .time-series-section h3 { 
             margin-top: 0 !important; /* <--- CHANGED FROM 25px TO 0 */
-            margin-bottom: 20px !important; 
+            margin-bottom: 40px !important; 
         }
 
         /* Metric Cards */
