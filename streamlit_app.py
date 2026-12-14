@@ -1221,7 +1221,7 @@ def main():
         }
         .time-series-section h3 { 
             margin-top: 0 !important; /* <--- CHANGED FROM 25px TO 0 */
-            margin-bottom: 10px !important; 
+            margin-bottom: 20px !important; 
         }
 
         /* Metric Cards */
