@@ -2929,7 +2929,6 @@ def main():
                 st.error(f"{t('error_map')}: {str(e)}")
                 st.error(traceback.format_exc())
     # ---- Related Resources ----
-    st.markdown("---")
     st.markdown("### 🔗 Related Resources")
     st.markdown("<div style='margin-bottom: 15px;'></div>", unsafe_allow_html=True)
     
