@@ -804,8 +804,8 @@ def create_empty_time_series_plot(parameter, lat, lon):
             x=[],
             y=[],
             mode="lines+markers",
-            line=dict(color="#B429F9", width=2),
-            marker=dict(size=8, color="#B429F9"),
+            line=dict(color="#000000", width=3.5),   # <--- BLACK and 3.5px
+            marker=dict(size=8, color="#000000"),     # <--- BLACK markers
         )
     )
     fig.add_annotation(
