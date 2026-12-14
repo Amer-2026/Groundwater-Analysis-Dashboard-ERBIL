@@ -804,8 +804,8 @@ def create_empty_time_series_plot(parameter, lat, lon):
             x=[],
             y=[],
             mode="lines+markers",
-            line=dict(color="#000000", width=3.5),   # <--- BLACK and 3.5px
-            marker=dict(size=8, color="#000000"),     # <--- BLACK markers
+            line=dict(color="#000000", width=3.5),
+            marker=dict(size=8, color="#000000"),
         )
     )
     fig.add_annotation(
@@ -815,13 +815,16 @@ def create_empty_time_series_plot(parameter, lat, lon):
         yref="paper",
         text=t("click_to_view"),
         showarrow=False,
-        font=dict(size=16, color="#ffffff"),  # White text on blue background
+        font=dict(size=16, color="#ffffff"),
         align="center",
     )
     fig.update_layout(
         title=dict(
             text=t("time_series_title", parameter=t(parameter), lat=f"{lat:.4f}", lon=f"{lon:.4f}"),
             font=dict(color="#ffffff"),
+            y=0.92,          # <--- MOVED TITLE DOWN
+            x=0.02,          # <--- LEFT ALIGNED
+            xanchor="left"   # <--- LEFT ALIGNED
         ),
         xaxis=dict(
             title=dict(text=t("date"), font=dict(color="#ffffff")),
@@ -840,8 +843,8 @@ def create_empty_time_series_plot(parameter, lat, lon):
             gridcolor="rgba(255,255,255,0.2)",
             tickfont=dict(color="#ffffff"),
         ),
-        paper_bgcolor="#0061ff",  # Blue background
-        plot_bgcolor="#0061ff",   # Blue background
+        paper_bgcolor="#0061ff",
+        plot_bgcolor="#0061ff",
         height=350,
         margin=dict(t=50, b=80, l=50, r=50),
     )
@@ -863,8 +866,8 @@ def create_time_series_plot(time_series_data, parameter, lat, lon, csv_data=None
             x=x_numeric,
             y=df["value"].tolist(),
             mode="lines+markers",
-            line=dict(color="#000000", width=3.5),    # <--- BLACK and 3.5px
-            marker=dict(size=8, color="#000000"),      # <--- BLACK markers
+            line=dict(color="#000000", width=3.5),
+            marker=dict(size=8, color="#000000"),
             hovertemplate="%{text}: %{y:.2f}<extra></extra>",
             text=months,
         )
@@ -874,6 +877,9 @@ def create_time_series_plot(time_series_data, parameter, lat, lon, csv_data=None
         title=dict(
             text=t("time_series_title", parameter=t(parameter), lat=f"{lat:.4f}", lon=f"{lon:.4f}"),
             font=dict(color="#ffffff"),
+            y=0.92,          # <--- MOVED TITLE DOWN
+            x=0.02,          # <--- LEFT ALIGNED
+            xanchor="left"   # <--- LEFT ALIGNED
         ),
         xaxis=dict(
             title=dict(text=t("date"), font=dict(color="#ffffff")),
@@ -892,8 +898,8 @@ def create_time_series_plot(time_series_data, parameter, lat, lon, csv_data=None
             gridcolor="rgba(255,255,255,0.2)",
             tickfont=dict(color="#ffffff", weight="bold"),
         ),
-        paper_bgcolor="#0061ff",  # Blue background
-        plot_bgcolor="#0061ff",   # Blue background
+        paper_bgcolor="#0061ff",
+        plot_bgcolor="#0061ff",
         height=350,
         margin=dict(t=50, b=80, l=50, r=50),
     )
@@ -920,18 +926,12 @@ def create_regional_summary_plot(summary_data, parameter, csv_data=None, filenam
         )
         return fig
 
-    # Sort by date just in case
     df = df.sort_values("date")
-
-    # Format dates for the X-axis
     months_lbl = [d.strftime("%Y-%m") for d in df["date"]]
-
-    # Calculate a 12-month moving average for the trend line
     df["trend"] = df["mean"].rolling(window=12, min_periods=1).mean()
 
     fig = go.Figure()
 
-    # 1. The Main Bars (Lime Green, no border)
     fig.add_trace(
         go.Bar(
             x=months_lbl,
@@ -945,28 +945,24 @@ def create_regional_summary_plot(summary_data, parameter, csv_data=None, filenam
         )
     )
 
-    # 2. The Trend Line (Black) on a secondary y-axis
     fig.add_trace(
         go.Scatter(
             x=months_lbl,
             y=df["trend"],
             name="12-Month Trend",
             mode="lines",
-            line=dict(color="#000000", width=3.5), # <--- BLACK AND 3.5px THICK
+            line=dict(color="#000000", width=3.5),
             yaxis="y2"
         )
     )
 
-    # Update layout - blue background with white text
     fig.update_layout(
         title=None,
         template="plotly_white",
         height=350,
         margin=dict(t=80, b=60, l=60, r=60),
-
         paper_bgcolor="#0061ff",
         plot_bgcolor="#0061ff",
-
         yaxis=dict(
             title=dict(text=f"Mean {t(parameter)}", font=dict(weight="bold", color="#ffffff")),
             showgrid=True,
@@ -974,7 +970,6 @@ def create_regional_summary_plot(summary_data, parameter, csv_data=None, filenam
             zeroline=False,
             tickfont=dict(weight="bold", color="#ffffff")
         ),
-
         yaxis2=dict(
             title=dict(text="Trend", font=dict(weight="bold", color="#ffffff")),
             overlaying="y",
@@ -983,7 +978,6 @@ def create_regional_summary_plot(summary_data, parameter, csv_data=None, filenam
             zeroline=False,
             tickfont=dict(weight="bold", color="#ffffff")
         ),
-
         legend=dict(
             orientation="h",
             yanchor="bottom",
@@ -993,7 +987,6 @@ def create_regional_summary_plot(summary_data, parameter, csv_data=None, filenam
             font=dict(color="#ffffff", weight="bold"),
             bgcolor="rgba(0,0,0,0)"
         ),
-
         xaxis=dict(
             tickangle=45,
             showgrid=False,
