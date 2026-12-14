@@ -808,7 +808,6 @@ def create_empty_time_series_plot(parameter, lat, lon):
             marker=dict(size=8, color="#B429F9"),
         )
     )
-    
     fig.add_annotation(
         x=0.5,
         y=0.5,
@@ -816,41 +815,23 @@ def create_empty_time_series_plot(parameter, lat, lon):
         yref="paper",
         text=t("click_to_view"),
         showarrow=False,
-        font=dict(size=16, color="#ffffff"),
+        font=dict(size=16, color="#888888"),
         align="center",
     )
-    
     fig.update_layout(
-        title=dict(
-            text=t("time_series_title", parameter=t(parameter), lat=f"{lat:.4f}", lon=f"{lon:.4f}"),
-            font=dict(color="#ffffff", size=14),
-            y=0.95,
-            x=0.05,
-            xanchor="left"
-        ),
+        title=t("time_series_title", parameter=t(parameter), lat=f"{lat:.4f}", lon=f"{lon:.4f}"),
         xaxis=dict(
-            title=dict(text=t("date"), font=dict(color="#ffffff")),
+            title=t("date"),
             tickmode="array",
             tickvals=[],
             ticktext=[],
             tickangle=45,
             showgrid=True,
-            gridcolor="rgba(255,255,255,0.2)",
-            tickfont=dict(color="#ffffff")
         ),
-        yaxis=dict(
-            title=dict(text=t(parameter), font=dict(color="#ffffff")),
-            showgrid=True, 
-            zeroline=True,
-            gridcolor="rgba(255,255,255,0.2)",
-            tickfont=dict(color="#ffffff")
-        ),
-        template="plotly_dark", 
-        height=400, 
-        autosize=True, 
-        margin=dict(t=80, b=80, l=60, r=40),
-        paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
+        yaxis=dict(title=t(parameter), showgrid=True, zeroline=True),
+        template="plotly_white",
+        height=263,
+        margin=dict(t=50, b=80, l=50, r=50),
     )
     return fig
 
@@ -942,7 +923,7 @@ def create_regional_summary_plot(summary_data, parameter, csv_data=None, filenam
             x=months_lbl, 
             y=df["mean"],
             name=t(parameter),
-            marker_color="#60efff", # <--- CHANGED TO NEW CYAN
+            marker_color="#26C5F3", # Cyan color
             opacity=0.8,
         )
     )
@@ -959,34 +940,32 @@ def create_regional_summary_plot(summary_data, parameter, csv_data=None, filenam
         )
     )
 
+    # Update layout to match the light/white theme
     fig.update_layout(
         title=None, 
-        template="plotly_dark", 
-        height=400, 
-        autosize=True, 
-        margin=dict(t=60, b=120, l=60, r=60), 
-        
-        # CHANGE THESE TWO LINES TO BLACK
-        paper_bgcolor="#000000", 
-        plot_bgcolor="#000000",
+        template="plotly_white", # <--- Changed to light theme
+        height=350,
+        margin=dict(t=80, b=60, l=60, r=60), 
+        paper_bgcolor="rgba(255,255,255,0)", # Transparent background
+        plot_bgcolor="rgba(255,255,255,0)",
         
         # Left Y-axis (Bars)
         yaxis=dict(
-            title=dict(text=f"Mean {t(parameter)}", font=dict(weight="bold", color="#ffffff")),
+            title=dict(text=f"Mean {t(parameter)}", font=dict(weight="bold", color="#1a0a2e")), # Dark text
             showgrid=True,
-            gridcolor="rgba(255,255,255,0.2)", 
+            gridcolor="rgba(0,0,0,0.1)", # Light gray grid lines
             zeroline=False,
-            tickfont=dict(weight="bold", color="#ffffff") 
+            tickfont=dict(weight="bold", color="#1a0a2e") # Dark numbers
         ),
         
         # Right Y-axis (Trend Line)
         yaxis2=dict(
-            title=dict(text="Trend", font=dict(weight="bold", color="#ffffff")),
+            title=dict(text="Trend", font=dict(weight="bold", color="#1a0a2e")), # Dark text
             overlaying="y",
             side="right",
             showgrid=False, 
             zeroline=False,
-            tickfont=dict(weight="bold", color="#ffffff")
+            tickfont=dict(weight="bold", color="#1a0a2e")
         ),
         
         # Legend
@@ -996,15 +975,15 @@ def create_regional_summary_plot(summary_data, parameter, csv_data=None, filenam
             y=1.05,          
             xanchor="center", 
             x=0.5,            
-            font=dict(color="#ffffff", weight="bold"), 
-            bgcolor="rgba(0,0,0,0)"
+            font=dict(color="#1a0a2e", weight="bold"), # Dark legend text
+            bgcolor="rgba(255,255,255,0)"
         ),
         
         # X-Axis
         xaxis=dict(
             tickangle=45,
             showgrid=False,
-            tickfont=dict(weight="bold", color="#ffffff") 
+            tickfont=dict(weight="bold", color="#1a0a2e") # Dark years
         )
     )
     return fig
@@ -1959,19 +1938,6 @@ def main():
             fill: #ffffff !important;
             background-color: transparent !important; /* <--- ADDED THIS LINE */
         }
-        
-        /* ===== Plotly Chart Background ===== */
-        div[data-testid="stPlotlyChart"] {
-            border: none !important; 
-            border-radius: 8px !important;
-            padding: 5px !important; 
-            background-color: #eef2f3 !important; /* <--- CHANGED TO LIGHT GRAY */
-            margin-top: 10px !important;
-            margin-bottom: 20px !important;
-            overflow: hidden !important; 
-            height: 420px !important; 
-        }
-        
     </style>
     """
     
