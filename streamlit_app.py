@@ -1214,7 +1214,15 @@ def main():
         /* Spacing */
         .stats-section { margin-top: 0 !important; }
         .stats-section h3 { margin-top: 0 !important; padding-top: 4px !important; margin-bottom: 10px !important; }
-        .time-series-section h3 { margin-top: 25px !important; margin-bottom: 10px !important; }
+        
+        /* Pull the Time Series title UP to close the gap with the map */
+        .time-series-section { 
+            margin-top: -40px !important; /* <--- ADDED THIS */
+        }
+        .time-series-section h3 { 
+            margin-top: 0 !important; /* <--- CHANGED FROM 25px TO 0 */
+            margin-bottom: 10px !important; 
+        }
 
         /* Metric Cards */
         div[data-testid="stMetric"] {
