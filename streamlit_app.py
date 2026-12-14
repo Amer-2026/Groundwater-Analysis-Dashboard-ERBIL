@@ -917,14 +917,17 @@ def create_regional_summary_plot(summary_data, parameter, csv_data=None, filenam
 
     fig = go.Figure()
 
-    # 1. The Main Bars (Cyan)
+    # 1. The Main Bars
     fig.add_trace(
         go.Bar(
             x=months_lbl, 
             y=df["mean"],
             name=t(parameter),
-            marker_color="#26C5F3", # Cyan color
-            opacity=0.8,
+            marker=dict(
+                color="#cbff49",       # <--- NEW LIME GREEN COLOR
+                line=dict(width=0)     # <--- REMOVES ANY BORDER
+            ),
+            opacity=0.9,
         )
     )
 
