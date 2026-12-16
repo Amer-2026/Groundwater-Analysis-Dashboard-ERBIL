@@ -2091,13 +2091,13 @@ def main():
     # Language Selector (c6)
     with c6:
         lang_options = {"English": "en", "العربية": "ar", "کوردی": "ku"}
+        current_lang_label = [k for k, v in lang_options.items() if v == st.session_state.lang][0]
         
         with st.container(key="lang_wrap"):
             selected_label = st.selectbox(
                 "Language",
                 options=list(lang_options.keys()),
-                index=None,
-                placeholder="🌐 Language",
+                index=list(lang_options.keys()).index(current_lang_label),
                 key="lang_selector_banner",
                 label_visibility="collapsed",
             )
