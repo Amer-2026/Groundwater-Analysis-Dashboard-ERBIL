@@ -1958,16 +1958,21 @@ def main():
             fill: #ffffff !important;
             background-color: transparent !important; /* <--- ADDED THIS LINE */
         }
-                /* Hide the X (clear button) inside the Language selectbox */
-        div[data-testid="stSelectbox"]:has(input[aria-label="Language"]) button[aria-label="Clear all"],
-        div[data-testid="stSelectbox"]:has(input[aria-label="Language"]) [data-baseweb="select"] button[aria-label="Clear all"],
-        div[data-testid="stSelectbox"]:has(input[aria-label="Language"]) [data-baseweb="select"] div[role="button"],
-        div[data-testid="stSelectbox"]:has(input[aria-label="Language"]) svg[aria-label="Clear"] {
+        /* Forcefully hide the X (clear button) inside the Language selectbox */
+        div[data-testid="stSelectbox"]:has(input[aria-label="Language"]) svg[aria-label="Clear"],
+        div[data-testid="stSelectbox"]:has(input[aria-label="Language"]) [data-baseweb="select"] svg[aria-label="Clear"],
+        div[data-testid="stSelectbox"]:has(input[aria-label="Language"]) [data-baseweb="select"] div[role="button"]:not(:last-child) {
             display: none !important;
             visibility: hidden !important;
             opacity: 0 !important;
             width: 0 !important;
             height: 0 !important;
+            pointer-events: none !important;
+        }
+        
+        /* Also hide any clear button that appears inside the language select container */
+        div[data-testid="stSelectbox"]:has(input[aria-label="Language"]) .st-emotion-cache-1gulkj5 {
+            display: none !important;
         }
         
     </style>
