@@ -1977,19 +1977,19 @@ def main():
         div[data-testid="stSelectbox"]:has(input[aria-label="Language"]) .st-emotion-cache-1gulkj5 {
             display: none !important;
         }
-        /* ===== Make the About Video Smaller ===== */
-        div[data-testid="stExpander"] video,
-        div[data-testid="stVideo"] video {
-            max-width: 500px !important;
-            max-height: 300px !important;
-            width: 100% !important;
-            height: auto !important;
-            border-radius: 8px !important;
-        }
+        #/* ===== Make the About Video Smaller ===== */
+        #div[data-testid="stExpander"] video,
+        #div[data-testid="stVideo"] video {
+            #max-width: 500px !important;
+            #max-height: 300px !important;
+            #width: 100% !important;
+            #height: auto !important;
+            #border-radius: 8px !important;
+        #}
         
-        div[data-testid="stVideo"] {
-            max-width: 500px !important;
-        }
+        #div[data-testid="stVideo"] {
+            #max-width: 500px !important;
+        #}
         /* ===== Constrain the About This Tool expander to a narrower width ===== */
         div[class*="st-key-about_wrap"] {
             max-width: 650px !important; /* <--- ADJUST THIS VALUE AS NEEDED */
