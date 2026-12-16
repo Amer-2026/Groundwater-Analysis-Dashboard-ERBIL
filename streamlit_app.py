@@ -3004,8 +3004,8 @@ def main():
 
 
     # ---- Footer: About This Tool (Video) ----
-    with st.container(key="about_wrap"):
-    with st.expander(t("about_tool")):
+        with st.container(key="about_wrap"):
+        with st.expander(t("about_tool")):
         video_filename = t("about_video")
         video_url = f"https://raw.githubusercontent.com/Amer-2026/Groundwater-Analysis-Dashboard-ERBIL/main/{video_filename.replace(' ', '%20')}"
             
