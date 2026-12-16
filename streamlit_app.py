@@ -1977,6 +1977,19 @@ def main():
         div[data-testid="stSelectbox"]:has(input[aria-label="Language"]) .st-emotion-cache-1gulkj5 {
             display: none !important;
         }
+        /* ===== Make the About Video Smaller ===== */
+        div[data-testid="stExpander"] video,
+        div[data-testid="stVideo"] video {
+            max-width: 500px !important;
+            max-height: 300px !important;
+            width: 100% !important;
+            height: auto !important;
+            border-radius: 8px !important;
+        }
+        
+        div[data-testid="stVideo"] {
+            max-width: 500px !important;
+        }
         
     </style>
     """
@@ -2968,12 +2981,10 @@ def main():
     # ---- Footer: About This Tool (Video) ----
     with st.expander(t("about_tool")):
         video_filename = t("about_video")
-        
-        # Use raw GitHub URL to load the video
         video_url = f"https://raw.githubusercontent.com/Amer-2026/Groundwater-Analysis-Dashboard-ERBIL/main/{video_filename.replace(' ', '%20')}"
         
         try:
-            st.video(video_url)
+            st.video(video_url, format="video/mp4")
         except Exception as e:
             st.warning(f"Could not load video: {e}")
 
