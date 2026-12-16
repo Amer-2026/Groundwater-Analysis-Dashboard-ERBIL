@@ -144,6 +144,7 @@ For support or more information, please contact the development team.""",
         "city_hawler": "Hawler-Erbil",
         "city_sulaimaniy": "Sulaimaniy",
         "city_halabja": "Halabja",
+        "about_video": "Rain to Groundwater - English.mp4",
     },
     "ar": {
         "page_title": "تحليل المياه الجوفية",
@@ -249,6 +250,7 @@ OpenLandMap (خصائص التربة)، تمت المعالجة في Google Eart
         "city_hawler": "هولير - أربيل",
         "city_sulaimaniy": "السليمانية",
         "city_halabja": "حلبجة",
+        "about_video": "Rain to Groundwater - Arabic.mp4",
     },
     "ku": {
         "page_title": "شیکردنەوەی ئاوی ژێرزەوی",
@@ -353,6 +355,7 @@ OpenLandMap (خصائص التربة)، تمت المعالجة في Google Eart
         "city_hawler": "هەولێر",
         "city_sulaimaniy": "سلێمانی",
         "city_halabja": "هەلەبجە",
+        "about_video": "Rain to Groundwater - Kurdish.mp4",
     },
 }
 
@@ -2962,9 +2965,17 @@ def main():
     st.markdown(resources_html, unsafe_allow_html=True)
     st.markdown("<br>", unsafe_allow_html=True)
 
-    # ---- Footer ----
+    # ---- Footer: About This Tool (Video) ----
     with st.expander(t("about_tool")):
-        st.markdown(t("about_text"))
+        video_filename = t("about_video")
+        
+        # Use raw GitHub URL to load the video
+        video_url = f"https://raw.githubusercontent.com/Amer-2026/Groundwater-Analysis-Dashboard-ERBIL/main/{video_filename.replace(' ', '%20')}"
+        
+        try:
+            st.video(video_url)
+        except Exception as e:
+            st.warning(f"Could not load video: {e}")
 
 
 if __name__ == "__main__":
