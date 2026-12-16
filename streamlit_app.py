@@ -2101,36 +2101,26 @@ def main():
         if "selected_location" not in st.session_state:
             st.session_state.selected_location = "erbil_shamamk"
 
-        loc_options = [
-            "subnational_header",
-            "erbil_shamamk",
-            "national_header",
-            "duhok", 
-            "hawler", 
-            "sulaimaniy", 
-            "halabja"
-        ]
-        
-        # 1. The translated labels
+        # 1. The translated labels (NO city translation - using English names directly)
         loc_labels = [
             f"▼ {t('nav_subnational')}", 
-            f"    {t('city_erbil')}",   # <--- Use translation
+            "    Erbil-Shamamk", 
             f"▼ {t('nav_national')}", 
-            f"    {t('city_duhok')}",   # <--- Use translation
-            f"    {t('city_hawler')}",  # <--- Use translation
-            f"    {t('city_sulaimaniy')}", # <--- Use translation
-            f"    {t('city_halabja')}"  # <--- Use translation
+            "    Duhok", 
+            "    Hawler-Erbil", 
+            "    Sulaimaniy", 
+            "    Halabja"
         ]
 
-        # 2. The mapping using the SAME translated labels
+        # 2. The mapping using the SAME labels
         mapping_loc = {
             f"▼ {t('nav_subnational')}": "subnational_header",
-            f"    {t('city_erbil')}": "erbil_shamamk",  # <--- Match the label
-            f"▼ {t('nav_national')}": "national_header",       
-            f"    {t('city_duhok')}": "duhok",          # <--- Match the label
-            f"    {t('city_hawler')}": "hawler",        # <--- Match the label
-            f"    {t('city_sulaimaniy')}": "sulaimaniy", # <--- Match the label
-            f"    {t('city_halabja')}": "halabja"       # <--- Match the label
+            "    Erbil-Shamamk": "erbil_shamamk",
+            f"▼ {t('nav_national')}": "national_header",
+            "    Duhok": "duhok",
+            "    Hawler-Erbil": "hawler",
+            "    Sulaimaniy": "sulaimaniy",
+            "    Halabja": "halabja"
         }
 
         selected_label = st.selectbox(
@@ -2144,7 +2134,6 @@ def main():
 
         # 3. Handle the selection
         if selected_label is not None:
-            # If they clicked a header, do nothing
             if selected_label in [f"▼ {t('nav_subnational')}", f"▼ {t('nav_national')}"]:
                 pass
             else:
