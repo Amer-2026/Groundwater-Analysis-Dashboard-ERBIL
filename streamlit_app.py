@@ -1989,20 +1989,25 @@ def main():
         
         #div[data-testid="stVideo"] {
         #max-width: 500px !important;
-        #}
+        }
+        
         /* ===== Constrain the About This Tool expander to a narrower width ===== */
         div[class*="st-key-about_wrap"] {
-            max-width: 650px !important; /* <--- ADJUST THIS VALUE AS NEEDED */
+            max-width: 650px !important; /* <--- ADJUST THIS VALUE */
             width: 100% !important;
         }
         
-        /* Make the video fit the narrower container */
+        /* Make the expander inside the wrapper fill that width */
+        div[class*="st-key-about_wrap"] > div {
+            max-width: 100% !important;
+        }
+        
+        /* Constrain the video inside */
         div[class*="st-key-about_wrap"] video {
             max-width: 100% !important;
             height: auto !important;
             border-radius: 8px !important;
         }
-
         
     </style>
     """
