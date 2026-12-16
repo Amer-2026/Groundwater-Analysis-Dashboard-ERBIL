@@ -246,7 +246,7 @@ OpenLandMap (خصائص التربة)، تمت المعالجة في Google Eart
         "map_layer_selector": "طبقة عرض الخريطة",
         "city_erbil": "أربيل - شمامك",
         "city_duhok": "دهوك",
-        "city_hawler": "هولير (أربيل)",
+        "city_hawler": "هولير - أربيل",
         "city_sulaimaniy": "السليمانية",
         "city_halabja": "حلبجة",
     },
