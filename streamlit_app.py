@@ -2106,33 +2106,33 @@ def main():
         if "selected_location" not in st.session_state:
             st.session_state.selected_location = "erbil_shamamk"
 
-        # 1. The translated labels (NO city translation - using English names directly)
+        # 1. The translated labels using city_* keys
         loc_labels = [
-            f"▼ {t('nav_subnational')}", 
-            "    Erbil-Shamamk", 
-            f"▼ {t('nav_national')}", 
-            "    Duhok", 
-            "    Hawler-Erbil", 
-            "    Sulaimaniy", 
-            "    Halabja"
+            f"▼ {t('nav_subnational')}",
+            f"    {t('city_erbil')}",
+            f"▼ {t('nav_national')}",
+            f"    {t('city_duhok')}",
+            f"    {t('city_hawler')}",
+            f"    {t('city_sulaimaniy')}",
+            f"    {t('city_halabja')}"
         ]
 
-        # 2. The mapping using the SAME labels
+        # 2. The mapping using the SAME translated labels
         mapping_loc = {
             f"▼ {t('nav_subnational')}": "subnational_header",
-            "    Erbil-Shamamk": "erbil_shamamk",
+            f"    {t('city_erbil')}": "erbil_shamamk",
             f"▼ {t('nav_national')}": "national_header",
-            "    Duhok": "duhok",
-            "    Hawler-Erbil": "hawler",
-            "    Sulaimaniy": "sulaimaniy",
-            "    Halabja": "halabja"
+            f"    {t('city_duhok')}": "duhok",
+            f"    {t('city_hawler')}": "hawler",
+            f"    {t('city_sulaimaniy')}": "sulaimaniy",
+            f"    {t('city_halabja')}": "halabja"
         }
 
         selected_label = st.selectbox(
-            "Region", 
+            "Region",
             options=loc_labels,
-            index=None, 
-            placeholder=f"📍 {t('nav_region')}", 
+            index=None,
+            placeholder=f"📍 {t('nav_region')}",
             key="region_selector",
             label_visibility="collapsed"
         )
@@ -2143,7 +2143,7 @@ def main():
                 pass
             else:
                 new_location = mapping_loc.get(selected_label, "erbil_shamamk")
-                
+
                 if new_location != st.session_state.selected_location:
                     st.session_state.selected_location = new_location
                     st.rerun()
