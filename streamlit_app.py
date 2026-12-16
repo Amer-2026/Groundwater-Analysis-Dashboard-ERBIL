@@ -2082,8 +2082,7 @@ def main():
         selected_dl_label = st.selectbox(
             "Download",
             options=dl_labels,
-            index=None, 
-            placeholder=f"📥 {t('nav_download')}",
+            index=0,  # <--- Default to first option ("Download Data")
             key="download_selector",
             label_visibility="collapsed"
         )
