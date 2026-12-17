@@ -2013,7 +2013,7 @@ def main():
         div[class*="st-key-about_wrap"] details summary,
         div[class*="st-key-about_wrap"] [data-testid="stExpander"] summary,
         div[class*="st-key-about_wrap"] [data-testid="stExpander"] > details > summary {
-            background-color: #084daa !important;   /* Deep blue background */
+            background-color: #0b85eb !important;   /* Deep blue background */
             color: #ffffff !important;               /* White text */
             font-weight: 700 !important;
             border-radius: 8px !important;
