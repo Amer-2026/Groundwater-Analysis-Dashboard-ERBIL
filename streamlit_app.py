@@ -2103,6 +2103,16 @@ def main():
             height: 0 !important;
         }
         
+        /* Add a clean chevron that matches About This Tool */
+        div[data-testid="stPopover"] button::after {
+            content: "›" !important;
+            font-size: 20px !important;
+            font-weight: 700 !important;
+            color: #ffffff !important;
+            margin-left: auto !important;
+            line-height: 1 !important;
+        }
+        
         /* ===== Make Contact Us popover body match About expander height ===== */
         div[data-testid="stPopover"] [data-testid="stPopoverBody"],
         div[data-testid="stPopover"] [data-baseweb="popover"] > div {
