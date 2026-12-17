@@ -2055,20 +2055,41 @@ def main():
             fill: #ffffff !important;
         }
         
-        /* ===== Make Contact Us Popover button full width ===== */
+        /* ===== Make Contact Us button match About This Tool ===== */
         div[data-testid="stPopover"] {
             width: 100% !important;
             display: block !important;
         }
-        
+
         div[data-testid="stPopover"] > div {
             width: 100% !important;
         }
-        
+
         div[data-testid="stPopover"] button {
+            background-color: #0061ff !important;
+            color: #ffffff !important;
+            font-weight: 700 !important;
+            border-radius: 8px !important;
+            border: 2px solid #0061ff !important;
+            height: 48px !important; /* Match About This Tool */
             width: 100% !important;
-            justify-content: space-between !important; /* Align arrow to the right */
             padding: 0 15px !important;
+            font-size: 16px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            transition: all 0.3s ease !important;
+        }
+
+        div[data-testid="stPopover"] button:hover {
+            background-color: #004ecc !important;
+            border-color: #004ecc !important;
+            box-shadow: 0 2px 15px rgba(0, 97, 255, 0.4) !important;
+        }
+
+        div[data-testid="stPopover"] button * {
+            color: #ffffff !important;
+            fill: #ffffff !important;
         }
         
         
