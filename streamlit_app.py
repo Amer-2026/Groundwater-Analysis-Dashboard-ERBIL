@@ -2055,6 +2055,23 @@ def main():
             fill: #ffffff !important;
         }
         
+        /* ===== Make Contact Us Popover button full width ===== */
+        div[data-testid="stPopover"] {
+            width: 100% !important;
+            display: block !important;
+        }
+        
+        div[data-testid="stPopover"] > div {
+            width: 100% !important;
+        }
+        
+        div[data-testid="stPopover"] button {
+            width: 100% !important;
+            justify-content: space-between !important; /* Align arrow to the right */
+            padding: 0 15px !important;
+        }
+        
+        
     </style>
     """
     
