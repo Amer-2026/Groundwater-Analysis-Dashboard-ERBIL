@@ -2024,8 +2024,8 @@ def main():
         div[class*="st-key-about_wrap"] details summary p,
         div[class*="st-key-about_wrap"] details summary span,
         div[class*="st-key-about_wrap"] details summary svg {
-            color: #ffffff !important;
-            fill: #ffffff !important;
+            color: #000000 !important;
+            fill: #000000 !important;
             font-weight: 700 !important;
         }
         
