@@ -2009,23 +2009,23 @@ def main():
             border-radius: 8px !important;
         }
         
-        /* ===== Change About This Tool expander header to Cyan ===== */
+        /* ===== Change About This Tool expander header ===== */
         div[class*="st-key-about_wrap"] details summary,
         div[class*="st-key-about_wrap"] [data-testid="stExpander"] summary,
         div[class*="st-key-about_wrap"] [data-testid="stExpander"] > details > summary {
-            background-color: #60efff !important;
-            color: #1a0a2e !important;
+            background-color: #084daa !important;   /* Deep blue background */
+            color: #ffffff !important;               /* White text */
             font-weight: 700 !important;
             border-radius: 8px !important;
-            border: 1px solid #60efff !important;
+            border: 2px solid #39a67e !important;    /* Green border */
         }
 
-        /* Ensure the text and arrow icon are dark and readable */
+        /* Ensure the text and arrow icon are white and readable */
         div[class*="st-key-about_wrap"] details summary p,
         div[class*="st-key-about_wrap"] details summary span,
         div[class*="st-key-about_wrap"] details summary svg {
-            color: #1a0a2e !important;
-            fill: #1a0a2e !important;
+            color: #ffffff !important;
+            fill: #ffffff !important;
             font-weight: 700 !important;
         }
         
