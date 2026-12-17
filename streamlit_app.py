@@ -2060,6 +2060,7 @@ def main():
         div[data-testid="stPopover"] {
             width: 100% !important;
             display: block !important;
+            position: relative !important;
         }
 
         div[data-testid="stPopover"] > div {
@@ -2072,13 +2073,14 @@ def main():
             font-weight: 700 !important;
             border-radius: 8px !important;
             border: 2px solid #0061ff !important;
-            height: 42px !important; /* <-- MATCH ABOUT EXPANDER */
+            height: 42px !important;
             width: 100% !important;
             padding: 0 12px !important;
-            font-size: 15px !important; /* <-- MATCH ABOUT EXPANDER FONT */
+            font-size: 15px !important;
             display: flex !important;
             align-items: center !important;
-            justify-content: space-between !important;
+            justify-content: flex-start !important;
+            gap: 8px !important;
             transition: all 0.3s ease !important;
         }
 
@@ -2094,8 +2096,29 @@ def main():
             font-weight: 700 !important;
         }
 
-        /* ===== Force Contact Us popover to open DOWNWARD ===== */
-        div[data-testid="stPopover"] [data-testid="stPopoverBody"] {
+        /* Hide default arrow and add chevron right */
+        div[data-testid="stPopover"] button svg {
+            display: none !important;
+        }
+
+        div[data-testid="stPopover"] button::after {
+            content: "›" !important;
+            font-size: 18px !important;
+            font-weight: 700 !important;
+            color: #ffffff !important;
+            margin-left: auto !important;
+        }
+
+        /* Force popover to open downward */
+        div[data-testid="stPopover"] [data-baseweb="popover"] {
+            top: 100% !important;
+            bottom: auto !important;
+            left: 0 !important;
+            right: auto !important;
+            transform: none !important;
+        }
+
+        div[data-testid="stPopover"] [data-baseweb="popover"] > div {
             top: 100% !important;
             bottom: auto !important;
             margin-top: 5px !important;
