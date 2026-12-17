@@ -2013,11 +2013,11 @@ def main():
         div[class*="st-key-about_wrap"] details summary,
         div[class*="st-key-about_wrap"] [data-testid="stExpander"] summary,
         div[class*="st-key-about_wrap"] [data-testid="stExpander"] > details > summary {
-            background-color: #0061ff !important;   /* Deep blue background */
-            color: #ffffff !important;               /* White text */
+            background-color: #0061ff !important;
+            color: #ffffff !important;
             font-weight: 700 !important;
             border-radius: 8px !important;
-            border: 2px solid ##0061ff  !important;    /* Green border */
+            border: 2px solid #0061ff !important;
         }
 
         /* Ensure the text and arrow icon are white and readable */
@@ -2025,7 +2025,7 @@ def main():
         div[class*="st-key-about_wrap"] details summary span,
         div[class*="st-key-about_wrap"] details summary svg {
             color: #ffffff !important;
-            fill: #000000 !important;
+            fill: #ffffff !important;
             font-weight: 700 !important;
         }
         
