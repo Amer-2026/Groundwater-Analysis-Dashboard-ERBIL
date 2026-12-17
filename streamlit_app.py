@@ -2105,7 +2105,7 @@ def main():
         
         /* Add a clean chevron that matches About This Tool */
         div[data-testid="stPopover"] button::after {
-            content: "›" !important;
+            content: "" !important;
             font-size: 20px !important;
             font-weight: 700 !important;
             color: #ffffff !important;
