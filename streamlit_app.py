@@ -2056,11 +2056,10 @@ def main():
             fill: #ffffff !important;
         }
         
-        /* ===== Contact Us Popover Button (Matched to About This Tool) ===== */
+        /* ===== Contact Us Popover Button ===== */
         div[data-testid="stPopover"] {
             width: 100% !important;
             display: block !important;
-            position: relative !important;
         }
 
         div[data-testid="stPopover"] > div {
@@ -2096,32 +2095,22 @@ def main():
             font-weight: 700 !important;
         }
 
-        /* Hide default arrow and add chevron right */
+        /* Hide the native popover arrow (all possible selectors) */
         div[data-testid="stPopover"] button svg {
             display: none !important;
+            visibility: hidden !important;
+            width: 0 !important;
+            height: 0 !important;
         }
 
+        /* Add a clean chevron that matches About This Tool */
         div[data-testid="stPopover"] button::after {
             content: "›" !important;
-            font-size: 18px !important;
+            font-size: 20px !important;
             font-weight: 700 !important;
             color: #ffffff !important;
             margin-left: auto !important;
-        }
-
-        /* Force popover to open downward */
-        div[data-testid="stPopover"] [data-baseweb="popover"] {
-            top: 100% !important;
-            bottom: auto !important;
-            left: 0 !important;
-            right: auto !important;
-            transform: none !important;
-        }
-
-        div[data-testid="stPopover"] [data-baseweb="popover"] > div {
-            top: 100% !important;
-            bottom: auto !important;
-            margin-top: 5px !important;
+            line-height: 1 !important;
         }
         
     </style>
