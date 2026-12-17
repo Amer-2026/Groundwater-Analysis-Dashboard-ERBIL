@@ -1993,7 +1993,7 @@ def main():
         
         /* ===== Constrain the About This Tool expander to a narrower width ===== */
         div[class*="st-key-about_wrap"] {
-            max-width: 650px !important; /* <--- ADJUST THIS VALUE */
+            max-width: 450px !important; /* <--- ADJUST THIS VALUE */
             width: 100% !important;
         }
         
