@@ -2036,11 +2036,12 @@ def main():
             font-weight: 700 !important;
             border-radius: 8px !important;
             border: 2px solid #0061ff !important;
-            height: 48px !important;
             width: 100% !important;
+            padding: 12px 15px !important; /* <-- MATCHES EXPANDER PADDING */
+            font-size: 16px !important;
             display: flex !important;
             align-items: center !important;
-            justify-content: center !important;
+            justify-content: space-between !important;
             transition: all 0.3s ease !important;
         }
         
