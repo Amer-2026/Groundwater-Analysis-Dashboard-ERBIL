@@ -2093,7 +2093,13 @@ def main():
             fill: #ffffff !important;
             font-weight: 700 !important;
         }
-        
+
+        /* ===== Force Contact Us popover to open DOWNWARD ===== */
+        div[data-testid="stPopover"] [data-testid="stPopoverBody"] {
+            top: 100% !important;
+            bottom: auto !important;
+            margin-top: 5px !important;
+        }
         
     </style>
     """
