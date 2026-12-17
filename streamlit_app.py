@@ -2017,7 +2017,7 @@ def main():
             color: #ffffff !important;               /* White text */
             font-weight: 700 !important;
             border-radius: 8px !important;
-            border: 2px solid #ff5858 !important;    /* Green border */
+            border: 2px solid #000000 !important;    /* Green border */
         }
 
         /* Ensure the text and arrow icon are white and readable */
