@@ -2056,7 +2056,7 @@ def main():
             fill: #ffffff !important;
         }
         
-        /* ===== Make Contact Us button match About This Tool ===== */
+        /* ===== Contact Us Popover Button (Matched to About This Tool) ===== */
         div[data-testid="stPopover"] {
             width: 100% !important;
             display: block !important;
@@ -2072,10 +2072,10 @@ def main():
             font-weight: 700 !important;
             border-radius: 8px !important;
             border: 2px solid #0061ff !important;
-            height: 48px !important; /* Match About This Tool */
+            height: 42px !important; /* <-- MATCH ABOUT EXPANDER */
             width: 100% !important;
-            padding: 0 15px !important;
-            font-size: 16px !important;
+            padding: 0 12px !important;
+            font-size: 15px !important; /* <-- MATCH ABOUT EXPANDER FONT */
             display: flex !important;
             align-items: center !important;
             justify-content: space-between !important;
@@ -2091,6 +2091,7 @@ def main():
         div[data-testid="stPopover"] button * {
             color: #ffffff !important;
             fill: #ffffff !important;
+            font-weight: 700 !important;
         }
         
         
