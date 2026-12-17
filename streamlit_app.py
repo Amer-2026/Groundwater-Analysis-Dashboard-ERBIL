@@ -2113,6 +2113,18 @@ def main():
             line-height: 1 !important;
         }
         
+        /* ===== Make Contact Us popover body match About expander height ===== */
+        div[data-testid="stPopover"] [data-testid="stPopoverBody"],
+        div[data-testid="stPopover"] [data-baseweb="popover"] > div {
+            min-height: 360px !important; /* Match the About panel height */
+            height: auto !important;
+            padding: 20px !important;
+            border-radius: 8px !important;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: flex-start !important;
+        }
+        
     </style>
     """
     
