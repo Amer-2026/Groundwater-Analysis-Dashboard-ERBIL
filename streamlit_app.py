@@ -2029,6 +2029,32 @@ def main():
             font-weight: 700 !important;
         }
         
+        /* ===== Contact Us Popover Button ===== */
+        div[data-testid="stPopover"] button {
+            background-color: #0061ff !important;
+            color: #ffffff !important;
+            font-weight: 700 !important;
+            border-radius: 8px !important;
+            border: 2px solid #0061ff !important;
+            height: 48px !important;
+            width: 100% !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            transition: all 0.3s ease !important;
+        }
+        
+        div[data-testid="stPopover"] button:hover {
+            background-color: #004ecc !important;
+            border-color: #004ecc !important;
+            box-shadow: 0 2px 15px rgba(0, 97, 255, 0.4) !important;
+        }
+        
+        div[data-testid="stPopover"] button * {
+            color: #ffffff !important;
+            fill: #ffffff !important;
+        }
+        
     </style>
     """
     
