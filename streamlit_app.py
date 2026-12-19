@@ -2161,6 +2161,12 @@ def main():
             color: #1a0a2e !important;
             font-size: 15px !important;
         }
+
+        /* ===== Constrain the footer row to a smaller width ===== */
+        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-about_wrap"]) {
+            max-width: 1050px !important; /* <-- adjust this value */
+            margin: 0 auto !important;
+        }
         
     </style>
     """
