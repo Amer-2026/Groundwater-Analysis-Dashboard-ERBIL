@@ -2150,6 +2150,26 @@ def main():
             font-size: 15px !important;
         }
         
+        /* ===== Force popovers to open DOWNWARD by adding space below ===== */
+        .main .block-container {
+            padding-bottom: 400px !important;
+        }
+
+        /* Also force the popover body position directly */
+        div[data-testid="stPopover"] [data-baseweb="popover"] {
+            top: 100% !important;
+            bottom: auto !important;
+            transform: none !important;
+        }
+
+        /* Ensure the popover content has a proper width */
+        div[data-testid="stPopover"] [data-baseweb="popover"] > div {
+            min-width: 320px !important;
+            max-width: 400px !important;
+            padding: 20px !important;
+        }
+        
+        
     </style>
     """
     
