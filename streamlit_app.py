@@ -3034,11 +3034,18 @@ def main():
         with st.expander(t("about_tool")):
             video_filename = t("about_video")
             video_url = f"https://raw.githubusercontent.com/Amer-2026/Groundwater-Analysis-Dashboard-ERBIL/main/{video_filename.replace(' ', '%20')}"
-            
             try:
                 st.video(video_url)
             except Exception as e:
                 st.warning(f"Could not load video: {e}")
+
+    # ---- Footer: Donate (separate container) ----
+    with st.container(key="donate_wrap"):
+        with st.popover(t("donate_tool"), use_container_width=True):
+            st.markdown(t("donate_text"))
+
+    # Invisible spacer so popovers open downward
+    st.markdown("<div style='height: 500px;'></div>", unsafe_allow_html=True)
 
 
 if __name__ == "__main__":
