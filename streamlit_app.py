@@ -3185,6 +3185,14 @@ def main():
             with st.popover(t("donate_tool"), use_container_width=True):
                 st.markdown(t("donate_text"))
 
+    # Invisible spacer to give popovers room to open downward
+    st.markdown(
+        "<div style='height: 300px;'></div>",
+        unsafe_allow_html=True
+    )
+
+
+
 
 if __name__ == "__main__":
     main()
