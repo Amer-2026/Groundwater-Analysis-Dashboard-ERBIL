@@ -144,7 +144,6 @@ For support or more information, please contact the development team.""",
         "city_hawler": "Hawler-Erbil",
         "city_sulaimaniy": "Sulaimaniy",
         "city_halabja": "Halabja",
-        "about_video": "Rain to Groundwater - English.mp4",
     },
     "ar": {
         "page_title": "تحليل المياه الجوفية",
@@ -250,7 +249,6 @@ OpenLandMap (خصائص التربة)، تمت المعالجة في Google Eart
         "city_hawler": "هولير - أربيل",
         "city_sulaimaniy": "السليمانية",
         "city_halabja": "حلبجة",
-        "about_video": "Rain to Groundwater - Arabic.mp4",
     },
     "ku": {
         "page_title": "شیکردنەوەی ئاوی ژێرزەوی",
@@ -355,7 +353,6 @@ OpenLandMap (خصائص التربة)، تمت المعالجة في Google Eart
         "city_hawler": "هەولێر",
         "city_sulaimaniy": "سلێمانی",
         "city_halabja": "هەلەبجە",
-        "about_video": "Rain to Groundwater - Kurdish.mp4",
     },
 }
 
@@ -1977,144 +1974,6 @@ def main():
         div[data-testid="stSelectbox"]:has(input[aria-label="Language"]) .st-emotion-cache-1gulkj5 {
             display: none !important;
         }
-        /* ===== Make the About Video Smaller ===== */
-        div[data-testid="stExpander"] video,
-        div[data-testid="stVideo"] video {
-            max-width: 500px !important;
-            max-height: 300px !important;
-            width: 100% !important;
-            height: auto !important;
-            border-radius: 8px !important;
-        }
-        
-        #div[data-testid="stVideo"] {
-        #max-width: 500px !important;
-        }
-        
-        /* ===== Constrain the About This Tool expander to a narrower width ===== */
-        div[class*="st-key-about_wrap"] {
-            max-width: 450px !important; /* <--- ADJUST THIS VALUE */
-            width: 100% !important;
-        }
-        
-        /* Make the expander inside the wrapper fill that width */
-        div[class*="st-key-about_wrap"] > div {
-            max-width: 100% !important;
-        }
-        
-        /* Constrain the video inside */
-        div[class*="st-key-about_wrap"] video {
-            max-width: 100% !important;
-            height: auto !important;
-            border-radius: 8px !important;
-        }
-        
-        /* ===== Change About This Tool expander header ===== */
-        div[class*="st-key-about_wrap"] details summary,
-        div[class*="st-key-about_wrap"] [data-testid="stExpander"] summary,
-        div[class*="st-key-about_wrap"] [data-testid="stExpander"] > details > summary {
-            background-color: #0061ff !important;
-            color: #ffffff !important;
-            font-weight: 700 !important;
-            border-radius: 8px !important;
-            border: 2px solid #0061ff !important;
-        }
-
-        /* Ensure the text and arrow icon are white and readable */
-        div[class*="st-key-about_wrap"] details summary p,
-        div[class*="st-key-about_wrap"] details summary span,
-        div[class*="st-key-about_wrap"] details summary svg {
-            color: #ffffff !important;
-            fill: #ffffff !important;
-            font-weight: 700 !important;
-        }
-        
-        /* ===== Contact Us Popover Button ===== */
-        div[data-testid="stPopover"] button {
-            background-color: #0061ff !important;
-            color: #ffffff !important;
-            font-weight: 700 !important;
-            border-radius: 8px !important;
-            border: 2px solid #0061ff !important;
-            width: 100% !important;
-            padding: 12px 15px !important; /* <-- MATCHES EXPANDER PADDING */
-            font-size: 16px !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: space-between !important;
-            transition: all 0.3s ease !important;
-        }
-        
-        div[data-testid="stPopover"] button:hover {
-            background-color: #004ecc !important;
-            border-color: #004ecc !important;
-            box-shadow: 0 2px 15px rgba(0, 97, 255, 0.4) !important;
-        }
-        
-        div[data-testid="stPopover"] button * {
-            color: #ffffff !important;
-            fill: #ffffff !important;
-        }
-        
-        /* ===== Contact Us Popover Button ===== */
-        div[data-testid="stPopover"] {
-            width: 100% !important;
-            display: block !important;
-        }
-
-        div[data-testid="stPopover"] > div {
-            width: 100% !important;
-        }
-
-        div[data-testid="stPopover"] button {
-            background-color: #0061ff !important;
-            color: #ffffff !important;
-            font-weight: 700 !important;
-            border-radius: 8px !important;
-            border: 2px solid #0061ff !important;
-            height: 42px !important;
-            width: 100% !important;
-            padding: 0 12px !important;
-            font-size: 15px !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: flex-start !important;
-            gap: 8px !important;
-            transition: all 0.3s ease !important;
-        }
-
-        div[data-testid="stPopover"] button:hover {
-            background-color: #004ecc !important;
-            border-color: #004ecc !important;
-            box-shadow: 0 2px 15px rgba(0, 97, 255, 0.4) !important;
-        }
-
-        div[data-testid="stPopover"] button * {
-            color: #ffffff !important;
-            fill: #ffffff !important;
-            font-weight: 700 !important;
-        }
-
-        /* Hide the native popover arrow (all possible selectors) */
-        div[data-testid="stPopover"] button svg {
-            display: none !important;
-            visibility: hidden !important;
-            width: 0 !important;
-            height: 0 !important;
-        }
-        
-        
-        /* ===== Make Contact Us popover body match About expander height ===== */
-        div[data-testid="stPopover"] [data-testid="stPopoverBody"],
-        div[data-testid="stPopover"] [data-baseweb="popover"] > div {
-            min-height: 360px !important; /* Match the About panel height */
-            height: auto !important;
-            padding: 20px !important;
-            border-radius: 8px !important;
-            display: flex !important;
-            flex-direction: column !important;
-            justify-content: flex-start !important;
-        }
         
     </style>
     """
@@ -2223,7 +2082,8 @@ def main():
         selected_dl_label = st.selectbox(
             "Download",
             options=dl_labels,
-            index=0,  # <--- Default to first option ("Download Data")
+            index=None, 
+            placeholder=f"📥 {t('nav_download')}",
             key="download_selector",
             label_visibility="collapsed"
         )
@@ -3094,7 +2954,6 @@ def main():
             except Exception as e:
                 st.error(f"{t('error_map')}: {str(e)}")
                 st.error(traceback.format_exc())
-                
     # ---- Related Resources ----
     st.markdown("### 🔗 Related Resources")
     st.markdown("<div style='margin-bottom: 15px;'></div>", unsafe_allow_html=True)
@@ -3104,29 +2963,9 @@ def main():
     st.markdown(resources_html, unsafe_allow_html=True)
     st.markdown("<br>", unsafe_allow_html=True)
 
-    # ---- Footer: About This Tool + Contact Us ----
-    with st.container(key="about_wrap"):
-        col_about, col_contact = st.columns([1, 1])  # <--- EQUAL WIDTH
-        
-        with col_about:
-            with st.expander(t("about_tool")):
-                video_filename = t("about_video")
-                video_url = f"https://raw.githubusercontent.com/Amer-2026/Groundwater-Analysis-Dashboard-ERBIL/main/{video_filename.replace(' ', '%20')}"
-                
-                try:
-                    st.video(video_url)
-                except Exception as e:
-                    st.warning(f"Could not load video: {e}")
-        
-        with col_contact:
-            with st.popover("📞 Contact Us", use_container_width=True):
-                st.markdown("""
-                **📧 Email:**  
-                [amer.khudhur1@gmail.com](mailto:amer.khudhur1@gmail.com)
-                
-                **📱 Mobile:**  
-                +964 750 406 5024
-                """)
+    # ---- Footer ----
+    with st.expander(t("about_tool")):
+        st.markdown(t("about_text"))
 
 
 if __name__ == "__main__":
