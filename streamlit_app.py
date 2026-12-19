@@ -149,6 +149,21 @@ For support or more information, please contact the development team.""",
         "donate_text": """Your generous contribution is essential to advancing this dashboard for groundwater, surface water, and dam analysis across the Kurdistan Region. By supporting this work, you help establish a vital monitoring tool for the region — a cornerstone of Iraq's overall water system.
 
 Every contribution, no matter the size, drives meaningful change toward sustainable water management and informed decision-making. Thank you for making a difference.""",
+        "contact_tool": "📞 Contact Us",
+        "contact_text": """**📧 Email:**  
+[amer.khudhur1@gmail.com](mailto:amer.khudhur1@gmail.com)
+
+**📍 Address:**  
+Iraq — Erbil
+
+**📱 Mobile:**  
++964 750 406 5024
+
+**💬 WhatsApp:**  
++964 750 406 5024
+
+**🔗 LinkedIn:**  
+[linkedin.com/in/amer-khudhur](https://www.linkedin.com/in/amer-khudhur)""",
     },
     "ar": {
         "page_title": "تحليل المياه الجوفية",
@@ -259,6 +274,21 @@ OpenLandMap (خصائص التربة)، تمت المعالجة في Google Eart
         "donate_text": """مساهمتكم الكريمة ضرورية لتطوير هذه اللوحة وتحليل المياه الجوفية والسطحية والسدود في إقليم كردستان. بدعمكم، تساهمون في ترسيخ هذه الأداة كأداة أساسية لمراقبة المياه — باعتبار الإقليم ركيزة أساسية في منظومة المياه العراقية.
 
 كل تبرع، مهما كان حجمه، يصنع فرقاً حقيقياً نحو إدارة مستدامة للمياه واتخاذ قرارات مبنية على المعرفة. شكراً لكم على مساهمتكم في إحداث التغيير.""",
+        "contact_tool": "📞 اتصل بنا",
+        "contact_text": """**📧 البريد الإلكتروني:**  
+[amer.khudhur1@gmail.com](mailto:amer.khudhur1@gmail.com)
+
+**📍 العنوان:**  
+العراق — أربيل
+
+**📱 الجوال:**  
++964 750 406 5024
+
+**💬 واتساب:**  
++964 750 406 5024
+
+**🔗 لينكدإن:**  
+[linkedin.com/in/amer-khudhur](https://www.linkedin.com/in/amer-khudhur)""",
     },
     "ku": {
         "page_title": "شیکردنەوەی ئاوی ژێرزەوی",
@@ -368,6 +398,21 @@ OpenLandMap (خصائص التربة)، تمت المعالجة في Google Eart
         "donate_text": """بەشدارییە بەخشندەکەتان زۆر گرنگە بۆ پەرەپێدانی ئەم پانێلەیە بۆ شیکردنەوەی ئاوی ژێرزەوی، ئاوی سەرزەوی و بەنداوەکان لە هەرێمی کوردستان. بە پشتگیریکردن، یارمەتی دەدەن ئەم ئامرازە وەک ئامرازییەکی سەرەکی بۆ چاودێری ئاو جێگیر ببێت — بەو پێیەی هەرێمەکە بەشێکی سەرەکی سیستەمی ئاوی عێراقە.
 
 هەر بەخشینێک، چەندەیش بچووک بێت، گۆڕانکارییەکی ڕاستەقینە دروست دەکات بەرەو بەڕێوەبردنی بەردەوامی ئاو و بڕیاردانی ئاگادارانە. سوپاس بۆ بەشداریکردنتان لە دروستکردنی گۆڕانکاری.""",
+        "contact_tool": "📞 پەیوەندی بکە",
+        "contact_text": """**📧 ئیمەیل:**  
+[amer.khudhur1@gmail.com](mailto:amer.khudhur1@gmail.com)
+
+**📍 ناونیشان:**  
+عێراق — هەولێر
+
+**📱 مۆبایل:**  
++964 750 406 5024
+
+**💬 واتساپ:**  
++964 750 406 5024
+
+**🔗 لینکدئین:**  
+[linkedin.com/in/amer-khudhur](https://www.linkedin.com/in/amer-khudhur)""",
     },
 }
 
