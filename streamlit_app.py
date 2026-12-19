@@ -2029,93 +2029,6 @@ def main():
             font-weight: 700 !important;
         }
         
-        /* ===== Contact Us Popover Button ===== */
-        div[data-testid="stPopover"] button {
-            background-color: #0061ff !important;
-            color: #ffffff !important;
-            font-weight: 700 !important;
-            border-radius: 8px !important;
-            border: 2px solid #0061ff !important;
-            width: 100% !important;
-            padding: 12px 15px !important; /* <-- MATCHES EXPANDER PADDING */
-            font-size: 16px !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: space-between !important;
-            transition: all 0.3s ease !important;
-        }
-        
-        div[data-testid="stPopover"] button:hover {
-            background-color: #004ecc !important;
-            border-color: #004ecc !important;
-            box-shadow: 0 2px 15px rgba(0, 97, 255, 0.4) !important;
-        }
-        
-        div[data-testid="stPopover"] button * {
-            color: #ffffff !important;
-            fill: #ffffff !important;
-        }
-        
-        /* ===== Contact Us Popover Button ===== */
-        div[data-testid="stPopover"] {
-            width: 100% !important;
-            display: block !important;
-        }
-
-        div[data-testid="stPopover"] > div {
-            width: 100% !important;
-        }
-
-        div[data-testid="stPopover"] button {
-            background-color: #0061ff !important;
-            color: #ffffff !important;
-            font-weight: 700 !important;
-            border-radius: 8px !important;
-            border: 2px solid #0061ff !important;
-            height: 42px !important;
-            width: 100% !important;
-            padding: 0 12px !important;
-            font-size: 15px !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: flex-start !important;
-            gap: 8px !important;
-            transition: all 0.3s ease !important;
-        }
-
-        div[data-testid="stPopover"] button:hover {
-            background-color: #004ecc !important;
-            border-color: #004ecc !important;
-            box-shadow: 0 2px 15px rgba(0, 97, 255, 0.4) !important;
-        }
-
-        div[data-testid="stPopover"] button * {
-            color: #ffffff !important;
-            fill: #ffffff !important;
-            font-weight: 700 !important;
-        }
-
-        /* Hide the native popover arrow (all possible selectors) */
-        div[data-testid="stPopover"] button svg {
-            display: none !important;
-            visibility: hidden !important;
-            width: 0 !important;
-            height: 0 !important;
-        }
-        
-        
-        /* ===== Make Contact Us popover body match About expander height ===== */
-        div[data-testid="stPopover"] [data-testid="stPopoverBody"],
-        div[data-testid="stPopover"] [data-baseweb="popover"] > div {
-            min-height: 360px !important; /* Match the About panel height */
-            height: auto !important;
-            padding: 20px !important;
-            border-radius: 8px !important;
-            display: flex !important;
-            flex-direction: column !important;
-            justify-content: flex-start !important;
-        }
-        
     </style>
     """
     
@@ -3104,29 +3017,16 @@ def main():
     st.markdown(resources_html, unsafe_allow_html=True)
     st.markdown("<br>", unsafe_allow_html=True)
 
-    # ---- Footer: About This Tool + Contact Us ----
+    # ---- Footer: About This Tool (Video) ----
     with st.container(key="about_wrap"):
-        col_about, col_contact = st.columns([1, 1])  # <--- EQUAL WIDTH
-        
-        with col_about:
-            with st.expander(t("about_tool")):
-                video_filename = t("about_video")
-                video_url = f"https://raw.githubusercontent.com/Amer-2026/Groundwater-Analysis-Dashboard-ERBIL/main/{video_filename.replace(' ', '%20')}"
-                
-                try:
-                    st.video(video_url)
-                except Exception as e:
-                    st.warning(f"Could not load video: {e}")
-        
-        with col_contact:
-            with st.popover("📞 Contact Us", use_container_width=True):
-                st.markdown("""
-                **📧 Email:**  
-                [amer.khudhur1@gmail.com](mailto:amer.khudhur1@gmail.com)
-                
-                **📱 Mobile:**  
-                +964 750 406 5024
-                """)
+        with st.expander(t("about_tool")):
+            video_filename = t("about_video")
+            video_url = f"https://raw.githubusercontent.com/Amer-2026/Groundwater-Analysis-Dashboard-ERBIL/main/{video_filename.replace(' ', '%20')}"
+            
+            try:
+                st.video(video_url)
+            except Exception as e:
+                st.warning(f"Could not load video: {e}")
 
 
 if __name__ == "__main__":
