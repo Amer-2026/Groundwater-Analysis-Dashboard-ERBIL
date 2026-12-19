@@ -2134,6 +2134,22 @@ def main():
             justify-content: flex-start !important;
         }
         
+        /* ===== Style Donate popover body to match Contact Us ===== */
+        div[data-testid="stPopover"] [data-baseweb="popover"] > div {
+            min-width: 320px !important;
+            max-width: 400px !important;
+            padding: 20px !important;
+            border-radius: 8px !important;
+            background-color: #ffffff !important;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2) !important;
+        }
+
+        div[data-testid="stPopover"] [data-baseweb="popover"] > div p,
+        div[data-testid="stPopover"] [data-baseweb="popover"] > div strong {
+            color: #1a0a2e !important;
+            font-size: 15px !important;
+        }
+        
     </style>
     """
     
