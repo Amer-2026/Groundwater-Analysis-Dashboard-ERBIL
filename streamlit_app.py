@@ -3150,8 +3150,8 @@ def main():
     st.markdown(resources_html, unsafe_allow_html=True)
     st.markdown("<br>", unsafe_allow_html=True)
 
-    # ---- Footer: About This Tool + Donate + Contact Us (side-by-side) ----
-    col_about, col_donate, col_contact = st.columns([1, 1, 1])
+    # ---- Footer: About This Tool + Contact Us + Donate (side-by-side) ----
+    col_about, col_contact, col_donate = st.columns([1, 1, 1])
 
     with col_about:
         with st.container(key="about_wrap"):
@@ -3163,15 +3163,15 @@ def main():
                 except Exception as e:
                     st.warning(f"Could not load video: {e}")
 
-    with col_donate:
-        with st.container(key="donate_wrap"):
-            with st.popover(t("donate_tool"), use_container_width=True):
-                st.markdown(t("donate_text"))
-
     with col_contact:
         with st.container(key="contact_wrap"):
             with st.popover(t("contact_tool"), use_container_width=True):
                 st.markdown(t("contact_text"))
+
+    with col_donate:
+        with st.container(key="donate_wrap"):
+            with st.popover(t("donate_tool"), use_container_width=True):
+                st.markdown(t("donate_text"))
 
     # Invisible spacer so popovers open downward
     st.markdown("<div style='height: 500px;'></div>", unsafe_allow_html=True)
