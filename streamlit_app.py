@@ -2162,10 +2162,12 @@ def main():
             font-size: 15px !important;
         }
 
-        /* ===== Constrain the footer row to a smaller width ===== */
+        /* ===== Constrain and right-align the footer row ===== */
         div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-about_wrap"]) {
-            max-width: 1050px !important; /* <-- adjust this value */
-            margin: 0 auto !important;
+            max-width: 1050px !important;
+            margin-left: auto !important;
+            margin-right: 0 !important;
+            justify-content: flex-end !important;
         }
         
     </style>
