@@ -3095,20 +3095,23 @@ def main():
     st.markdown(resources_html, unsafe_allow_html=True)
     st.markdown("<br>", unsafe_allow_html=True)
 
-    # ---- Footer: About This Tool (Video) ----
-    with st.container(key="about_wrap"):
-        with st.expander(t("about_tool")):
-            video_filename = t("about_video")
-            video_url = f"https://raw.githubusercontent.com/Amer-2026/Groundwater-Analysis-Dashboard-ERBIL/main/{video_filename.replace(' ', '%20')}"
-            try:
-                st.video(video_url)
-            except Exception as e:
-                st.warning(f"Could not load video: {e}")
+    # ---- Footer: About This Tool + Donate (side-by-side) ----
+    col_about, col_donate = st.columns([1, 1])
 
-    # ---- Footer: Donate (separate container) ----
-    with st.container(key="donate_wrap"):
-        with st.popover(t("donate_tool"), use_container_width=True):
-            st.markdown(t("donate_text"))
+    with col_about:
+        with st.container(key="about_wrap"):
+            with st.expander(t("about_tool")):
+                video_filename = t("about_video")
+                video_url = f"https://raw.githubusercontent.com/Amer-2026/Groundwater-Analysis-Dashboard-ERBIL/main/{video_filename.replace(' ', '%20')}"
+                try:
+                    st.video(video_url)
+                except Exception as e:
+                    st.warning(f"Could not load video: {e}")
+
+    with col_donate:
+        with st.container(key="donate_wrap"):
+            with st.popover(t("donate_tool"), use_container_width=True):
+                st.markdown(t("donate_text"))
 
     # Invisible spacer so popovers open downward
     st.markdown("<div style='height: 500px;'></div>", unsafe_allow_html=True)
