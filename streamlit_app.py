@@ -3160,7 +3160,7 @@ def main():
 
     # ---- Footer: About This Tool + Contact Us + Donate ----
     with st.container(key="about_wrap"):
-        col_about, col_contact, col_donate = st.columns([2.5, 1.5, 1.5])
+        col_about, col_contact, col_donate = st.columns([1, 1, 1])  # <-- EQUAL WIDTH
 
         with col_about:
             with st.expander(t("about_tool")):
