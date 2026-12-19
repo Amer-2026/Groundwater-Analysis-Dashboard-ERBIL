@@ -2169,6 +2169,14 @@ def main():
             padding: 20px !important;
         }
         
+        /* ===== Prevent Contact Us / Donate text truncation ===== */
+        div[data-testid="stPopover"] button {
+            white-space: nowrap !important;
+            overflow: visible !important;
+            text-overflow: clip !important;
+            font-size: 14px !important;
+        }
+        
         
     </style>
     """
