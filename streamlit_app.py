@@ -2009,25 +2009,21 @@ def main():
         #max-width: 500px !important;
         }
         
-        /* ===== Constrain the About This Tool expander to a narrower width ===== */
+        /* ===== About This Tool expander — width ===== */
         div[class*="st-key-about_wrap"] {
-            max-width: 450px !important; /* <--- ADJUST THIS VALUE */
+            max-width: 450px !important;
             width: 100% !important;
         }
-        
-        /* Make the expander inside the wrapper fill that width */
         div[class*="st-key-about_wrap"] > div {
             max-width: 100% !important;
         }
-        
-        /* Constrain the video inside */
         div[class*="st-key-about_wrap"] video {
             max-width: 100% !important;
             height: auto !important;
             border-radius: 8px !important;
         }
-        
-        /* ===== Change About This Tool expander header ===== */
+
+        /* ===== About This Tool expander — header color ===== */
         div[class*="st-key-about_wrap"] details summary,
         div[class*="st-key-about_wrap"] [data-testid="stExpander"] summary,
         div[class*="st-key-about_wrap"] [data-testid="stExpander"] > details > summary {
@@ -2037,8 +2033,6 @@ def main():
             border-radius: 8px !important;
             border: 2px solid #0061ff !important;
         }
-
-        /* Ensure the text and arrow icon are white and readable */
         div[class*="st-key-about_wrap"] details summary p,
         div[class*="st-key-about_wrap"] details summary span,
         div[class*="st-key-about_wrap"] details summary svg {
@@ -2046,44 +2040,15 @@ def main():
             fill: #ffffff !important;
             font-weight: 700 !important;
         }
-        
-        /* ===== Contact Us Popover Button ===== */
-        div[data-testid="stPopover"] button {
-            background-color: #0061ff !important;
-            color: #ffffff !important;
-            font-weight: 700 !important;
-            border-radius: 8px !important;
-            border: 2px solid #0061ff !important;
-            width: 100% !important;
-            padding: 12px 15px !important; /* <-- MATCHES EXPANDER PADDING */
-            font-size: 16px !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: space-between !important;
-            transition: all 0.3s ease !important;
-        }
-        
-        div[data-testid="stPopover"] button:hover {
-            background-color: #004ecc !important;
-            border-color: #004ecc !important;
-            box-shadow: 0 2px 15px rgba(0, 97, 255, 0.4) !important;
-        }
-        
-        div[data-testid="stPopover"] button * {
-            color: #ffffff !important;
-            fill: #ffffff !important;
-        }
-        
-        /* ===== Contact Us Popover Button ===== */
+
+        /* ===== Contact Us / Donate popover buttons (unified) ===== */
         div[data-testid="stPopover"] {
             width: 100% !important;
             display: block !important;
         }
-
         div[data-testid="stPopover"] > div {
             width: 100% !important;
         }
-
         div[data-testid="stPopover"] button {
             background-color: #0061ff !important;
             color: #ffffff !important;
@@ -2092,94 +2057,63 @@ def main():
             border: 2px solid #0061ff !important;
             height: 42px !important;
             width: 100% !important;
-            padding: 0 12px !important;
-            font-size: 15px !important;
+            padding: 0 10px !important;
+            font-size: 13px !important;
             display: flex !important;
             align-items: center !important;
             justify-content: flex-start !important;
-            gap: 8px !important;
+            gap: 6px !important;
+            white-space: nowrap !important;
+            overflow: visible !important;
+            text-overflow: clip !important;
             transition: all 0.3s ease !important;
         }
-
         div[data-testid="stPopover"] button:hover {
             background-color: #004ecc !important;
             border-color: #004ecc !important;
             box-shadow: 0 2px 15px rgba(0, 97, 255, 0.4) !important;
         }
-
         div[data-testid="stPopover"] button * {
             color: #ffffff !important;
             fill: #ffffff !important;
             font-weight: 700 !important;
         }
 
-        /* Hide the native popover arrow (all possible selectors) */
+        /* Hide the native popover arrow to avoid duplicate chevrons */
         div[data-testid="stPopover"] button svg {
             display: none !important;
             visibility: hidden !important;
             width: 0 !important;
             height: 0 !important;
         }
-        
-        
-        /* ===== Make Contact Us popover body match About expander height ===== */
+
+        /* ===== Popover body styling (Contact Us + Donate) ===== */
         div[data-testid="stPopover"] [data-testid="stPopoverBody"],
-        div[data-testid="stPopover"] [data-baseweb="popover"] > div {
-            min-height: 360px !important; /* Match the About panel height */
-            height: auto !important;
-            padding: 20px !important;
-            border-radius: 8px !important;
-            display: flex !important;
-            flex-direction: column !important;
-            justify-content: flex-start !important;
-        }
-        
-        /* ===== Style Donate popover body to match Contact Us ===== */
         div[data-testid="stPopover"] [data-baseweb="popover"] > div {
             min-width: 320px !important;
             max-width: 400px !important;
+            min-height: 360px !important;
+            height: auto !important;
             padding: 20px !important;
             border-radius: 8px !important;
             background-color: #ffffff !important;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2) !important;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: flex-start !important;
         }
-
         div[data-testid="stPopover"] [data-baseweb="popover"] > div p,
         div[data-testid="stPopover"] [data-baseweb="popover"] > div strong {
             color: #1a0a2e !important;
             font-size: 15px !important;
         }
-        
-        /* ===== Force popovers to open DOWNWARD by adding space below ===== */
-        .main .block-container {
-            padding-bottom: 400px !important;
-        }
 
-        /* Also force the popover body position directly */
+        /* Force popover panel to open downward */
         div[data-testid="stPopover"] [data-baseweb="popover"] {
             top: 100% !important;
             bottom: auto !important;
             transform: none !important;
         }
-
-        /* Ensure the popover content has a proper width */
-        div[data-testid="stPopover"] [data-baseweb="popover"] > div {
-            min-width: 320px !important;
-            max-width: 400px !important;
-            padding: 20px !important;
-        }
-        
-        /* ===== Prevent Contact Us / Donate text truncation ===== */
-        div[data-testid="stPopover"] button {
-            white-space: nowrap !important;
-            overflow: visible !important;
-            text-overflow: clip !important;
-            font-size: 14px !important;
-        }
-        
-        
-    </style>
-    """
     
     st.markdown(css_content, unsafe_allow_html=True)
 
