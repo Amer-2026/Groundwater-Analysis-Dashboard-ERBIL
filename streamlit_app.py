@@ -42,8 +42,7 @@ def get_base64_image(image_path):
 TRANSLATIONS = {
     "en": {
         "page_title": "Groundwater Analysis",
-        #"dashboard_header": "Groundwater Analysis Dashboard — Erbil Region",
-        "dashboard_header": "Groundwater, Surface Water, and Dams Analysis Dashboard — Kurdistan Region",
+        "dashboard_header": "Groundwater Analysis Dashboard — Erbil Region",
         "country": "Country / Area",
         "ee_init_failed": "Failed to initialize Earth Engine. Please check your credentials.",
         "ee_init_critical": "Critical Error Initializing Earth Engine",
@@ -146,11 +145,6 @@ For support or more information, please contact the development team.""",
         "city_sulaimaniy": "Sulaimaniy",
         "city_halabja": "Halabja",
         "about_video": "Rain to Groundwater - English.mp4",
-        "donate_tool": "💝 Donate",
-        "donate_text": """**Support Our Mission**
-        Your generous contribution is essential to advancing this dashboard for groundwater, surface water, and dam analysis across the Kurdistan Region. By supporting this work, you help establish a vital monitoring tool for the region — a cornerstone of Iraq's overall water system.
-
-Every contribution, no matter the size, drives meaningful change toward sustainable water management and informed decision-making. Thank you for making a difference.""",
     },
     "ar": {
         "page_title": "تحليل المياه الجوفية",
@@ -257,12 +251,6 @@ OpenLandMap (خصائص التربة)، تمت المعالجة في Google Eart
         "city_sulaimaniy": "السليمانية",
         "city_halabja": "حلبجة",
         "about_video": "Rain to Groundwater - Arabic.mp4",
-        "donate_tool": "💝 تبرع",
-        "donate_text": """**ادعم مهمتنا**
-
-مساهمتكم الكريمة ضرورية لتطوير هذه اللوحة وتحليل المياه الجوفية والسطحية والسدود في إقليم كردستان. بدعمكم، تساهمون في ترسيخ هذه الأداة كأداة أساسية لمراقبة المياه — باعتبار الإقليم ركيزة أساسية في منظومة المياه العراقية.
-
-كل تبرع، مهما كان حجمه، يصنع فرقاً حقيقياً نحو إدارة مستدامة للمياه واتخاذ قرارات مبنية على المعرفة. شكراً لكم على مساهمتكم في إحداث التغيير.""",
     },
     "ku": {
         "page_title": "شیکردنەوەی ئاوی ژێرزەوی",
@@ -368,12 +356,6 @@ OpenLandMap (خصائص التربة)، تمت المعالجة في Google Eart
         "city_sulaimaniy": "سلێمانی",
         "city_halabja": "هەلەبجە",
         "about_video": "Rain to Groundwater - Kurdish.mp4",
-        "donate_tool": "💝 بەخشین",
-        "donate_text": """**پشتگیری ئەرکی ئێمە بکەن**
-
-بەشدارییە بەخشندەکەتان زۆر گرنگە بۆ پەرەپێدانی ئەم پانێلەیە بۆ شیکردنەوەی ئاوی ژێرزەوی، ئاوی سەرزەوی و بەنداوەکان لە هەرێمی کوردستان. بە پشتگیریکردن، یارمەتی دەدەن ئەم ئامرازە وەک ئامرازێکی سەرەکی بۆ چاودێری ئاو جێگیر ببێت — بەو پێیەی هەرێمەکە بەشێکی سەرەکی سیستەمی ئاوی عێراقە.
-
-هەر بەخشینێک، چەندەیش بچووک بێت، گۆڕانکارییەکی ڕاستەقینە دروست دەکات بەرەو بەڕێوەبردنی بەردەوامی ئاو و بڕیاردانی ئاگادارانە. سوپاس بۆ بەشداریکردنتان لە دروستکردنی گۆڕانکاری.""",
     },
 }
 
@@ -2009,21 +1991,25 @@ def main():
         #max-width: 500px !important;
         }
         
-        /* ===== About This Tool expander — width ===== */
+        /* ===== Constrain the About This Tool expander to a narrower width ===== */
         div[class*="st-key-about_wrap"] {
-            max-width: 450px !important;
+            max-width: 450px !important; /* <--- ADJUST THIS VALUE */
             width: 100% !important;
         }
+        
+        /* Make the expander inside the wrapper fill that width */
         div[class*="st-key-about_wrap"] > div {
             max-width: 100% !important;
         }
+        
+        /* Constrain the video inside */
         div[class*="st-key-about_wrap"] video {
             max-width: 100% !important;
             height: auto !important;
             border-radius: 8px !important;
         }
-
-        /* ===== About This Tool expander — header color ===== */
+        
+        /* ===== Change About This Tool expander header ===== */
         div[class*="st-key-about_wrap"] details summary,
         div[class*="st-key-about_wrap"] [data-testid="stExpander"] summary,
         div[class*="st-key-about_wrap"] [data-testid="stExpander"] > details > summary {
@@ -2033,6 +2019,8 @@ def main():
             border-radius: 8px !important;
             border: 2px solid #0061ff !important;
         }
+
+        /* Ensure the text and arrow icon are white and readable */
         div[class*="st-key-about_wrap"] details summary p,
         div[class*="st-key-about_wrap"] details summary span,
         div[class*="st-key-about_wrap"] details summary svg {
@@ -2040,15 +2028,44 @@ def main():
             fill: #ffffff !important;
             font-weight: 700 !important;
         }
-
-        /* ===== Contact Us / Donate popover buttons (unified) ===== */
+        
+        /* ===== Contact Us Popover Button ===== */
+        div[data-testid="stPopover"] button {
+            background-color: #0061ff !important;
+            color: #ffffff !important;
+            font-weight: 700 !important;
+            border-radius: 8px !important;
+            border: 2px solid #0061ff !important;
+            width: 100% !important;
+            padding: 12px 15px !important; /* <-- MATCHES EXPANDER PADDING */
+            font-size: 16px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            transition: all 0.3s ease !important;
+        }
+        
+        div[data-testid="stPopover"] button:hover {
+            background-color: #004ecc !important;
+            border-color: #004ecc !important;
+            box-shadow: 0 2px 15px rgba(0, 97, 255, 0.4) !important;
+        }
+        
+        div[data-testid="stPopover"] button * {
+            color: #ffffff !important;
+            fill: #ffffff !important;
+        }
+        
+        /* ===== Contact Us Popover Button ===== */
         div[data-testid="stPopover"] {
             width: 100% !important;
             display: block !important;
         }
+
         div[data-testid="stPopover"] > div {
             width: 100% !important;
         }
+
         div[data-testid="stPopover"] button {
             background-color: #0061ff !important;
             color: #ffffff !important;
@@ -2057,63 +2074,50 @@ def main():
             border: 2px solid #0061ff !important;
             height: 42px !important;
             width: 100% !important;
-            padding: 0 10px !important;
-            font-size: 13px !important;
+            padding: 0 12px !important;
+            font-size: 15px !important;
             display: flex !important;
             align-items: center !important;
             justify-content: flex-start !important;
-            gap: 6px !important;
-            white-space: nowrap !important;
-            overflow: visible !important;
-            text-overflow: clip !important;
+            gap: 8px !important;
             transition: all 0.3s ease !important;
         }
+
         div[data-testid="stPopover"] button:hover {
             background-color: #004ecc !important;
             border-color: #004ecc !important;
             box-shadow: 0 2px 15px rgba(0, 97, 255, 0.4) !important;
         }
+
         div[data-testid="stPopover"] button * {
             color: #ffffff !important;
             fill: #ffffff !important;
             font-weight: 700 !important;
         }
 
-        /* Hide the native popover arrow to avoid duplicate chevrons */
+        /* Hide the native popover arrow (all possible selectors) */
         div[data-testid="stPopover"] button svg {
             display: none !important;
             visibility: hidden !important;
             width: 0 !important;
             height: 0 !important;
         }
-
-        /* ===== Popover body styling (Contact Us + Donate) ===== */
+        
+        
+        /* ===== Make Contact Us popover body match About expander height ===== */
         div[data-testid="stPopover"] [data-testid="stPopoverBody"],
         div[data-testid="stPopover"] [data-baseweb="popover"] > div {
-            min-width: 320px !important;
-            max-width: 400px !important;
-            min-height: 360px !important;
+            min-height: 360px !important; /* Match the About panel height */
             height: auto !important;
             padding: 20px !important;
             border-radius: 8px !important;
-            background-color: #ffffff !important;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2) !important;
             display: flex !important;
             flex-direction: column !important;
             justify-content: flex-start !important;
         }
-        div[data-testid="stPopover"] [data-baseweb="popover"] > div p,
-        div[data-testid="stPopover"] [data-baseweb="popover"] > div strong {
-            color: #1a0a2e !important;
-            font-size: 15px !important;
-        }
-
-        /* Force popover panel to open downward */
-        div[data-testid="stPopover"] [data-baseweb="popover"] {
-            top: 100% !important;
-            bottom: auto !important;
-            transform: none !important;
-        }
+        
+    </style>
+    """
     
     st.markdown(css_content, unsafe_allow_html=True)
 
@@ -3100,35 +3104,29 @@ def main():
     st.markdown(resources_html, unsafe_allow_html=True)
     st.markdown("<br>", unsafe_allow_html=True)
 
-    # ---- Footer: About This Tool + Contact Us + Donate ----
+    # ---- Footer: About This Tool + Contact Us ----
     with st.container(key="about_wrap"):
-        col_about, col_contact, col_donate = st.columns([1, 1, 1])
-
+        col_about, col_contact = st.columns([1, 1])  # <--- EQUAL WIDTH
+        
         with col_about:
             with st.expander(t("about_tool")):
                 video_filename = t("about_video")
                 video_url = f"https://raw.githubusercontent.com/Amer-2026/Groundwater-Analysis-Dashboard-ERBIL/main/{video_filename.replace(' ', '%20')}"
+                
                 try:
                     st.video(video_url)
                 except Exception as e:
                     st.warning(f"Could not load video: {e}")
-
+        
         with col_contact:
             with st.popover("📞 Contact Us", use_container_width=True):
                 st.markdown("""
                 **📧 Email:**  
                 [amer.khudhur1@gmail.com](mailto:amer.khudhur1@gmail.com)
-
+                
                 **📱 Mobile:**  
                 +964 750 406 5024
                 """)
-
-        with col_donate:
-            with st.popover(t("donate_tool"), use_container_width=True):
-                st.markdown(t("donate_text"))
-
-    # Invisible spacer so popovers open downward (Popper.js needs DOM space below)
-    st.markdown("<div style='height: 500px;'></div>", unsafe_allow_html=True)
 
 
 if __name__ == "__main__":
