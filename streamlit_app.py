@@ -42,7 +42,8 @@ def get_base64_image(image_path):
 TRANSLATIONS = {
     "en": {
         "page_title": "Groundwater Analysis",
-        "dashboard_header": "Groundwater Analysis Dashboard — Erbil Region",
+        #"dashboard_header": "Groundwater Analysis Dashboard — Erbil Region",
+        "dashboard_header": "Groundwater, Surface Water, and Dams Analysis Dashboard — Kurdistan Region",
         "country": "Country / Area",
         "ee_init_failed": "Failed to initialize Earth Engine. Please check your credentials.",
         "ee_init_critical": "Critical Error Initializing Earth Engine",
