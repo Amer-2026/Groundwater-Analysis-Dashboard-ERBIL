@@ -2165,8 +2165,8 @@ def main():
         /* ===== Constrain and right-align the footer row ===== */
         div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-about_wrap"]) {
             max-width: 1050px !important;
-            margin-left: auto !important;
-            margin-right: 0 !important;
+            margin-right: auto !important;                  #left
+            margin-left: 0 !important;                    #right
             justify-content: flex-end !important;
             float: right !important;
         }
