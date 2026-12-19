@@ -2168,6 +2168,7 @@ def main():
             margin-left: auto !important;
             margin-right: 0 !important;
             justify-content: flex-end !important;
+            float: right !important;
         }
         
     </style>
