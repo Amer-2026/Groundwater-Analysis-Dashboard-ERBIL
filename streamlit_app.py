@@ -2086,19 +2086,23 @@ def main():
             font-weight: 700 !important;
         }
 
-                /* ===== Donate Popover Button ===== */
-        div[class*="st-key-donate_wrap"] {
-            max-width: 450px !important;
+        /* ===== Donate + Contact Us Popover Buttons (unified) ===== */
+        div[class*="st-key-donate_wrap"],
+        div[class*="st-key-contact_wrap"] {
+            max-width: 100% !important;
             width: 100% !important;
         }
-        div[class*="st-key-donate_wrap"] [data-testid="stPopover"] {
+        div[class*="st-key-donate_wrap"] [data-testid="stPopover"],
+        div[class*="st-key-contact_wrap"] [data-testid="stPopover"] {
             width: 100% !important;
             display: block !important;
         }
-        div[class*="st-key-donate_wrap"] [data-testid="stPopover"] > div {
+        div[class*="st-key-donate_wrap"] [data-testid="stPopover"] > div,
+        div[class*="st-key-contact_wrap"] [data-testid="stPopover"] > div {
             width: 100% !important;
         }
-        div[class*="st-key-donate_wrap"] [data-testid="stPopover"] button {
+        div[class*="st-key-donate_wrap"] [data-testid="stPopover"] button,
+        div[class*="st-key-contact_wrap"] [data-testid="stPopover"] button {
             background-color: #0061ff !important;
             color: #ffffff !important;
             font-weight: 700 !important;
@@ -2117,23 +2121,27 @@ def main():
             text-overflow: clip !important;
             transition: all 0.3s ease !important;
         }
-        div[class*="st-key-donate_wrap"] [data-testid="stPopover"] button:hover {
+        div[class*="st-key-donate_wrap"] [data-testid="stPopover"] button:hover,
+        div[class*="st-key-contact_wrap"] [data-testid="stPopover"] button:hover {
             background-color: #004ecc !important;
             border-color: #004ecc !important;
             box-shadow: 0 2px 15px rgba(0, 97, 255, 0.4) !important;
         }
-        div[class*="st-key-donate_wrap"] [data-testid="stPopover"] button * {
+        div[class*="st-key-donate_wrap"] [data-testid="stPopover"] button *,
+        div[class*="st-key-contact_wrap"] [data-testid="stPopover"] button * {
             color: #ffffff !important;
             fill: #ffffff !important;
             font-weight: 700 !important;
         }
-        div[class*="st-key-donate_wrap"] [data-testid="stPopover"] button svg {
+        div[class*="st-key-donate_wrap"] [data-testid="stPopover"] button svg,
+        div[class*="st-key-contact_wrap"] [data-testid="stPopover"] button svg {
             display: none !important;
             visibility: hidden !important;
             width: 0 !important;
             height: 0 !important;
         }
-        div[class*="st-key-donate_wrap"] [data-testid="stPopover"] [data-baseweb="popover"] > div {
+        div[class*="st-key-donate_wrap"] [data-testid="stPopover"] [data-baseweb="popover"] > div,
+        div[class*="st-key-contact_wrap"] [data-testid="stPopover"] [data-baseweb="popover"] > div {
             min-width: 320px !important;
             max-width: 400px !important;
             min-height: 360px !important;
@@ -2147,7 +2155,9 @@ def main():
             justify-content: flex-start !important;
         }
         div[class*="st-key-donate_wrap"] [data-testid="stPopover"] [data-baseweb="popover"] > div p,
-        div[class*="st-key-donate_wrap"] [data-testid="stPopover"] [data-baseweb="popover"] > div strong {
+        div[class*="st-key-donate_wrap"] [data-testid="stPopover"] [data-baseweb="popover"] > div strong,
+        div[class*="st-key-contact_wrap"] [data-testid="stPopover"] [data-baseweb="popover"] > div p,
+        div[class*="st-key-contact_wrap"] [data-testid="stPopover"] [data-baseweb="popover"] > div strong {
             color: #1a0a2e !important;
             font-size: 15px !important;
         }
