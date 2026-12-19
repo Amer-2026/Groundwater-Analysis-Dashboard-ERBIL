@@ -145,6 +145,10 @@ For support or more information, please contact the development team.""",
         "city_sulaimaniy": "Sulaimaniy",
         "city_halabja": "Halabja",
         "about_video": "Rain to Groundwater - English.mp4",
+        "donate_tool": "💝 Donate",
+        "donate_text": """Your generous contribution is essential to advancing this dashboard for groundwater, surface water, and dam analysis across the Kurdistan Region. By supporting this work, you help establish a vital monitoring tool for the region — a cornerstone of Iraq's overall water system.
+
+Every contribution, no matter the size, drives meaningful change toward sustainable water management and informed decision-making. Thank you for making a difference.""",
     },
     "ar": {
         "page_title": "تحليل المياه الجوفية",
@@ -251,6 +255,10 @@ OpenLandMap (خصائص التربة)، تمت المعالجة في Google Eart
         "city_sulaimaniy": "السليمانية",
         "city_halabja": "حلبجة",
         "about_video": "Rain to Groundwater - Arabic.mp4",
+        "donate_tool": "💝 تبرع",
+        "donate_text": """مساهمتكم الكريمة ضرورية لتطوير هذه اللوحة وتحليل المياه الجوفية والسطحية والسدود في إقليم كردستان. بدعمكم، تساهمون في ترسيخ هذه الأداة كأداة أساسية لمراقبة المياه — باعتبار الإقليم ركيزة أساسية في منظومة المياه العراقية.
+
+كل تبرع، مهما كان حجمه، يصنع فرقاً حقيقياً نحو إدارة مستدامة للمياه واتخاذ قرارات مبنية على المعرفة. شكراً لكم على مساهمتكم في إحداث التغيير.""",
     },
     "ku": {
         "page_title": "شیکردنەوەی ئاوی ژێرزەوی",
@@ -356,6 +364,10 @@ OpenLandMap (خصائص التربة)، تمت المعالجة في Google Eart
         "city_sulaimaniy": "سلێمانی",
         "city_halabja": "هەلەبجە",
         "about_video": "Rain to Groundwater - Kurdish.mp4",
+        "donate_tool": "💝 بەخشین",
+        "donate_text": """بەشدارییە بەخشندەکەتان زۆر گرنگە بۆ پەرەپێدانی ئەم پانێلەیە بۆ شیکردنەوەی ئاوی ژێرزەوی، ئاوی سەرزەوی و بەنداوەکان لە هەرێمی کوردستان. بە پشتگیریکردن، یارمەتی دەدەن ئەم ئامرازە وەک ئامرازێکی سەرەکی بۆ چاودێری ئاو جێگیر ببێت — بەو پێیەی هەرێمەکە بەشێکی سەرەکی سیستەمی ئاوی عێراقە.
+
+هەر بەخشینێک، چەندەیش بچووک بێت، گۆڕانکارییەکی ڕاستەقینە دروست دەکات بەرەو بەڕێوەبردنی بەردەوامی ئاو و بڕیاردانی ئاگادارانە. سوپاس بۆ بەشداریکردنتان لە دروستکردنی گۆڕانکاری.""",
     },
 }
 
