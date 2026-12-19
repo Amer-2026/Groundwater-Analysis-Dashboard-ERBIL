@@ -3166,40 +3166,7 @@ def main():
     st.markdown(resources_html, unsafe_allow_html=True)
     st.markdown("<br>", unsafe_allow_html=True)
 
-    # ---- Footer: About This Tool + Contact Us + Donate ----
-    with st.container(key="about_wrap"):
-        col_about, col_contact, col_donate = st.columns([1, 1, 1])  # <-- EQUAL WIDTH
-
-        with col_about:
-            with st.expander(t("about_tool")):
-                video_filename = t("about_video")
-                video_url = f"https://raw.githubusercontent.com/Amer-2026/Groundwater-Analysis-Dashboard-ERBIL/main/{video_filename.replace(' ', '%20')}"
-                try:
-                    st.video(video_url)
-                except Exception as e:
-                    st.warning(f"Could not load video: {e}")
-
-        with col_contact:
-            with st.popover("📞 Contact Us", use_container_width=True):
-                st.markdown("""
-                **📧 Email:**  
-                [amer.khudhur1@gmail.com](mailto:amer.khudhur1@gmail.com)
-
-                **📱 Mobile:**  
-                +964 750 406 5024
-                """)
-
-        with col_donate:
-            with st.popover(t("donate_tool"), use_container_width=True):
-                st.markdown(t("donate_text"))
-
-    # Invisible spacer to give popovers room to open downward
-    st.markdown(
-        "<div style='height: 300px;'></div>",
-        unsafe_allow_html=True
-    )
-
-
+# ---- Footer: About This Tool + Contact Us + Donate ----
 
 
 if __name__ == "__main__":
