@@ -165,6 +165,24 @@ Iraq — Erbil
 **🔗 LinkedIn:**  
 [linkedin.com/in/amer-khudhur](https://www.linkedin.com/in/amer-khudhur)""",
          "related_resources": "🔗 Related Resources",
+                "specify_location": "📍 Specify Location",
+        "select_coord_system": "Select Coordinate System",
+        "wgs84_degrees": "WGS84 (Decimal Degrees)",
+        "utm_meters": "UTM (Meters)",
+        "mgrs_grid": "MGRS (Military Grid)",
+        "latitude": "Latitude",
+        "longitude": "Longitude",
+        "utm_zone": "UTM Zone (1-60)",
+        "hemisphere": "Hemisphere",
+        "easting": "Easting (m)",
+        "northing": "Northing (m)",
+        "mgrs_string": "MGRS String (e.g., 38SMB4130004000)",
+        "ok_btn": "✅ OK",
+        "cancel_btn": "❌ Cancel",
+        "parsed_wgs84": "Parsed WGS84:",
+        "invalid_utm": "Invalid UTM coordinates:",
+        "invalid_mgrs": "Invalid MGRS string. Please ensure it includes the Zone, Band, Grid Square, and an even number of digits (e.g., 38SMB4130004000).",
+        "could_not_convert": "Could not convert coordinates. Please check your input.",
     },
     "ar": {
         "page_title": "تحليل المياه الجوفية",
@@ -291,6 +309,24 @@ OpenLandMap (خصائص التربة)، تمت المعالجة في Google Eart
 **🔗 لينكدإن:**  
 [linkedin.com/in/amer-khudhur](https://www.linkedin.com/in/amer-khudhur)""",
         "related_resources": "🔗 الموارد ذات الصلة",
+                "specify_location": "📍 تحديد الموقع",
+        "select_coord_system": "اختر نظام الإحداثيات",
+        "wgs84_degrees": "WGS84 (درجات عشرية)",
+        "utm_meters": "UTM (أمتار)",
+        "mgrs_grid": "MGRS (الشبكة العسكرية)",
+        "latitude": "خط العرض",
+        "longitude": "خط الطول",
+        "utm_zone": "منطقة UTM (1-60)",
+        "hemisphere": "نصف الكرة",
+        "easting": "الشرق (متر)",
+        "northing": "الشمال (متر)",
+        "mgrs_string": "نص MGRS (مثال: 38SMB4130004000)",
+        "ok_btn": "✅ موافق",
+        "cancel_btn": "❌ إلغاء",
+        "parsed_wgs84": "WGS84 المحولة:",
+        "invalid_utm": "إحداثيات UTM غير صالحة:",
+        "invalid_mgrs": "نص MGRS غير صالح. يرجى التأكد من تضمين المنطقة والنطاق ومربع الشبكة وعدد زوجي من الأرقام (مثال: 38SMB4130004000).",
+        "could_not_convert": "تعذر تحويل الإحداثيات. يرجى التحقق من المدخلات.",
     },
     "ku": {
         "page_title": "شیکردنەوەی ئاوی ژێرزەوی",
@@ -416,6 +452,24 @@ OpenLandMap (خصائص التربة)، تمت المعالجة في Google Eart
 **🔗 لینکدئین:**  
 [linkedin.com/in/amer-khudhur](https://www.linkedin.com/in/amer-khudhur)""",
         "related_resources": "🔗 سەرچاوە پەیوەندیدارەکان",
+                "specify_location": "📍 دیاریکردنی شوێن",
+        "select_coord_system": "سیستەمی کۆئۆردینات هەڵبژێرە",
+        "wgs84_degrees": "WGS84 (پلەی دەیی)",
+        "utm_meters": "UTM (مەتر)",
+        "mgrs_grid": "MGRS (تۆڕی سەربازی)",
+        "latitude": "پانی",
+        "longitude": "درێژی",
+        "utm_zone": "ناوچەی UTM (1-60)",
+        "hemisphere": "نیوەگۆی زەوی",
+        "easting": "ڕۆژهەڵات (مەتر)",
+        "northing": "باکوور (مەتر)",
+        "mgrs_string": "دەقی MGRS (بۆ نموونە: 38SMB4130004000)",
+        "ok_btn": "✅ باشە",
+        "cancel_btn": "❌ پاشگەزبوونەوە",
+        "parsed_wgs84": "WGS84 گۆڕدراو:",
+        "invalid_utm": "کۆئۆردیناتەکانی UTM نادروستن:",
+        "invalid_mgrs": "دەقی MGRS نادروستە. تکایە دڵنیابەرەوە کە ناوچە و پشت و چوارگۆشەی تۆڕ و ژمارەی جووت لەخۆدەگرێت (بۆ نموونە: 38SMB4130004000).",
+        "could_not_convert": "نەتوانرا کۆئۆردیناتەکان بگۆڕدرێن. تکایە پشکنینی خانەکان بکە.",
     },
 }
 
@@ -2741,19 +2795,19 @@ def main():
                         )
                             
                     with _h_col3:
-                        if st.button("📍 Specify Location", key="open_specify_location", use_container_width=True):
+                        if st.button(t("specify_location"), key="open_specify_location", use_container_width=True):
                             st.session_state.show_location_form = not st.session_state.get("show_location_form", False)
                             st.rerun()
 
                     # This if statement MUST be aligned with _h_col1, _h_col2, and _h_col3
                     if st.session_state.get("show_location_form", False):
                         with st.container(key="location_form_wrap"):
-                            st.markdown("### 📍 Specify Location")
+                            st.markdown(f"### {t('specify_location')}")
                             
                             # 1. Coordinate System Selector
                             coord_type = st.radio(
-                                "Select Coordinate System",
-                                ["WGS84 (Decimal Degrees)", "UTM (Meters)", "MGRS (Military Grid)"],
+                                t("select_coord_system"),
+                                [t("wgs84_degrees"), t("utm_meters"), t("mgrs_grid")],
                                 horizontal=True,
                                 label_visibility="collapsed"
                             )
@@ -2763,26 +2817,26 @@ def main():
                             final_lat, final_lng = None, None
 
                             # 2. Render inputs based on the selection
-                            if coord_type == "WGS84 (Decimal Degrees)":
+                            if coord_type == t("wgs84_degrees"):
                                 col_lat, col_lng = st.columns(2)
                                 with col_lat:
-                                    lat_val = st.number_input("Latitude", min_value=-90.0, max_value=90.0, value=float(st.session_state.get("search_lat") or 36.19), step=0.00001, format="%.5f", key="wgs_lat")
+                                    lat_val = st.number_input(t("latitude"), min_value=-90.0, max_value=90.0, value=float(st.session_state.get("search_lat") or 36.19), step=0.00001, format="%.5f", key="wgs_lat")
                                 with col_lng:
-                                    lng_val = st.number_input("Longitude", min_value=-180.0, max_value=180.0, value=float(st.session_state.get("search_lng") or 44.01), step=0.00001, format="%.5f", key="wgs_lng")
+                                    lng_val = st.number_input(t("longitude"), min_value=-180.0, max_value=180.0, value=float(st.session_state.get("search_lng") or 44.01), step=0.00001, format="%.5f", key="wgs_lng")
                                 final_lat, final_lng = lat_val, lng_val
 
-                            elif coord_type == "UTM (Meters)":
+                            elif coord_type == t("utm_meters"):
                                 col_zone, col_hem = st.columns(2)
                                 with col_zone:
-                                    utm_zone = st.number_input("UTM Zone (1-60)", min_value=1, max_value=60, value=38, step=1, key="utm_zone")
+                                    utm_zone = st.number_input(t("utm_zone"), min_value=1, max_value=60, value=38, step=1, key="utm_zone")
                                 with col_hem:
-                                    utm_hem = st.selectbox("Hemisphere", ["N", "S"], key="utm_hem")
+                                    utm_hem = st.selectbox(t("hemisphere"), ["N", "S"], key="utm_hem")
                                 
                                 col_e, col_n = st.columns(2)
                                 with col_e:
-                                    easting = st.number_input("Easting (m)", value=413000.0, step=10.0, key="utm_e")
+                                    easting = st.number_input(t("easting"), value=413000.0, step=10.0, key="utm_e")
                                 with col_n:
-                                    northing = st.number_input("Northing (m)", value=4000000.0, step=10.0, key="utm_n")
+                                    northing = st.number_input(t("northing"), value=4000000.0, step=10.0, key="utm_n")
                                 
                                 # Convert UTM to WGS84
                                 try:
@@ -2791,24 +2845,24 @@ def main():
                                     transformer = pyproj.Transformer.from_crs(utm_crs, wgs84_crs, always_xy=True)
                                     final_lng, final_lat = transformer.transform(easting, northing)
                                 except Exception as e:
-                                    st.error(f"Invalid UTM coordinates: {e}")
+                                    st.error(f"{t('invalid_utm')} {e}")
 
-                            elif coord_type == "MGRS (Military Grid)":
-                                mgrs_str = st.text_input("MGRS String (e.g., 38SMB4130004000)", value="38SMB4130004000", key="mgrs_input")
+                            elif coord_type == t("mgrs_grid"):
+                                mgrs_str = st.text_input(t("mgrs_string"), value="38SMB4130004000", key="mgrs_input")
                                 try:
                                     m = mgrs.MGRS()
                                     lat_m, lon_m = m.toLatLon(mgrs_str)
                                     final_lat, final_lng = float(lat_m), float(lon_m)
-                                    st.caption(f"Parsed WGS84: {final_lat:.5f}, {final_lng:.5f}")
+                                    st.caption(f"{t('parsed_wgs84')} {final_lat:.5f}, {final_lng:.5f}")
                                 except Exception:
-                                    st.warning("Invalid MGRS string. Please ensure it includes the Zone, Band, Grid Square, and an even number of digits (e.g., 38SMB4130004000).")
+                                    st.warning(t("invalid_mgrs"))
 
                             st.markdown("<br>", unsafe_allow_html=True)
 
                             # 3. OK and Cancel Buttons
                             col_ok, col_cancel = st.columns([1, 1])
                             with col_ok:
-                                if st.button("✅ OK", key="inline_ok", type="primary", use_container_width=True):
+                                if st.button(t("ok_btn"), key="inline_ok", type="primary", use_container_width=True):
                                     if final_lat is not None and final_lng is not None:
                                         st.session_state.search_lat = final_lat
                                         st.session_state.search_lng = final_lng
@@ -2816,9 +2870,9 @@ def main():
                                         st.session_state.show_location_form = False
                                         st.rerun()
                                     else:
-                                        st.error("Could not convert coordinates. Please check your input.")
+                                        st.error(t("could_not_convert"))
                             with col_cancel:
-                                if st.button("❌ Cancel", key="inline_cancel", use_container_width=True):
+                                if st.button(t("cancel_btn"), key="inline_cancel", use_container_width=True):
                                     st.session_state.show_location_form = False
                                     st.rerun()
 
