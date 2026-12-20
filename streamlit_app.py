@@ -164,6 +164,7 @@ Iraq — Erbil
 
 **🔗 LinkedIn:**  
 [linkedin.com/in/amer-khudhur](https://www.linkedin.com/in/amer-khudhur)""",
+         "related_resources": "🔗 Related Resources",
     },
     "ar": {
         "page_title": "تحليل المياه الجوفية",
@@ -289,6 +290,7 @@ OpenLandMap (خصائص التربة)، تمت المعالجة في Google Eart
 
 **🔗 لينكدإن:**  
 [linkedin.com/in/amer-khudhur](https://www.linkedin.com/in/amer-khudhur)""",
+        "related_resources": "🔗 الموارد ذات الصلة",
     },
     "ku": {
         "page_title": "شیکردنەوەی ئاوی ژێرزەوی",
@@ -413,6 +415,7 @@ OpenLandMap (خصائص التربة)، تمت المعالجة في Google Eart
 
 **🔗 لینکدئین:**  
 [linkedin.com/in/amer-khudhur](https://www.linkedin.com/in/amer-khudhur)""",
+        "related_resources": "🔗 سەرچاوە پەیوەندیدارەکان",
     },
 }
 
