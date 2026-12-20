@@ -2290,7 +2290,7 @@ def main():
         '</div>'
         '</div>'
         '</div>'
-    )
+        )
 
     st.markdown(banner_html, unsafe_allow_html=True)
     
