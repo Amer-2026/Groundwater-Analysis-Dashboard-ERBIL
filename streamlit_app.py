@@ -2789,7 +2789,7 @@ def main():
                     with _h_col2:
                         # Determine the current index from the selected layer
                         try:
-                        current_idx = available_layers.index(st.session_state.get("map_layer_selector", available_layers[0]))
+                    current_idx = available_layers.index(st.session_state.get("map_layer_selector", available_layers[0]))
     except ValueError:
         current_idx = 0
                         selected_map_layer = st.selectbox(
