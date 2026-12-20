@@ -2790,9 +2790,9 @@ def main():
 
                     with _h_col2:
                         selected_map_layer = st.selectbox(
-                            "Map Display Layer",
+                            t("map_layer_selector"),
                             options=available_layers,
-                            format_func=lambda x: t(f"nav_{x}") if f"nav_{x}" in TRANSLATIONS["en"] else x,
+                            format_func=lambda x: t(f"nav_{x}"),
                             label_visibility="collapsed",
                             key="map_layer_selector"
                         )
