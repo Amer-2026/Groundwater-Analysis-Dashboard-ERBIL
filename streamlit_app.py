@@ -2356,6 +2356,9 @@ def main():
             
         if selected_label is not None and lang_options[selected_label] != st.session_state.lang:
             st.session_state.lang = lang_options[selected_label]
+            # Reset the map layer selector so it picks up the new language
+            if "map_layer_selector" in st.session_state:
+                del st.session_state["map_layer_selector"]
             st.rerun()
             
     st.markdown('</div>', unsafe_allow_html=True)
