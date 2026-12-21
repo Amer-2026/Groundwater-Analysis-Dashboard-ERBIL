@@ -2815,19 +2815,12 @@ def main():
                         available_layers = ["abstraction_mm"]
 
                     with _h_col2:
-                        # Determine the current index from the selected layer
-                        try:
-                            current_idx = available_layers.index(st.session_state.get("map_layer_selector", available_layers[0]))
-                        except ValueError:
-                            current_idx = 0
-
                         selected_map_layer = st.selectbox(
                             t("map_layer_selector"),
                             options=available_layers,
-                            index=current_idx,
                             format_func=lambda x: t(f"nav_{x}"),
                             label_visibility="collapsed",
-                            key="map_layer_selector"
+                            key=f"map_layer_selector_{st.session_state.lang}"  # <-- language in key
                         )
                         
                             
