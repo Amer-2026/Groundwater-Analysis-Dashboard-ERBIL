@@ -2343,6 +2343,28 @@ def main():
             fill: #ffffff !important;
             color: #ffffff !important;
         }
+
+        /* ===== Round the outer corners of the Map Layer dropdown ===== */
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"],
+        div[class*="st-key-map_layer_selector"] [role="combobox"],
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] > div,
+        div[class*="st-key-map_layer_selector"] [role="combobox"] > div {
+            border-radius: 8px !important;
+            overflow: hidden !important;
+        }
+
+        /* Make sure the inner arrow container also has rounded right side */
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] > div > div:last-child,
+        div[class*="st-key-map_layer_selector"] [role="combobox"] > div > div:last-child {
+            border-radius: 0 8px 8px 0 !important;
+            overflow: hidden !important;
+        }
+
+        /* The left (text) side keeps the left rounding */
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] > div > div:first-child,
+        div[class*="st-key-map_layer_selector"] [role="combobox"] > div > div:first-child {
+            border-radius: 8px 0 0 8px !important;
+        }
         
     </style>
     """
