@@ -1871,6 +1871,9 @@ def main():
             padding: 0 !important;
             margin: 0 !important;
         }
+
+        </style>
+    """
     
     st.markdown(css_content, unsafe_allow_html=True)
 
