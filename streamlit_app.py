@@ -2253,6 +2253,36 @@ def main():
             justify-content: flex-end !important;
             float: right !important;
         }
+
+                /* ===== Force ALL inner elements of Map Layer dropdown to dark ===== */
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"],
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] > div,
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] input,
+        div[class*="st-key-map_layer_selector"] [role="combobox"],
+        div[class*="st-key-map_layer_selector"] [role="combobox"] > div,
+        div[class*="st-key-map_layer_selector"] [role="combobox"] input,
+        div[class*="st-key-map_layer_selector"] input,
+        div[class*="st-key-map_layer_selector"] div[data-baseweb="input"],
+        div[class*="st-key-map_layer_selector"] div[data-baseweb="input"] input {
+            background-color: #1a0a2e !important;
+            background: #1a0a2e !important;
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+            border-color: #B429F9 !important;
+            box-shadow: none !important;
+        }
+
+        /* White text in any nested span/div */
+        div[class*="st-key-map_layer_selector"] span,
+        div[class*="st-key-map_layer_selector"] div {
+            color: #ffffff !important;
+        }
+
+        /* White dropdown arrow */
+        div[class*="st-key-map_layer_selector"] svg {
+            fill: #ffffff !important;
+            color: #ffffff !important;
+        }
         
     </style>
     """
