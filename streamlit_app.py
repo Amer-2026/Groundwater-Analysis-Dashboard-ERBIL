@@ -2265,34 +2265,50 @@ def main():
             float: right !important;
         }
 
-                /* ===== Force ALL inner elements of Map Layer dropdown to dark ===== */
+        /* ===== MAP LAYER DROPDOWN — dark, no border, no white ===== */
+        
+        /* Force ALL elements inside the map layer selector to dark + no border */
+        div[class*="st-key-map_layer_selector"] *,
         div[class*="st-key-map_layer_selector"] [data-baseweb="select"],
-        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] > div,
-        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] input,
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] *,
         div[class*="st-key-map_layer_selector"] [role="combobox"],
+        div[class*="st-key-map_layer_selector"] [role="combobox"] *,
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] > div,
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] > div > div,
         div[class*="st-key-map_layer_selector"] [role="combobox"] > div,
-        div[class*="st-key-map_layer_selector"] [role="combobox"] input,
+        div[class*="st-key-map_layer_selector"] [role="combobox"] > div > div,
         div[class*="st-key-map_layer_selector"] input,
-        div[class*="st-key-map_layer_selector"] div[data-baseweb="input"],
-        div[class*="st-key-map_layer_selector"] div[data-baseweb="input"] input {
+        div[class*="st-key-map_layer_selector"] button {
             background-color: #1a0a2e !important;
             background: #1a0a2e !important;
+            border: none !important;
+            border-color: transparent !important;
+            box-shadow: none !important;
             color: #ffffff !important;
             -webkit-text-fill-color: #ffffff !important;
-            border-color: #B429F9 !important;
-            box-shadow: none !important;
+            outline: none !important;
         }
 
-        /* White text in any nested span/div */
+        /* Ensure the whole selectbox container is dark */
+        div[class*="st-key-map_layer_selector"] {
+            background: #1a0a2e !important;
+            border: none !important;
+            border-radius: 8px !important;
+        }
+
+        /* White text and arrow */
         div[class*="st-key-map_layer_selector"] span,
-        div[class*="st-key-map_layer_selector"] div {
+        div[class*="st-key-map_layer_selector"] svg {
             color: #ffffff !important;
+            fill: #ffffff !important;
         }
 
-        /* White dropdown arrow */
-        div[class*="st-key-map_layer_selector"] svg {
-            fill: #ffffff !important;
-            color: #ffffff !important;
+        /* Keep the rounded corners on the whole thing */
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"],
+        div[class*="st-key-map_layer_selector"] [role="combobox"] {
+            border-radius: 8px !important;
+            height: 38px !important;
+            min-height: 38px !important;
         }
 
                 /* ===== Force the right-side arrow container to be dark ===== */
