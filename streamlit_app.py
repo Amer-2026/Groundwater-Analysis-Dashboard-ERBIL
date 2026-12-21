@@ -2294,6 +2294,39 @@ def main():
             fill: #ffffff !important;
             color: #ffffff !important;
         }
+
+                /* ===== Force the right-side arrow container to be dark ===== */
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] > div > div:last-child,
+        div[class*="st-key-map_layer_selector"] [role="combobox"] > div > div:last-child,
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] button,
+        div[class*="st-key-map_layer_selector"] [role="combobox"] button {
+            background-color: #1a0a2e !important;
+            background: #1a0a2e !important;
+            border: none !important;
+            border-radius: 0 8px 8px 0 !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            height: 38px !important;
+            min-height: 38px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 32px !important;
+        }
+
+        /* Remove any default border the arrow container might have */
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] > div > div:last-child *,
+        div[class*="st-key-map_layer_selector"] [role="combobox"] > div > div:last-child * {
+            background: transparent !important;
+            border: none !important;
+        }
+
+        /* Arrow icon stays white */
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] > div > div:last-child svg,
+        div[class*="st-key-map_layer_selector"] [role="combobox"] > div > div:last-child svg {
+            fill: #ffffff !important;
+            color: #ffffff !important;
+        }
         
     </style>
     """
