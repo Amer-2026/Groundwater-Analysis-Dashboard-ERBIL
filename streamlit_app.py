@@ -1825,12 +1825,22 @@ def main():
             fill: #1a0a2e !important;
         }
         
-        /* ===== MAP LAYER DROPDOWN — dark purple (match Specify Location) ===== */
-        div[data-testid="stSelectbox"]:has(input[key="map_layer_selector"]) > div > div,
-        div[data-testid="stSelectbox"]:has(div.st-key-map_layer_selector) > div > div,
-        div[class*="st-key-map_layer_selector"] > div > div,
+        /* ===== MAP LAYER DROPDOWN — fully integrated dark box + purple border ===== */
+        
+        /* Remove border from outer container to eliminate the white gap */
+        div[class*="st-key-map_layer_selector"],
+        div[class*="st-key-map_layer_selector"] > div {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+        }
+
+        /* Apply dark background + purple border to the INNER selectbox element */
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"],
+        div[class*="st-key-map_layer_selector"] [role="combobox"],
         div[class*="st-key-map_layer_selector"] [data-baseweb="select"] > div,
-        div[class*="st-key-map_layer_selector"] [role="combobox"] {
+        div[class*="st-key-map_layer_selector"] [role="combobox"] > div {
             background-color: #1a0a2e !important;
             background: #1a0a2e !important;
             border: 1px solid #B429F9 !important;
@@ -1839,31 +1849,32 @@ def main():
             min-height: 38px !important;
             box-shadow: none !important;
             color: #ffffff !important;
+            padding: 0 8px !important;
+            display: flex !important;
+            align-items: center !important;
         }
 
-        /* White text on all inner elements */
-        div[data-testid="stSelectbox"]:has(input[key="map_layer_selector"]) > div > div *,
-        div[data-testid="stSelectbox"]:has(div.st-key-map_layer_selector) > div > div *,
-        div[class*="st-key-map_layer_selector"] > div > div *,
+        /* Make sure the text is white inside */
         div[class*="st-key-map_layer_selector"] [data-baseweb="select"] *,
-        div[class*="st-key-map_layer_selector"] [role="combobox"] * {
+        div[class*="st-key-map_layer_selector"] [role="combobox"] *,
+        div[class*="st-key-map_layer_selector"] input {
             color: #ffffff !important;
-            fill: #ffffff !important;
             -webkit-text-fill-color: #ffffff !important;
             font-weight: 700 !important;
             font-size: 14px !important;
+            background: transparent !important;
         }
 
         /* White dropdown arrow */
         div[class*="st-key-map_layer_selector"] svg {
             fill: #ffffff !important;
-            background-color: transparent !important;
             color: #ffffff !important;
+            background: transparent !important;
         }
 
-        /* Hover state */
-        div[data-testid="stSelectbox"]:has(input[key="map_layer_selector"]) > div > div:hover,
-        div[class*="st-key-map_layer_selector"] > div > div:hover {
+        /* Hover */
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"]:hover,
+        div[class*="st-key-map_layer_selector"] [role="combobox"]:hover {
             border-color: #e81cff !important;
             box-shadow: 0 0 10px rgba(232, 28, 255, 0.4) !important;
         }
