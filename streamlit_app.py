@@ -1825,7 +1825,9 @@ def main():
             fill: #1a0a2e !important;
         }
         
-        /* ===== MAP LAYER DROPDOWN (by container key, works in all languages) ===== */
+        /* ===== MAP LAYER DROPDOWN (by key, works in all languages) ===== */
+        div[data-testid="stSelectbox"]:has(div.st-key-map_layer_selector) > div > div,
+        div[data-testid="stSelectbox"]:has(input[key="map_layer_selector"]) > div > div,
         div[class*="st-key-map_layer_selector"] > div > div {
             background-color: #1a0a2e !important;
             border: 1px solid #B429F9 !important;
@@ -1834,15 +1836,25 @@ def main():
             min-height: 38px !important;
             box-shadow: none !important;
         }
+
+        div[data-testid="stSelectbox"]:has(div.st-key-map_layer_selector) > div > div *,
+        div[data-testid="stSelectbox"]:has(input[key="map_layer_selector"]) > div > div *,
         div[class*="st-key-map_layer_selector"] > div > div * {
             color: #ffffff !important;
             font-weight: 700 !important;
             font-size: 14px !important;
+            -webkit-text-fill-color: #ffffff !important;
         }
+
+        div[data-testid="stSelectbox"]:has(div.st-key-map_layer_selector) > div > div svg,
+        div[data-testid="stSelectbox"]:has(input[key="map_layer_selector"]) > div > div svg,
         div[class*="st-key-map_layer_selector"] > div > div svg {
             fill: #ffffff !important;
             background-color: transparent !important;
         }
+
+        div[data-testid="stSelectbox"]:has(div.st-key-map_layer_selector) > div > div:hover,
+        div[data-testid="stSelectbox"]:has(input[key="map_layer_selector"]) > div > div:hover,
         div[class*="st-key-map_layer_selector"] > div > div:hover {
             border-color: #e81cff !important;
         }
