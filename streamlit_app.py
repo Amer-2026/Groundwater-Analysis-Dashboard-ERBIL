@@ -1825,38 +1825,54 @@ def main():
             fill: #1a0a2e !important;
         }
         
-        /* ===== MAP LAYER DROPDOWN (by key, works in all languages) ===== */
-        div[data-testid="stSelectbox"]:has(div.st-key-map_layer_selector) > div > div,
+        /* ===== MAP LAYER DROPDOWN — dark purple (match Specify Location) ===== */
         div[data-testid="stSelectbox"]:has(input[key="map_layer_selector"]) > div > div,
-        div[class*="st-key-map_layer_selector"] > div > div {
+        div[data-testid="stSelectbox"]:has(div.st-key-map_layer_selector) > div > div,
+        div[class*="st-key-map_layer_selector"] > div > div,
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] > div,
+        div[class*="st-key-map_layer_selector"] [role="combobox"] {
             background-color: #1a0a2e !important;
+            background: #1a0a2e !important;
             border: 1px solid #B429F9 !important;
             border-radius: 8px !important;
             height: 38px !important;
             min-height: 38px !important;
             box-shadow: none !important;
+            color: #ffffff !important;
         }
 
-        div[data-testid="stSelectbox"]:has(div.st-key-map_layer_selector) > div > div *,
+        /* White text on all inner elements */
         div[data-testid="stSelectbox"]:has(input[key="map_layer_selector"]) > div > div *,
-        div[class*="st-key-map_layer_selector"] > div > div * {
+        div[data-testid="stSelectbox"]:has(div.st-key-map_layer_selector) > div > div *,
+        div[class*="st-key-map_layer_selector"] > div > div *,
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] *,
+        div[class*="st-key-map_layer_selector"] [role="combobox"] * {
             color: #ffffff !important;
+            fill: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
             font-weight: 700 !important;
             font-size: 14px !important;
-            -webkit-text-fill-color: #ffffff !important;
         }
 
-        div[data-testid="stSelectbox"]:has(div.st-key-map_layer_selector) > div > div svg,
-        div[data-testid="stSelectbox"]:has(input[key="map_layer_selector"]) > div > div svg,
-        div[class*="st-key-map_layer_selector"] > div > div svg {
+        /* White dropdown arrow */
+        div[class*="st-key-map_layer_selector"] svg {
             fill: #ffffff !important;
             background-color: transparent !important;
+            color: #ffffff !important;
         }
 
-        div[data-testid="stSelectbox"]:has(div.st-key-map_layer_selector) > div > div:hover,
+        /* Hover state */
         div[data-testid="stSelectbox"]:has(input[key="map_layer_selector"]) > div > div:hover,
         div[class*="st-key-map_layer_selector"] > div > div:hover {
             border-color: #e81cff !important;
+            box-shadow: 0 0 10px rgba(232, 28, 255, 0.4) !important;
+        }
+
+        /* Force the input field itself to be dark (some Streamlit versions render a white input) */
+        div[class*="st-key-map_layer_selector"] input {
+            background-color: #1a0a2e !important;
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
         }
         
         /* ===== NUCLEAR OPTION: Specify Location Button ===== */
