@@ -2782,12 +2782,13 @@ def main():
                         available_layers = ["abstraction_mm"]
 
                     with _h_col2:
-                        selected_map_layer = st.selectbox(
-                            t("map_layer_selector"),
+                        selected_map_layer = st.radio(
+                            "",
                             options=available_layers,
                             format_func=lambda x: t(f"nav_{x}"),
+                            horizontal=True,
                             label_visibility="collapsed",
-                            key=f"map_layer_selector_{st.session_state.lang}"  # <-- language in key
+                            key="map_layer_selector"
                         )
                         
                             
