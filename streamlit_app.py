@@ -1826,34 +1826,22 @@ def main():
         }
         
         /* ===== MAP LAYER DROPDOWN — dark purple (match Specify Location) ===== */
-        div[data-testid="stSelectbox"]:has(input[key="map_layer_selector"]),
-        div[class*="st-key-map_layer_selector"] {
+        div[data-testid="stSelectbox"]:has(input[key="map_layer_selector"]) > div > div,
+        div[data-testid="stSelectbox"]:has(div.st-key-map_layer_selector) > div > div,
+        div[class*="st-key-map_layer_selector"] > div > div,
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] > div,
+        div[class*="st-key-map_layer_selector"] [role="combobox"] {
             background-color: #1a0a2e !important;
+            background: #1a0a2e !important;
             border: 1px solid #B429F9 !important;
             border-radius: 8px !important;
             height: 38px !important;
             min-height: 38px !important;
-            overflow: hidden !important;
-            padding: 0 !important;
             box-shadow: none !important;
+            color: #ffffff !important;
         }
 
-        /* Inner elements: transparent so the outer purple border shows through */
-        div[class*="st-key-map_layer_selector"] [data-baseweb="select"],
-        div[class*="st-key-map_layer_selector"] [role="combobox"],
-        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] > div,
-        div[class*="st-key-map_layer_selector"] [role="combobox"] > div,
-        div[class*="st-key-map_layer_selector"] > div > div {
-            background-color: transparent !important;
-            background: transparent !important;
-            border: none !important;
-            border-radius: 0 !important;
-            height: 100% !important;
-            min-height: 100% !important;
-            box-shadow: none !important;
-        }
-
-        /* White text everywhere inside the dropdown */
+        /* White text on all inner elements */
         div[data-testid="stSelectbox"]:has(input[key="map_layer_selector"]) > div > div *,
         div[data-testid="stSelectbox"]:has(div.st-key-map_layer_selector) > div > div *,
         div[class*="st-key-map_layer_selector"] > div > div *,
@@ -1864,7 +1852,6 @@ def main():
             -webkit-text-fill-color: #ffffff !important;
             font-weight: 700 !important;
             font-size: 14px !important;
-            background: transparent !important;
         }
 
         /* White dropdown arrow */
@@ -1874,16 +1861,43 @@ def main():
             color: #ffffff !important;
         }
 
-        /* Input field: transparent (outer container is dark) */
+        /* Hover state */
+        div[data-testid="stSelectbox"]:has(input[key="map_layer_selector"]) > div > div:hover,
+        div[class*="st-key-map_layer_selector"] > div > div:hover {
+            border-color: #e81cff !important;
+            box-shadow: 0 0 10px rgba(232, 28, 255, 0.4) !important;
+        }
+
+        /* Force the input field itself to be dark (some Streamlit versions render a white input) */
         div[class*="st-key-map_layer_selector"] input {
-            background-color: transparent !important;
+            background-color: #1a0a2e !important;
             color: #ffffff !important;
             -webkit-text-fill-color: #ffffff !important;
         }
+        
+        /* ===== NUCLEAR OPTION: Specify Location Button ===== */
+        div[data-testid="stButton"]:has(button[key="open_specify_location"]) button {
+            background-color: #1a0a2e !important;
+            background: #1a0a2e !important;
+            color: #ffffff !important;
+            border: 1px solid #B429F9 !important;
+            border-radius: 8px !important;
+            font-weight: 700 !important;
+            height: 38px !important;
+            min-height: 38px !important;
+            line-height: 38px !important;
+            box-shadow: none !important;
+            transform: none !important;
+            transition: all 0.3s ease !important;
+        }
 
-        /* Hover on the OUTER container */
-        div[data-testid="stSelectbox"]:has(input[key="map_layer_selector"]):hover,
-        div[class*="st-key-map_layer_selector"]:hover {
+        /* Hover, Focus, and Active states */
+        div[data-testid="stButton"]:has(button[key="open_specify_location"]) button:hover,
+        div[data-testid="stButton"]:has(button[key="open_specify_location"]) button:focus,
+        div[data-testid="stButton"]:has(button[key="open_specify_location"]) button:active {
+            background-color: #1a0a2e !important;
+            background: #1a0a2e !important;
+            color: #ffffff !important;
             border-color: #e81cff !important;
             box-shadow: 0 0 10px rgba(232, 28, 255, 0.4) !important;
         }
@@ -2007,7 +2021,7 @@ def main():
         div[data-testid="stLinkButton"] a:hover * {
             color: #ffffff !important;
         }
-            /* ==========================================
+                /* ==========================================
            RESPONSIVE DESIGN FOR MOBILE & TABLET
            ========================================== */
            
@@ -2231,61 +2245,45 @@ def main():
             font-size: 15px !important;
         }
 
-        /* ===== Force the right-side arrow button to be transparent ===== */
-        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] > div > div:last-child,
-        div[class*="st-key-map_layer_selector"] [role="combobox"] > div > div:last-child,
-        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] button,
-        div[class*="st-key-map_layer_selector"] [role="combobox"] button {
-            background: transparent !important;
-            background-color: transparent !important;
-            border: none !important;
+        /* ===== Constrain and right-align the footer row ===== */
+        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-about_wrap"]) {
+            max-width: 1050px !important;
+            margin-right: auto !important;                  #left
+            margin-left: 0 !important;                    #right
+            justify-content: flex-end !important;
+            float: right !important;
+        }
+
+                /* ===== Force ALL inner elements of Map Layer dropdown to dark ===== */
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"],
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] > div,
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] input,
+        div[class*="st-key-map_layer_selector"] [role="combobox"],
+        div[class*="st-key-map_layer_selector"] [role="combobox"] > div,
+        div[class*="st-key-map_layer_selector"] [role="combobox"] input,
+        div[class*="st-key-map_layer_selector"] input,
+        div[class*="st-key-map_layer_selector"] div[data-baseweb="input"],
+        div[class*="st-key-map_layer_selector"] div[data-baseweb="input"] input {
+            background-color: #1a0a2e !important;
+            background: #1a0a2e !important;
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
+            border-color: #B429F9 !important;
             box-shadow: none !important;
-            padding: 0 !important;
-            margin: 0 !important;
         }
 
-        /* ===== Kill white square on Map Layer dropdown arrow ===== */
-        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] > div > div:last-child,
-        div[class*="st-key-map_layer_selector"] [role="combobox"] > div > div:last-child,
-        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] > div > div:last-child > div,
-        div[class*="st-key-map_layer_selector"] [role="combobox"] > div > div:last-child > div,
-        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] button,
-        div[class*="st-key-map_layer_selector"] [role="combobox"] button,
-        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] button *,
-        div[class*="st-key-map_layer_selector"] [role="combobox"] button * {
-            background: transparent !important;
-            background-color: transparent !important;
-            border: none !important;
-            border-radius: 0 !important;
-            box-shadow: none !important;
-            padding: 0 !important;
-            margin: 0 !important;
-            width: auto !important;
-            height: auto !important;
-            min-width: 0 !important;
-            min-height: 0 !important;
-            outline: none !important;
-            -webkit-tap-highlight-color: transparent !important;
+        /* White text in any nested span/div */
+        div[class*="st-key-map_layer_selector"] span,
+        div[class*="st-key-map_layer_selector"] div {
+            color: #ffffff !important;
         }
 
-        /* Also kill any white pseudo-elements */
-        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] > div::after,
-        div[class*="st-key-map_layer_selector"] [role="combobox"] > div::after,
-        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] > div::before,
-        div[class*="st-key-map_layer_selector"] [role="combobox"] > div::before {
-            display: none !important;
-            background: transparent !important;
+        /* White dropdown arrow */
+        div[class*="st-key-map_layer_selector"] svg {
+            fill: #ffffff !important;
+            color: #ffffff !important;
         }
-
-        /* Also try targeting the arrow wrapper by data-* attributes Streamlit uses */
-        div[class*="st-key-map_layer_selector"] [data-testid="stSelectbox"] [data-baseweb="select"] [aria-label="Clear"],
-        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] [role="button"] {
-            background: transparent !important;
-            border: none !important;
-            box-shadow: none !important;
-            width: auto !important;
-        }
-
+        
     </style>
     """
     
@@ -2827,7 +2825,7 @@ def main():
 
                 # ---- LEFT COLUMN: MAP ----
                 with map_col:
-                    _h_col1, _h_col2, _h_col3 = st.columns([3.0, 1.3, 1.3])
+                    _h_col1, _h_col2, _h_col3 = st.columns([3.5, 1.5, 1.2])
                     
                     with _h_col1:
                         st.markdown(
