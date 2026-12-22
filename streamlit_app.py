@@ -2220,6 +2220,72 @@ def main():
             float: right !important;
         }
 
+                /* ===== OPTION C: Kill the white arrow button in Map Layer dropdown ===== */
+        div[class*="st-key-map_layer_selector"] button,
+        div[class*="st-key-map_layer_selector"] button:hover,
+        div[class*="st-key-map_layer_selector"] button:focus,
+        div[class*="st-key-map_layer_selector"] button:active,
+        div[class*="st-key-map_layer_selector"] button:visited,
+        div[class*="st-key-map_layer_selector"] button:focus-visible,
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] button,
+        div[class*="st-key-map_layer_selector"] [role="combobox"] button {
+            background-color: transparent !important;
+            background: transparent !important;
+            background-image: none !important;
+            border: none !important;
+            border-style: none !important;
+            border-width: 0 !important;
+            border-color: transparent !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            -webkit-appearance: none !important;
+            -moz-appearance: none !important;
+            appearance: none !important;
+            outline: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            width: auto !important;
+            height: auto !important;
+            min-width: 0 !important;
+            min-height: 0 !important;
+            color: #ffffff !important;
+            fill: #ffffff !important;
+        }
+
+        /* Also kill any ::before / ::after pseudo-elements on the button */
+        div[class*="st-key-map_layer_selector"] button::before,
+        div[class*="st-key-map_layer_selector"] button::after,
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] button::before,
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] button::after {
+            display: none !important;
+            background: transparent !important;
+            background-color: transparent !important;
+            background-image: none !important;
+            border: none !important;
+            content: none !important;
+        }
+
+        /* Force the SVG arrow inside the button to stay white and small */
+        div[class*="st-key-map_layer_selector"] button svg {
+            fill: #ffffff !important;
+            color: #ffffff !important;
+            background: transparent !important;
+            background-color: transparent !important;
+        }
+
+        /* Also force the container that holds the arrow button to be transparent */
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] > div > div:last-child,
+        div[class*="st-key-map_layer_selector"] [role="combobox"] > div > div:last-child {
+            background-color: transparent !important;
+            background: transparent !important;
+            background-image: none !important;
+            border: none !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+
     </style>
     """
     
