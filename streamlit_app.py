@@ -1839,9 +1839,10 @@ def main():
             min-height: 38px !important;
             box-shadow: none !important;
             color: #ffffff !important;
+            overflow: hidden !important;
         }
 
-        /* White text on all inner elements */
+        /* White text on all inner elements — transparent background to kill white square */
         div[data-testid="stSelectbox"]:has(input[key="map_layer_selector"]) > div > div *,
         div[data-testid="stSelectbox"]:has(div.st-key-map_layer_selector) > div > div *,
         div[class*="st-key-map_layer_selector"] > div > div *,
@@ -1852,6 +1853,10 @@ def main():
             -webkit-text-fill-color: #ffffff !important;
             font-weight: 700 !important;
             font-size: 14px !important;
+            background: transparent !important;
+            background-color: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
         }
 
         /* White dropdown arrow */
@@ -1868,13 +1873,14 @@ def main():
             box-shadow: 0 0 10px rgba(232, 28, 255, 0.4) !important;
         }
 
-        /* Force the input field itself to be dark (some Streamlit versions render a white input) */
+        /* Force the input field itself to be dark */
         div[class*="st-key-map_layer_selector"] input {
             background-color: #1a0a2e !important;
             color: #ffffff !important;
             -webkit-text-fill-color: #ffffff !important;
+            border: none !important;
         }
-        
+
         /* ===== NUCLEAR OPTION: Specify Location Button ===== */
         div[data-testid="stButton"]:has(button[key="open_specify_location"]) button {
             background-color: #1a0a2e !important;
@@ -1910,64 +1916,57 @@ def main():
             font-weight: 700 !important;
             font-size: 14px !important;
         }
+
         /* ===== Related Resources Buttons ===== */
         .resource-btn-fao {
             background-color: #1a0a2e !important;
-            color: #26C5F3 !important; /* <--- CHANGED TO CYAN */
+            color: #26C5F3 !important;
             padding: 10px 20px !important;
-            border: none !important; 
+            border: none !important;
             border-radius: 8px !important;
-            text-decoration: none !important; 
+            text-decoration: none !important;
             font-weight: bold !important;
             transition: all 0.3s ease !important;
             box-shadow: 0 4px 6px rgba(0,0,0,0.3) !important;
             display: inline-block !important;
         }
-        
         .resource-btn-fao:hover {
-            box-shadow: 0 0 15px rgba(38, 197, 243, 0.6) !important; /* Changed glow to Cyan */
-            color: #ffffff !important; /* Turns white on hover */
+            box-shadow: 0 0 15px rgba(38, 197, 243, 0.6) !important;
+            color: #ffffff !important;
         }
-
         .resource-btn-ihe {
             background-color: #1a0a2e !important;
-            color: #26C5F3 !important; /* Same Cyan */
+            color: #26C5F3 !important;
             padding: 10px 20px !important;
-            border: none !important; 
+            border: none !important;
             border-radius: 8px !important;
-            text-decoration: none !important; 
+            text-decoration: none !important;
             font-weight: bold !important;
             transition: all 0.3s ease !important;
             box-shadow: 0 4px 6px rgba(0,0,0,0.3) !important;
             display: inline-block !important;
         }
-
         .resource-btn-ihe:hover {
-            box-shadow: 0 0 15px rgba(38, 197, 243, 0.6) !important; 
-            color: #ffffff !important; /* Turns white on hover */
+            box-shadow: 0 0 15px rgba(38, 197, 243, 0.6) !important;
+            color: #ffffff !important;
         }
+
         /* Remove empty label spacing in Location Form */
         div[class*="st-key-location_form_wrap"] div[data-testid="stNumberInput"] label {
             display: none !important;
         }
 
         /* ===== UTM Input Formatting ===== */
-        
-        /* 1. Fix the black gaps above Number Inputs and Selectboxes */
         div[class*="st-key-location_form_wrap"] div[data-testid="stNumberInput"],
         div[class*="st-key-location_form_wrap"] div[data-testid="stSelectbox"] {
             margin-top: -10px !important;
             margin-bottom: 5px !important;
         }
-
-        /* 2. Center the text inside the input boxes */
         div[class*="st-key-location_form_wrap"] div[data-testid="stNumberInput"] input {
             text-align: center !important;
             font-weight: 600 !important;
             font-size: 14px !important;
         }
-
-        /* 3. Style the Hemisphere dropdown to match the inputs */
         div[class*="st-key-location_form_wrap"] div[data-testid="stSelectbox"] > div > div {
             background-color: #ffffff !important;
             border: 1px solid #c6c5c1 !important;
@@ -1975,18 +1974,16 @@ def main():
             height: 38px !important;
             min-height: 38px !important;
         }
-        
         div[class*="st-key-location_form_wrap"] div[data-testid="stSelectbox"] > div > div * {
             color: #1a0a2e !important;
             font-weight: 600 !important;
         }
-
-        /* 4. Hide the labels to close the gap */
         div[class*="st-key-location_form_wrap"] div[data-testid="stNumberInput"] label,
         div[class*="st-key-location_form_wrap"] div[data-testid="stSelectbox"] label {
             display: none !important;
         }
-        /* Force link buttons to be blue (#0d41e1) */
+
+        /* Force link buttons to be blue */
         div[data-testid="stLinkButton"] {
             display: block !important;
             width: 100% !important;
@@ -2003,90 +2000,71 @@ def main():
             justify-content: center !important;
             align-items: center !important;
             padding: 0 !important;
-            text-decoration: none !important; 
+            text-decoration: none !important;
             box-shadow: none !important;
         }
-        
-        /* Force the inner text elements to be BOLD and white */
         div[data-testid="stLinkButton"] a * {
             font-weight: 700 !important;
             font-size: 14px !important;
             color: #ffffff !important;
         }
-        
         div[data-testid="stLinkButton"] a:hover {
-            background-color: #004ecc !important; /* Darker blue on hover */
+            background-color: #004ecc !important;
             box-shadow: 0 2px 15px rgba(13, 65, 225, 0.4) !important;
         }
         div[data-testid="stLinkButton"] a:hover * {
             color: #ffffff !important;
         }
-                /* ==========================================
+
+        /* ==========================================
            RESPONSIVE DESIGN FOR MOBILE & TABLET
            ========================================== */
-           
-        /* 1. Tablet and smaller screens (below 1024px) */
         @media (max-width: 1024px) {
-            /* Stack the Map and Statistics vertically instead of side-by-side */
             div[data-testid="stHorizontalBlock"] {
                 flex-direction: column !important;
                 gap: 1rem !important;
             }
-            
-            /* Make the map full width */
             .stFolium, iframe[title="streamlit_folium.st_folium"] {
                 width: 100% !important;
-                height: 500px !important; /* Reduce height on tablet */
+                height: 500px !important;
             }
         }
 
-        /* 2. Mobile screens (below 768px) */
         @media (max-width: 768px) {
-            /* Adjust the Banner */
             .banner-inner {
                 flex-direction: column !important;
                 align-items: flex-start !important;
                 gap: 10px !important;
             }
             .banner-title h1 {
-                font-size: 1.5rem !important; /* Smaller title on mobile */
+                font-size: 1.5rem !important;
             }
             .banner-title .welcome {
                 font-size: 0.8rem !important;
             }
-            
-            /* Fix the Top Navigation Buttons */
             div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-info_btn"]) {
-                flex-wrap: wrap !important; /* Allow buttons to wrap to a second line */
+                flex-wrap: wrap !important;
                 justify-content: center !important;
             }
-            
-            /* Make all dropdowns and buttons full width */
             .stSelectbox, .stButton, div[class*="st-key-"] {
                 width: 100% !important;
             }
-            
-            /* Shrink the Map Legend */
             div[style*="position: absolute;"][style*="right: 10px;"] {
-                transform: scale(0.7) !important; /* Scale down the legend */
+                transform: scale(0.7) !important;
                 transform-origin: right center !important;
             }
-            
-            /* Adjust charts to be smaller */
             .js-plotly-plot {
                 height: 250px !important;
             }
         }
 
-        /* 3. Hide the Streamlit "Made with Streamlit" footer on mobile to save space */
         @media (max-width: 768px) {
             footer {
                 display: none !important;
             }
         }
+
         /* ===== FORCE WHITE TEXT ON DOWNLOAD AND LANGUAGE BUTTONS ===== */
-        
-        /* Target every single element inside these two selectboxes */
         div[data-testid="stSelectbox"]:has(input[aria-label="Download"]) *,
         div[data-testid="stSelectbox"]:has(input[aria-label="Language"]) *,
         div[data-testid="stSelectbox"]:has(input[aria-label="Download"]) input,
@@ -2094,13 +2072,12 @@ def main():
             color: #ffffff !important;
             -webkit-text-fill-color: #ffffff !important;
         }
-
-        /* Fix the white square around the dropdown arrows */
         div[data-testid="stSelectbox"]:has(input[aria-label="Download"]) svg,
         div[data-testid="stSelectbox"]:has(input[aria-label="Language"]) svg {
             fill: #ffffff !important;
-            background-color: transparent !important; /* <--- ADDED THIS LINE */
+            background-color: transparent !important;
         }
+
         /* Forcefully hide the X (clear button) inside the Language selectbox */
         div[data-testid="stSelectbox"]:has(input[aria-label="Language"]) svg[aria-label="Clear"],
         div[data-testid="stSelectbox"]:has(input[aria-label="Language"]) [data-baseweb="select"] svg[aria-label="Clear"],
@@ -2112,11 +2089,10 @@ def main():
             height: 0 !important;
             pointer-events: none !important;
         }
-        
-        /* Also hide any clear button that appears inside the language select container */
         div[data-testid="stSelectbox"]:has(input[aria-label="Language"]) .st-emotion-cache-1gulkj5 {
             display: none !important;
         }
+
         /* ===== Make the About Video Smaller ===== */
         div[data-testid="stExpander"] video,
         div[data-testid="stVideo"] video {
@@ -2126,29 +2102,21 @@ def main():
             height: auto !important;
             border-radius: 8px !important;
         }
-        
-        #div[data-testid="stVideo"] {
-        #max-width: 500px !important;
-        }
-        
-        /* ===== Constrain the About This Tool expander to a narrower width ===== */
+
+        /* ===== Constrain the About This Tool expander ===== */
         div[class*="st-key-about_wrap"] {
             max-width: 100% !important;
             width: 100% !important;
         }
-        
-        /* Make the expander inside the wrapper fill that width */
         div[class*="st-key-about_wrap"] > div {
             max-width: 100% !important;
         }
-        
-        /* Constrain the video inside */
         div[class*="st-key-about_wrap"] video {
             max-width: 100% !important;
             height: auto !important;
             border-radius: 8px !important;
         }
-        
+
         /* ===== Change About This Tool expander header ===== */
         div[class*="st-key-about_wrap"] details summary,
         div[class*="st-key-about_wrap"] [data-testid="stExpander"] summary,
@@ -2159,8 +2127,6 @@ def main():
             border-radius: 8px !important;
             border: 2px solid #0061ff !important;
         }
-
-        /* Ensure the text and arrow icon are white and readable */
         div[class*="st-key-about_wrap"] details summary p,
         div[class*="st-key-about_wrap"] details summary span,
         div[class*="st-key-about_wrap"] details summary svg {
@@ -2245,45 +2211,15 @@ def main():
             font-size: 15px !important;
         }
 
-        /* ===== Constrain and right-align the footer row ===== */
+        /* ===== Constrain and right-align the footer row (fixed invalid comments) ===== */
         div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-about_wrap"]) {
             max-width: 1050px !important;
-            margin-right: auto !important;                  #left
-            margin-left: 0 !important;                    #right
+            margin-right: auto !important;
+            margin-left: 0 !important;
             justify-content: flex-end !important;
             float: right !important;
         }
 
-                /* ===== Force ALL inner elements of Map Layer dropdown to dark ===== */
-        div[class*="st-key-map_layer_selector"] [data-baseweb="select"],
-        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] > div,
-        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] input,
-        div[class*="st-key-map_layer_selector"] [role="combobox"],
-        div[class*="st-key-map_layer_selector"] [role="combobox"] > div,
-        div[class*="st-key-map_layer_selector"] [role="combobox"] input,
-        div[class*="st-key-map_layer_selector"] input,
-        div[class*="st-key-map_layer_selector"] div[data-baseweb="input"],
-        div[class*="st-key-map_layer_selector"] div[data-baseweb="input"] input {
-            background-color: #1a0a2e !important;
-            background: #1a0a2e !important;
-            color: #ffffff !important;
-            -webkit-text-fill-color: #ffffff !important;
-            border-color: #B429F9 !important;
-            box-shadow: none !important;
-        }
-
-        /* White text in any nested span/div */
-        div[class*="st-key-map_layer_selector"] span,
-        div[class*="st-key-map_layer_selector"] div {
-            color: #ffffff !important;
-        }
-
-        /* White dropdown arrow */
-        div[class*="st-key-map_layer_selector"] svg {
-            fill: #ffffff !important;
-            color: #ffffff !important;
-        }
-        
     </style>
     """
     
