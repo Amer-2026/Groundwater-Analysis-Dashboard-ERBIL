@@ -2231,6 +2231,19 @@ def main():
             font-size: 15px !important;
         }
 
+        /* ===== Force the right-side arrow button to be transparent ===== */
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] > div > div:last-child,
+        div[class*="st-key-map_layer_selector"] [role="combobox"] > div > div:last-child,
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] button,
+        div[class*="st-key-map_layer_selector"] [role="combobox"] button {
+            background: transparent !important;
+            background-color: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+
     </style>
     """
     
@@ -2772,7 +2785,7 @@ def main():
 
                 # ---- LEFT COLUMN: MAP ----
                 with map_col:
-                    _h_col1, _h_col2, _h_col3 = st.columns([3.5, 1.5, 1.2])
+                    _h_col1, _h_col2, _h_col3 = st.columns([3.0, 1.3, 1.3])
                     
                     with _h_col1:
                         st.markdown(
