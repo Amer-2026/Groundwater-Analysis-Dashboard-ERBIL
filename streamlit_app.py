@@ -2286,6 +2286,32 @@ def main():
             margin: 0 !important;
         }
 
+                /* ===== Hide the arrow button entirely (kills white square) ===== */
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] > div > div:last-child,
+        div[class*="st-key-map_layer_selector"] [role="combobox"] > div > div:last-child,
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] button,
+        div[class*="st-key-map_layer_selector"] [role="combobox"] button,
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] svg,
+        div[class*="st-key-map_layer_selector"] [role="combobox"] svg {
+            display: none !important;
+            visibility: hidden !important;
+            width: 0 !important;
+            height: 0 !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            background: transparent !important;
+            background-color: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+        }
+
+        /* Restore the rounded corners on the outer container (since arrow is now gone) */
+        div[data-testid="stSelectbox"]:has(input[key="map_layer_selector"]) > div > div,
+        div[class*="st-key-map_layer_selector"] > div > div {
+            border-radius: 8px !important;
+            padding-right: 12px !important;
+        }
+
     </style>
     """
     
