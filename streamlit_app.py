@@ -1825,54 +1825,26 @@ def main():
             fill: #1a0a2e !important;
         }
         
-        /* ===== MAP LAYER DROPDOWN — dark purple (match Specify Location) ===== */
-        div[data-testid="stSelectbox"]:has(input[key="map_layer_selector"]) > div > div,
-        div[data-testid="stSelectbox"]:has(div.st-key-map_layer_selector) > div > div,
-        div[class*="st-key-map_layer_selector"] > div > div,
-        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] > div,
-        div[class*="st-key-map_layer_selector"] [role="combobox"] {
+        /* ===== MAP LAYER DROPDOWN (by container key, works in all languages) ===== */
+        div[class*="st-key-map_layer_selector"] > div > div {
             background-color: #1a0a2e !important;
-            background: #1a0a2e !important;
             border: 1px solid #B429F9 !important;
             border-radius: 8px !important;
             height: 38px !important;
             min-height: 38px !important;
             box-shadow: none !important;
-            color: #ffffff !important;
         }
-
-        /* White text on all inner elements */
-        div[data-testid="stSelectbox"]:has(input[key="map_layer_selector"]) > div > div *,
-        div[data-testid="stSelectbox"]:has(div.st-key-map_layer_selector) > div > div *,
-        div[class*="st-key-map_layer_selector"] > div > div *,
-        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] *,
-        div[class*="st-key-map_layer_selector"] [role="combobox"] * {
+        div[class*="st-key-map_layer_selector"] > div > div * {
             color: #ffffff !important;
-            fill: #ffffff !important;
-            -webkit-text-fill-color: #ffffff !important;
             font-weight: 700 !important;
             font-size: 14px !important;
         }
-
-        /* White dropdown arrow */
-        div[class*="st-key-map_layer_selector"] svg {
+        div[class*="st-key-map_layer_selector"] > div > div svg {
             fill: #ffffff !important;
             background-color: transparent !important;
-            color: #ffffff !important;
         }
-
-        /* Hover state */
-        div[data-testid="stSelectbox"]:has(input[key="map_layer_selector"]) > div > div:hover,
         div[class*="st-key-map_layer_selector"] > div > div:hover {
             border-color: #e81cff !important;
-            box-shadow: 0 0 10px rgba(232, 28, 255, 0.4) !important;
-        }
-
-        /* Force the input field itself to be dark (some Streamlit versions render a white input) */
-        div[class*="st-key-map_layer_selector"] input {
-            background-color: #1a0a2e !important;
-            color: #ffffff !important;
-            -webkit-text-fill-color: #ffffff !important;
         }
         
         /* ===== NUCLEAR OPTION: Specify Location Button ===== */
@@ -2252,36 +2224,6 @@ def main():
             margin-left: 0 !important;                    #right
             justify-content: flex-end !important;
             float: right !important;
-        }
-
-                /* ===== Force ALL inner elements of Map Layer dropdown to dark ===== */
-        div[class*="st-key-map_layer_selector"] [data-baseweb="select"],
-        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] > div,
-        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] input,
-        div[class*="st-key-map_layer_selector"] [role="combobox"],
-        div[class*="st-key-map_layer_selector"] [role="combobox"] > div,
-        div[class*="st-key-map_layer_selector"] [role="combobox"] input,
-        div[class*="st-key-map_layer_selector"] input,
-        div[class*="st-key-map_layer_selector"] div[data-baseweb="input"],
-        div[class*="st-key-map_layer_selector"] div[data-baseweb="input"] input {
-            background-color: #1a0a2e !important;
-            background: #1a0a2e !important;
-            color: #ffffff !important;
-            -webkit-text-fill-color: #ffffff !important;
-            border-color: #B429F9 !important;
-            box-shadow: none !important;
-        }
-
-        /* White text in any nested span/div */
-        div[class*="st-key-map_layer_selector"] span,
-        div[class*="st-key-map_layer_selector"] div {
-            color: #ffffff !important;
-        }
-
-        /* White dropdown arrow */
-        div[class*="st-key-map_layer_selector"] svg {
-            fill: #ffffff !important;
-            color: #ffffff !important;
         }
         
     </style>
@@ -2845,12 +2787,19 @@ def main():
                         available_layers = ["abstraction_mm"]
 
                     with _h_col2:
+                        # Determine the current index from the selected layer
+                        try:
+                            current_idx = available_layers.index(st.session_state.get("map_layer_selector", available_layers[0]))
+                        except ValueError:
+                            current_idx = 0
+
                         selected_map_layer = st.selectbox(
                             t("map_layer_selector"),
                             options=available_layers,
+                            index=current_idx,
                             format_func=lambda x: t(f"nav_{x}"),
                             label_visibility="collapsed",
-                            key=f"map_layer_selector_{st.session_state.lang}"  # <-- language in key
+                            key="map_layer_selector"
                         )
                         
                             
