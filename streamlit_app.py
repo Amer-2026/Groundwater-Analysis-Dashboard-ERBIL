@@ -2220,6 +2220,17 @@ def main():
             float: right !important;
         }
 
+        /* ===== Hide the inner combobox wrapper (the white square) ===== */
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] > div,
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] > div > div,
+        div[class*="st-key-map_layer_selector"] [role="combobox"] > div,
+        div[class*="st-key-map_layer_selector"] [role="combobox"] > div > div {
+            background: transparent !important;
+            background-color: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+        }
+
     </style>
     """
     
