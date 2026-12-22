@@ -2244,6 +2244,48 @@ def main():
             margin: 0 !important;
         }
 
+        /* ===== Kill white square on Map Layer dropdown arrow ===== */
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] > div > div:last-child,
+        div[class*="st-key-map_layer_selector"] [role="combobox"] > div > div:last-child,
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] > div > div:last-child > div,
+        div[class*="st-key-map_layer_selector"] [role="combobox"] > div > div:last-child > div,
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] button,
+        div[class*="st-key-map_layer_selector"] [role="combobox"] button,
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] button *,
+        div[class*="st-key-map_layer_selector"] [role="combobox"] button * {
+            background: transparent !important;
+            background-color: transparent !important;
+            border: none !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            width: auto !important;
+            height: auto !important;
+            min-width: 0 !important;
+            min-height: 0 !important;
+            outline: none !important;
+            -webkit-tap-highlight-color: transparent !important;
+        }
+
+        /* Also kill any white pseudo-elements */
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] > div::after,
+        div[class*="st-key-map_layer_selector"] [role="combobox"] > div::after,
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] > div::before,
+        div[class*="st-key-map_layer_selector"] [role="combobox"] > div::before {
+            display: none !important;
+            background: transparent !important;
+        }
+
+        /* Also try targeting the arrow wrapper by data-* attributes Streamlit uses */
+        div[class*="st-key-map_layer_selector"] [data-testid="stSelectbox"] [data-baseweb="select"] [aria-label="Clear"],
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] [role="button"] {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            width: auto !important;
+        }
+
     </style>
     """
     
