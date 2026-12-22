@@ -1826,22 +1826,34 @@ def main():
         }
         
         /* ===== MAP LAYER DROPDOWN — dark purple (match Specify Location) ===== */
-        div[data-testid="stSelectbox"]:has(input[key="map_layer_selector"]) > div > div,
-        div[data-testid="stSelectbox"]:has(div.st-key-map_layer_selector) > div > div,
-        div[class*="st-key-map_layer_selector"] > div > div,
-        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] > div,
-        div[class*="st-key-map_layer_selector"] [role="combobox"] {
+        div[data-testid="stSelectbox"]:has(input[key="map_layer_selector"]),
+        div[class*="st-key-map_layer_selector"] {
             background-color: #1a0a2e !important;
-            background: #1a0a2e !important;
             border: 1px solid #B429F9 !important;
             border-radius: 8px !important;
             height: 38px !important;
             min-height: 38px !important;
+            overflow: hidden !important;
+            padding: 0 !important;
             box-shadow: none !important;
-            color: #ffffff !important;
         }
 
-        /* White text on all inner elements */
+        /* Inner elements: transparent so the outer purple border shows through */
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"],
+        div[class*="st-key-map_layer_selector"] [role="combobox"],
+        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] > div,
+        div[class*="st-key-map_layer_selector"] [role="combobox"] > div,
+        div[class*="st-key-map_layer_selector"] > div > div {
+            background-color: transparent !important;
+            background: transparent !important;
+            border: none !important;
+            border-radius: 0 !important;
+            height: 100% !important;
+            min-height: 100% !important;
+            box-shadow: none !important;
+        }
+
+        /* White text everywhere inside the dropdown */
         div[data-testid="stSelectbox"]:has(input[key="map_layer_selector"]) > div > div *,
         div[data-testid="stSelectbox"]:has(div.st-key-map_layer_selector) > div > div *,
         div[class*="st-key-map_layer_selector"] > div > div *,
@@ -1852,6 +1864,7 @@ def main():
             -webkit-text-fill-color: #ffffff !important;
             font-weight: 700 !important;
             font-size: 14px !important;
+            background: transparent !important;
         }
 
         /* White dropdown arrow */
@@ -1861,43 +1874,16 @@ def main():
             color: #ffffff !important;
         }
 
-        /* Hover state */
-        div[data-testid="stSelectbox"]:has(input[key="map_layer_selector"]) > div > div:hover,
-        div[class*="st-key-map_layer_selector"] > div > div:hover {
-            border-color: #e81cff !important;
-            box-shadow: 0 0 10px rgba(232, 28, 255, 0.4) !important;
-        }
-
-        /* Force the input field itself to be dark (some Streamlit versions render a white input) */
+        /* Input field: transparent (outer container is dark) */
         div[class*="st-key-map_layer_selector"] input {
-            background-color: #1a0a2e !important;
+            background-color: transparent !important;
             color: #ffffff !important;
             -webkit-text-fill-color: #ffffff !important;
         }
-        
-        /* ===== NUCLEAR OPTION: Specify Location Button ===== */
-        div[data-testid="stButton"]:has(button[key="open_specify_location"]) button {
-            background-color: #1a0a2e !important;
-            background: #1a0a2e !important;
-            color: #ffffff !important;
-            border: 1px solid #B429F9 !important;
-            border-radius: 8px !important;
-            font-weight: 700 !important;
-            height: 38px !important;
-            min-height: 38px !important;
-            line-height: 38px !important;
-            box-shadow: none !important;
-            transform: none !important;
-            transition: all 0.3s ease !important;
-        }
 
-        /* Hover, Focus, and Active states */
-        div[data-testid="stButton"]:has(button[key="open_specify_location"]) button:hover,
-        div[data-testid="stButton"]:has(button[key="open_specify_location"]) button:focus,
-        div[data-testid="stButton"]:has(button[key="open_specify_location"]) button:active {
-            background-color: #1a0a2e !important;
-            background: #1a0a2e !important;
-            color: #ffffff !important;
+        /* Hover on the OUTER container */
+        div[data-testid="stSelectbox"]:has(input[key="map_layer_selector"]):hover,
+        div[class*="st-key-map_layer_selector"]:hover {
             border-color: #e81cff !important;
             box-shadow: 0 0 10px rgba(232, 28, 255, 0.4) !important;
         }
@@ -2021,7 +2007,7 @@ def main():
         div[data-testid="stLinkButton"] a:hover * {
             color: #ffffff !important;
         }
-                /* ==========================================
+            /* ==========================================
            RESPONSIVE DESIGN FOR MOBILE & TABLET
            ========================================== */
            
