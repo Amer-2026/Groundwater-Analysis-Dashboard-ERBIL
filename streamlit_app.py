@@ -1825,60 +1825,52 @@ def main():
             fill: #1a0a2e !important;
         }
         
-        /* ===== MAP LAYER DROPDOWN — dark purple (match Specify Location) ===== */
-        div[data-testid="stSelectbox"]:has(input[key="map_layer_selector"]) > div > div,
-        div[data-testid="stSelectbox"]:has(div.st-key-map_layer_selector) > div > div,
-        div[class*="st-key-map_layer_selector"] > div > div,
-        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] > div,
-        div[class*="st-key-map_layer_selector"] [role="combobox"] {
+        /* ===== MAP LAYER RADIO (dark purple chips, no white square) ===== */
+        div[class*="st-key-map_layer_selector"] {
+            display: flex !important;
+            align-items: center !important;
+            gap: 8px !important;
+            flex-wrap: wrap !important;
+        }
+
+        div[class*="st-key-map_layer_selector"] label {
             background-color: #1a0a2e !important;
-            background: #1a0a2e !important;
             border: 1px solid #B429F9 !important;
             border-radius: 8px !important;
+            padding: 8px 14px !important;
             height: 38px !important;
             min-height: 38px !important;
-            box-shadow: none !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            cursor: pointer !important;
+            transition: all 0.3s ease !important;
             color: #ffffff !important;
-            overflow: hidden !important;
+            margin: 0 !important;
         }
 
-        /* White text on all inner elements — transparent background to kill white square */
-        div[data-testid="stSelectbox"]:has(input[key="map_layer_selector"]) > div > div *,
-        div[data-testid="stSelectbox"]:has(div.st-key-map_layer_selector) > div > div *,
-        div[class*="st-key-map_layer_selector"] > div > div *,
-        div[class*="st-key-map_layer_selector"] [data-baseweb="select"] *,
-        div[class*="st-key-map_layer_selector"] [role="combobox"] * {
+        div[class*="st-key-map_layer_selector"] label * {
             color: #ffffff !important;
-            fill: #ffffff !important;
-            -webkit-text-fill-color: #ffffff !important;
             font-weight: 700 !important;
             font-size: 14px !important;
-            background: transparent !important;
-            background-color: transparent !important;
-            border: none !important;
-            box-shadow: none !important;
-        }
-
-        /* White dropdown arrow */
-        div[class*="st-key-map_layer_selector"] svg {
-            fill: #ffffff !important;
-            background-color: transparent !important;
-            color: #ffffff !important;
-        }
-
-        /* Hover state */
-        div[data-testid="stSelectbox"]:has(input[key="map_layer_selector"]) > div > div:hover,
-        div[class*="st-key-map_layer_selector"] > div > div:hover {
-            border-color: #e81cff !important;
-            box-shadow: 0 0 10px rgba(232, 28, 255, 0.4) !important;
-        }
-
-        /* Force the input field itself to be dark */
-        div[class*="st-key-map_layer_selector"] input {
-            background-color: #1a0a2e !important;
-            color: #ffffff !important;
             -webkit-text-fill-color: #ffffff !important;
-            border: none !important;
+        }
+
+        /* Hide the radio circle (the little dot) */
+        div[class*="st-key-map_layer_selector"] label > div:first-child {
+            display: none !important;
+        }
+
+        /* Selected chip */
+        div[class*="st-key-map_layer_selector"] label:has(input:checked) {
+            background-color: #B429F9 !important;
+            border-color: #e81cff !important;
+            box-shadow: 0 0 10px rgba(232, 28, 255, 0.5) !important;
+        }
+
+        /* Hover */
+        div[class*="st-key-map_layer_selector"] label:hover {
+            border-color: #e81cff !important;
         }
 
         /* ===== NUCLEAR OPTION: Specify Location Button ===== */
@@ -2211,14 +2203,13 @@ def main():
             font-size: 15px !important;
         }
 
-        /* ===== Constrain and right-align the footer row (fixed invalid comments) ===== */
+        /* ===== Constrain and right-align the footer row ===== */
         div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-about_wrap"]) {
             max-width: 1050px !important;
             margin-right: auto !important;
             margin-left: 0 !important;
             justify-content: flex-end !important;
             float: right !important;
-
         }
 
     </style>
