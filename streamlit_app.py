@@ -1825,7 +1825,7 @@ def main():
             fill: #1a0a2e !important;
         }
         
-        /* ===== MAP LAYER RADIO (dark purple chips, no white square) ===== */
+/* ===== MAP LAYER RADIO (dark purple chips, no white square) ===== */
         div[class*="st-key-map_layer_selector"] {
             display: flex !important;
             align-items: center !important;
@@ -1890,6 +1890,26 @@ def main():
             box-shadow: none !important;
             padding: 0 !important;
             margin: 0 !important;
+        }
+
+        /* ===== THE FIX: Hide the empty widget label (dark box) ===== */
+        div[class*="st-key-map_layer_selector"] label[data-testid="stWidgetLabel"],
+        div[class*="st-key-map_layer_selector"] > div > label,
+        div[data-testid="stRadio"] label[data-testid="stWidgetLabel"],
+        div[data-testid="stRadio"] > label,
+        div[data-testid="stRadio"] [data-testid="stWidgetLabel"],
+        div[data-testid="stRadioGroup"] label[data-testid="stWidgetLabel"] {
+            display: none !important;
+            visibility: hidden !important;
+            height: 0 !important;
+            min-height: 0 !important;
+            max-height: 0 !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            overflow: hidden !important;
+            width: 0 !important;
+            border: none !important;
+            background: transparent !important;
         }
 
         /* But make sure the chip labels DO keep their dark background */
