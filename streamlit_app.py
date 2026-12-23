@@ -2787,6 +2787,7 @@ def main():
         "stats_abstraction": None,
         "stats_recharge": None,
         "stats_analysis": None,
+        "applied_map_layer": None,
     }
     for key, default in defaults.items():
         if key not in st.session_state:
