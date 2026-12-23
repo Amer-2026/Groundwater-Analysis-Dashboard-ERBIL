@@ -1874,18 +1874,29 @@ def main():
         }
 
         /* ===== Remove the dark box around the radio chips ===== */
+        div[class*="st-key-map_layer_selector"],
         div[class*="st-key-map_layer_selector"] > div,
         div[class*="st-key-map_layer_selector"] > div > div,
+        div[class*="st-key-map_layer_selector"] > div > div > div,
         div[class*="st-key-map_layer_selector"] [role="radiogroup"],
         div[class*="st-key-map_layer_selector"] [role="radiogroup"] > div,
-        div[data-testid="stRadio"]:has(div.st-key-map_layer_selector),
-        div[data-testid="stRadio"]:has(div.st-key-map_layer_selector) > div {
+        div[class*="st-key-map_layer_selector"] [role="radiogroup"] > div > div,
+        div[data-testid="stRadio"],
+        div[data-testid="stRadio"] > div,
+        div[data-testid="stRadio"] > div > div {
             background: transparent !important;
             background-color: transparent !important;
             border: none !important;
             box-shadow: none !important;
             padding: 0 !important;
             margin: 0 !important;
+        }
+
+        /* But make sure the chip labels DO keep their dark background */
+        div[class*="st-key-map_layer_selector"] label {
+            background-color: #1a0a2e !important;
+            border: 1px solid #B429F9 !important;
+            border-radius: 8px !important;
         }
 
         /* ===== NUCLEAR OPTION: Specify Location Button ===== */
