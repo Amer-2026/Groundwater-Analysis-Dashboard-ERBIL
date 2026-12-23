@@ -2874,8 +2874,9 @@ def main():
                         for i, layer in enumerate(available_layers):
                             with chip_cols[i]:
                                 is_selected = st.session_state.get("map_layer_selector") == layer
+                                emoji = "🟢" if is_selected else "🔴"
                                 if st.button(
-                                    t(f"nav_{layer}"),
+                                    f"{emoji} {t(f'nav_{layer}')}",
                                     key=f"map_layer_chip_{layer}",
                                     use_container_width=True,
                                     type="primary" if is_selected else "secondary"
