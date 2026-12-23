@@ -2258,6 +2258,55 @@ def main():
             float: right !important;
         }
 
+                /* ===== MAP LAYER CHIPS — dark purple (override default blue/green) ===== */
+        div[class*="st-key-map_layer_chip_"] .stButton > button,
+        div[class*="st-key-map_layer_chip_"] .stButton > button[kind="primary"],
+        div[class*="st-key-map_layer_chip_"] .stButton > button[kind="secondary"] {
+            background-color: #1a0a2e !important;
+            background: #1a0a2e !important;
+            color: #ffffff !important;
+            border: 1px solid #B429F9 !important;
+            border-radius: 8px !important;
+            font-weight: 700 !important;
+            font-size: 14px !important;
+            height: 38px !important;
+            min-height: 38px !important;
+            width: 100% !important;
+            padding: 0 12px !important;
+            transition: all 0.3s ease !important;
+            box-shadow: none !important;
+            transform: none !important;
+            white-space: nowrap !important;
+            overflow: visible !important;
+            text-overflow: clip !important;
+        }
+
+        div[class*="st-key-map_layer_chip_"] .stButton > button:hover,
+        div[class*="st-key-map_layer_chip_"] .stButton > button[kind="primary"]:hover,
+        div[class*="st-key-map_layer_chip_"] .stButton > button[kind="secondary"]:hover {
+            background-color: #1a0a2e !important;
+            border-color: #e81cff !important;
+            box-shadow: 0 0 10px rgba(232, 28, 255, 0.4) !important;
+            color: #ffffff !important;
+        }
+
+        div[class*="st-key-map_layer_chip_"] .stButton > button *,
+        div[class*="st-key-map_layer_chip_"] .stButton > button[kind="primary"] *,
+        div[class*="st-key-map_layer_chip_"] .stButton > button[kind="secondary"] * {
+            color: #ffffff !important;
+            fill: #ffffff !important;
+            font-weight: 700 !important;
+            font-size: 14px !important;
+        }
+
+        /* The SELECTED chip — bright purple */
+        div[class*="st-key-map_layer_chip_"] .stButton > button[kind="primary"] {
+            background-color: #B429F9 !important;
+            background: #B429F9 !important;
+            border-color: #e81cff !important;
+            box-shadow: 0 0 12px rgba(232, 28, 255, 0.7) !important;
+        }
+
     </style>
     """
     
