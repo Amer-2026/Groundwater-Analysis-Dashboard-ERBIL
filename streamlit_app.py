@@ -1873,6 +1873,21 @@ def main():
             border-color: #e81cff !important;
         }
 
+        /* ===== Remove the dark box around the radio chips ===== */
+        div[class*="st-key-map_layer_selector"] > div,
+        div[class*="st-key-map_layer_selector"] > div > div,
+        div[class*="st-key-map_layer_selector"] [role="radiogroup"],
+        div[class*="st-key-map_layer_selector"] [role="radiogroup"] > div,
+        div[data-testid="stRadio"]:has(div.st-key-map_layer_selector),
+        div[data-testid="stRadio"]:has(div.st-key-map_layer_selector) > div {
+            background: transparent !important;
+            background-color: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+
         /* ===== NUCLEAR OPTION: Specify Location Button ===== */
         div[data-testid="stButton"]:has(button[key="open_specify_location"]) button {
             background-color: #1a0a2e !important;
