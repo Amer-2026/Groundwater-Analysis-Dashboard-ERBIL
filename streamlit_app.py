@@ -2890,10 +2890,12 @@ def main():
                                 ):
                                     st.session_state["map_layer_selector"] = layer
                                     st.rerun()
-                        selected_map_layer = st.session_state.get(
-                            "map_layer_selector",
-                            st.session_state.get("applied_map_layer", available_layers[0])
-                        )
+                    selected_map_layer = (
+                        st.session_state.get("map_layer_selector")
+                        or st.session_state.get("applied_map_layer")
+                        or available_layers[0]
+                    )
+                    st.session_state["map_layer_selector"] = selected_map_layer
 
                     # This if statement MUST be aligned with _h_col1, _h_col2, and _h_col3
                     if st.session_state.get("show_location_form", False):
