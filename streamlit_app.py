@@ -2521,6 +2521,7 @@ def main():
         if new_abs != current_abs:
             st.session_state.sel_abs = new_abs
             st.session_state.map_generated = False
+            st.session_state.applied_map_layer = None   # ← add this
             st.rerun()
 
     # --- Column 3: Recharge Dropdown ---
@@ -2545,6 +2546,7 @@ def main():
         if new_rc != current_rc:
             st.session_state.sel_rc = new_rc
             st.session_state.map_generated = False
+            st.session_state.applied_map_layer = None   # ← add this
             st.rerun()
 
     # --- Column 4: Analysis Dropdown (Native Selectbox) ---
@@ -2580,6 +2582,7 @@ def main():
         if new_ana != "climate_header" and new_ana != current_ana:
             st.session_state.sel_ana = new_ana
             st.session_state.map_generated = False
+            st.session_state.applied_map_layer = None   # ← add this
             st.rerun()
 
     # --- START DATE & END DATE ---
