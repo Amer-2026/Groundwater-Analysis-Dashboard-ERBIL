@@ -2855,8 +2855,7 @@ def main():
 
                 # ---- LEFT COLUMN: MAP ----
                 with map_col:
-                   # _h_col1, _h_col2, _h_col3 = st.columns([3.5, 1.5, 1.2])
-                    _h_col1, _h_col2, _h_col3 = st.columns([2.5, 2.3, 1.2])
+                    _h_col1, _h_col2, _h_col3 = st.columns([2.3, 2.5, 1.2])
 
                     with _h_col1:
                         st.markdown(
