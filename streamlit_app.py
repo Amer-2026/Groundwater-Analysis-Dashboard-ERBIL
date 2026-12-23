@@ -2876,7 +2876,7 @@ def main():
                         chip_cols = st.columns(len(available_layers))
                         for i, layer in enumerate(available_layers):
                             with chip_cols[i]:
-                                is_selected = st.session_state.get("map_layer_selector") == layer
+                                is_selected = st.session_state.get("applied_map_layer") == layer
                                 emoji = "🟢" if is_selected else "🔴"
                                 if st.button(
                                     f"{emoji} {t(f'nav_{layer}')}",
@@ -2886,12 +2886,10 @@ def main():
                                 ):
                                     st.session_state["map_layer_selector"] = layer
                                     st.rerun()
-                        selected_map_layer = st.session_state.get("map_layer_selector", available_layers[0])
-
-                    with _h_col3:
-                        if st.button(t("specify_location"), key="open_specify_location", use_container_width=True):
-                            st.session_state.show_location_form = not st.session_state.get("show_location_form", False)
-                            st.rerun()
+                        selected_map_layer = st.session_state.get(
+                            "map_layer_selector",
+                            st.session_state.get("applied_map_layer", available_layers[0])
+                        )
 
                     # This if statement MUST be aligned with _h_col1, _h_col2, and _h_col3
                     if st.session_state.get("show_location_form", False):
