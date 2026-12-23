@@ -2729,7 +2729,10 @@ def main():
     with nav_col7:
         if st.button("🚀 " + t("generate_analysis"), key="top_generate", use_container_width=True, type="primary"):
             st.session_state.map_generated = True
-            
+
+            # Commit the map layer selector to the applied layer
+            st.session_state["applied_map_layer"] = st.session_state.get("map_layer_selector")
+
             # Pick the first active parameter for the map
             if st.session_state.sel_abs != "Off":
                 st.session_state.current_parameter = st.session_state.sel_abs
@@ -2739,10 +2742,10 @@ def main():
                 st.session_state.current_parameter = st.session_state.sel_ana
             else:
                 st.session_state.current_parameter = "abstraction_mm"
-                
+
             st.session_state.current_date = st.session_state.date_range[0].strftime("%Y-%m")
             st.session_state.regional_summary_data = None
-            st.session_state.time_series_data = None  # <--- ADD THIS LINE
+            st.session_state.time_series_data = None
             st.rerun()
 
     # ===== CUSTOM DATE RANGE TIMELINE =====
