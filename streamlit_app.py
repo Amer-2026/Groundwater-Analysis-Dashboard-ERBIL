@@ -2258,7 +2258,7 @@ def main():
             float: right !important;
         }
 
-                /* ===== MAP LAYER CHIPS — dark purple (override default blue/green) ===== */
+        /* ===== MAP LAYER CHIPS — dark purple (override default blue/green) ===== */
         div[class*="st-key-map_layer_chip_"] .stButton > button,
         div[class*="st-key-map_layer_chip_"] .stButton > button[kind="primary"],
         div[class*="st-key-map_layer_chip_"] .stButton > button[kind="secondary"] {
@@ -2848,7 +2848,8 @@ def main():
 
                 # ---- LEFT COLUMN: MAP ----
                 with map_col:
-                    _h_col1, _h_col2, _h_col3 = st.columns([3.5, 1.5, 1.2])
+                   # _h_col1, _h_col2, _h_col3 = st.columns([3.5, 1.5, 1.2])
+                    _h_col1, _h_col2, _h_col3 = st.columns([2.5, 2.3, 1.2])
 
                     with _h_col1:
                         st.markdown(
