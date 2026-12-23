@@ -2977,7 +2977,7 @@ def main():
                     selected_date = datetime.strptime(st.session_state.current_date, "%Y-%m")
                     selected_year_month = selected_date.strftime("%Y_%m")
 
-                    search_param = selected_map_layer
+                    search_param = selected_map_layer or available_layers[0] or "abstraction_mm"
 
                     if search_param == "recharge_mm":
                         search_param = "recharge"  
