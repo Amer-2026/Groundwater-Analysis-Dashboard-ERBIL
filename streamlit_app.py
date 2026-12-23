@@ -2800,7 +2800,7 @@ def main():
                 # ---- LEFT COLUMN: MAP ----
                 with map_col:
                     _h_col1, _h_col2, _h_col3 = st.columns([3.5, 1.5, 1.2])
-                    
+
                     with _h_col1:
                         st.markdown(
                             f"<h3 style='margin:0; padding-top:4px;'>🗺️ {t('interactive_map')}</h3>",
@@ -2814,39 +2814,26 @@ def main():
                         available_layers.append(st.session_state.sel_rc)
                     if st.session_state.sel_ana != "Off":
                         available_layers.append(st.session_state.sel_ana)
-                        
+
                     if not available_layers:
                         available_layers = ["abstraction_mm"]
 
-with _h_col2:
-    sub_col1, sub_col2 = st.columns([1, 1])
-    with sub_col1:
-        # Abstraction radio
-        if any("abstraction" in l for l in available_layers):
-            abs_layer = next(l for l in available_layers if "abstraction" in l)
-            if st.button(
-                t(f"nav_{abs_layer}"),
-                key=f"chip_{abs_layer}",
-                use_container_width=True,
-                type="primary" if st.session_state.get("map_layer_selector") == abs_layer else "secondary"
-            ):
-                st.session_state["map_layer_selector"] = abs_layer
-                st.rerun()
-    with sub_col2:
-        # Recharge radio
-        if any("recharge" in l for l in available_layers):
-            rc_layer = next(l for l in available_layers if "recharge" in l)
-            if st.button(
-                t(f"nav_{rc_layer}"),
-                key=f"chip_{rc_layer}",
-                use_container_width=True,
-                type="primary" if st.session_state.get("map_layer_selector") == rc_layer else "secondary"
-            ):
-                st.session_state["map_layer_selector"] = rc_layer
-                st.rerun()
-    selected_map_layer = st.session_state.get("map_layer_selector", available_layers[0])
-                        
-                            
+                    # --- Build the chip selector (one chip per active layer) ---
+                    with _h_col2:
+                        chip_cols = st.columns(len(available_layers))
+                        for i, layer in enumerate(available_layers):
+                            with chip_cols[i]:
+                                is_selected = st.session_state.get("map_layer_selector") == layer
+                                if st.button(
+                                    t(f"nav_{layer}"),
+                                    key=f"map_layer_chip_{layer}",
+                                    use_container_width=True,
+                                    type="primary" if is_selected else "secondary"
+                                ):
+                                    st.session_state["map_layer_selector"] = layer
+                                    st.rerun()
+                        selected_map_layer = st.session_state.get("map_layer_selector", available_layers[0])
+
                     with _h_col3:
                         if st.button(t("specify_location"), key="open_specify_location", use_container_width=True):
                             st.session_state.show_location_form = not st.session_state.get("show_location_form", False)
