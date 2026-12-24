@@ -2872,7 +2872,8 @@ def main():
                         available_layers.append(st.session_state.sel_ana)
 
                     if not available_layers:
-                        available_layers = ["abstraction_mm"]
+                    # When all dropdowns are Off, still show Abstraction + Recharge chips as red (Off)
+                        available_layers = ["abstraction_mm", "recharge_mm"]
 
                     # --- Build the chip selector (one chip per active layer) ---
                     with _h_col2:
