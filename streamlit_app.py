@@ -2982,32 +2982,28 @@ def main():
                     selected_date = datetime.strptime(st.session_state.current_date, "%Y-%m")
                     selected_year_month = selected_date.strftime("%Y_%m")
 
+                    # ===== Check if ANY layer is active =====
+                    any_layer_on = (
+                        st.session_state.sel_abs != "Off"
+                        or st.session_state.sel_rc != "Off"
+                        or st.session_state.sel_ana != "Off"
+                        or st.session_state.get("applied_map_layer")
+                    )
+
                     search_param = selected_map_layer or available_layers[0] or "abstraction_mm"
 
                     if search_param == "recharge_mm":
-                        search_param = "recharge"  
+                        search_param = "recharge"
                     elif search_param == "aeti":
-                        search_param = "aeti" 
+                        search_param = "aeti"
                     elif search_param == "pet":
                         search_param = "pet"
                     elif search_param == "precip":
                         search_param = "precip"
                     elif search_param == "pwl":
                         search_param = "pwl"
-                    
-                    selected_asset = next(
-                        (
-                            a
-                            for a in assets
-                            if search_param in a and selected_year_month in a
-                        ),
-                        None,
-                    )
-                    
-                    if not selected_asset:
-                        st.error(t("no_data_month"))
-                        return
 
+                    # ===== Build the base map (always) =====
                     center_lat = float(cfg["center_lat"])
                     center_lon = float(cfg["center_lon"])
                     zoom = int(cfg["zoom"])
@@ -3020,54 +3016,60 @@ def main():
                         zoom = 15
 
                     m = create_base_map(center_lat, center_lon, zoom)
-                    ee_image = ee.Image(selected_asset)
 
-                    m = create_base_map(center_lat, center_lon, zoom)
-                    ee_image = ee.Image(selected_asset)
+                    # ===== Raster layer (only if any layer is On) =====
+                    if any_layer_on:
+                        selected_asset = next(
+                            (
+                                a
+                                for a in assets
+                                if search_param in a and selected_year_month in a
+                            ),
+                            None,
+                        )
 
-                    opacity = st.session_state.get("opacity", 0.7)
-                    vis_params = get_vis_params(selected_map_layer, selected_asset)
-                    vis_params["opacity"] = opacity
+                        if selected_asset:
+                            ee_image = ee.Image(selected_asset)
 
-                    # 1. Draw the image layer first
-                    add_ee_layer(
-                        m,
-                        ee_image,
-                        vis_params,
-                        f"{t(selected_map_layer)} {t('layer')}",
-                    )
-                    add_colormap(m, vis_params, selected_map_layer)
+                            opacity = st.session_state.get("opacity", 0.7)
+                            vis_params = get_vis_params(selected_map_layer, selected_asset)
+                            vis_params["opacity"] = opacity
 
-                    # 2. Draw the boundary ON TOP of the image using a simplified GeoJSON
+                            # 1. Draw the image layer first
+                            add_ee_layer(
+                                m,
+                                ee_image,
+                                vis_params,
+                                f"{t(selected_map_layer)} {t('layer')}",
+                            )
+                            add_colormap(m, vis_params, selected_map_layer)
+                        else:
+                            st.warning(t("no_data_month"))
+
+                    # ===== Boundary (always drawn, even when no raster) =====
                     boundary_asset = cfg.get("boundary_asset")
                     if boundary_asset:
                         try:
-                            # Fetch the asset
                             boundary_fc = ee.FeatureCollection(boundary_asset)
-                            
-                            # Simplify the geometry (reduces the number of points by 50m)
-                            # This is CRUCIAL to make Folium render it smoothly!
                             simplified_fc = boundary_fc.map(lambda f: f.simplify(maxError=50))
-                            
-                            # Get the GeoJSON
                             geojson_data = simplified_fc.getInfo()
-                            
-                            # Draw it as a smooth, glowing vector
+
                             folium.GeoJson(
                                 geojson_data,
                                 name="Region Boundary",
                                 style_function=lambda x: {
-                                    "color": "#a8f368",                      # Bright Green
-                                    "weight": 4,                             
-                                    "fillColor": "rgba(168, 243, 104, 0.1)", 
+                                    "color": "#a8f368",
+                                    "weight": 4,
+                                    "fillColor": "rgba(168, 243, 104, 0.1)",
                                     "fillOpacity": 0.1,
-                                    "smoothFactor": 2,           
+                                    "smoothFactor": 2,
                                 }
                             ).add_to(m)
-                            
+
                         except Exception as e:
                             st.warning(f"Could not load boundary: {e}")
 
+                    # ===== Search marker =====
                     if st.session_state.get("search_pending"):
                         folium.Marker(
                             location=[
@@ -3078,7 +3080,7 @@ def main():
                             tooltip="Searched location",
                             icon=folium.Icon(color="red", icon="map-marker", prefix="fa"),
                         ).add_to(m)
-                    
+
                     st.session_state["search_pending"] = False
                     folium.LayerControl().add_to(m)
 
@@ -3146,7 +3148,7 @@ def main():
                                     else:
                                         first = coords[0]
                                     st.session_state.last_clicked = {"lat": first[1], "lng": first[0]}
-                                    
+
                     # ==========================================
                     # TIME SERIES CHART (Moved to Right Side)
                     # ==========================================
