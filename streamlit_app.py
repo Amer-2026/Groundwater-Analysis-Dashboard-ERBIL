@@ -2750,7 +2750,38 @@ def main():
     ranged_months = sorted({"_".join(a.split("_")[-2:]) for a in assets})
     st.session_state.ranged_months_disp = [m.replace("_", "-") for m in ranged_months]
 
-with nav_col7:
+    with nav_col7:
+        if st.button("🚀 " + t("generate_analysis"), key="top_generate", use_container_width=True, type="primary"):
+            st.session_state.map_generated = True
+
+            # === Priority 1: chip clicked → use map_layer_selector ===
+            # === Priority 2: dropdown On → use first active dropdown ===
+            # === Priority 3: none → applied_map_layer = None ===
+            if st.session_state.get("map_layer_selector"):
+                st.session_state["applied_map_layer"] = st.session_state["map_layer_selector"]
+            elif st.session_state.sel_abs != "Off":
+                st.session_state["applied_map_layer"] = st.session_state.sel_abs
+            elif st.session_state.sel_rc != "Off":
+                st.session_state["applied_map_layer"] = st.session_state.sel_rc
+            elif st.session_state.sel_ana != "Off":
+                st.session_state["applied_map_layer"] = st.session_state.sel_ana
+            else:
+                st.session_state["applied_map_layer"] = None
+
+            # Pick the first active parameter for the map
+            if st.session_state.sel_abs != "Off":
+                st.session_state.current_parameter = st.session_state.sel_abs
+            elif st.session_state.sel_rc != "Off":
+                st.session_state.current_parameter = st.session_state.sel_rc
+            elif st.session_state.sel_ana != "Off":
+                st.session_state.current_parameter = st.session_state.sel_ana
+            else:
+                st.session_state.current_parameter = "abstraction_mm"
+
+            st.session_state.current_date = st.session_state.date_range[0].strftime("%Y-%m")
+            st.session_state.regional_summary_data = None
+            st.session_state.time_series_data = None
+            st.rerun()
 
     # ===== CUSTOM DATE RANGE TIMELINE =====
     if st.session_state.get("date_range"):
