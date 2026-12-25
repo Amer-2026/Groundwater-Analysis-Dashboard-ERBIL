@@ -2733,8 +2733,19 @@ def main():
         if st.button("🚀 " + t("generate_analysis"), key="top_generate", use_container_width=True, type="primary"):
             st.session_state.map_generated = True
 
-            # Commit the map layer selector to the applied layer
-            st.session_state["applied_map_layer"] = st.session_state.get("map_layer_selector")
+            # === Priority 1: chip clicked → use map_layer_selector ===
+            # === Priority 2: dropdown On → use first active dropdown ===
+            # === Priority 3: none → applied_map_layer = None ===
+            if st.session_state.get("map_layer_selector"):
+                st.session_state["applied_map_layer"] = st.session_state["map_layer_selector"]
+            elif st.session_state.sel_abs != "Off":
+                st.session_state["applied_map_layer"] = st.session_state.sel_abs
+            elif st.session_state.sel_rc != "Off":
+                st.session_state["applied_map_layer"] = st.session_state.sel_rc
+            elif st.session_state.sel_ana != "Off":
+                st.session_state["applied_map_layer"] = st.session_state.sel_ana
+            else:
+                st.session_state["applied_map_layer"] = None
 
             # Pick the first active parameter for the map
             if st.session_state.sel_abs != "Off":
