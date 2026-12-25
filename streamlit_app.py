@@ -3255,20 +3255,20 @@ def main():
                     if st.session_state.sel_ana != "Off":
                         ana_label = t(f"nav_{st.session_state.sel_ana}")
                         render_stats_for_parameter(st.session_state.sel_ana, ana_label)
-                        
+
                     # ---- Regional Monthly Summary (AUTOMATICALLY OPENS) ----
                     st.markdown(f'<div class="regional-summary-section"><h3>📊 {t("regional_summary")}</h3></div>', unsafe_allow_html=True)
 
                     for param_key in [st.session_state.sel_abs, st.session_state.sel_rc, st.session_state.sel_ana]:
                         if param_key == "Off":
                             continue
-                            
+
                         # Translate the dropdown name to the Earth Engine asset name
                         search_key = param_key
                         if param_key in ["recharge_mm", "recharge_m3"]:
                             search_key = "recharge"
                         elif param_key in ["wsi", "water_balance", "irrigation", "aeti", "pet", "precip", "pwl"]:
-                            search_key = param_key 
+                            search_key = param_key
 
                         # Fetch the data based on the date range
                         if st.session_state.date_range:
@@ -3288,17 +3288,17 @@ def main():
                                 tuple(ranged_assets),
                                 int(cfg.get("native_scale_m", 20)),
                             )
-                            
+
                         if summary:
                             csv_data = to_csv_bytes(summary, value_col="mean")
                             filename = f"{cfg['key']}_{param_key}_regional_summary.csv"
 
                             fig = create_regional_summary_plot(
                                 summary,
-                                param_key, 
+                                param_key,
                                 button_text="📥 Download as CSV",
                             )
-                            
+
                             # Unique key for each chart to prevent Streamlit crashes
                             unique_key = f"regional_chart_{param_key}_{uuid.uuid4().hex[:8]}"
                             st.plotly_chart(fig, use_container_width=True, key=unique_key)
@@ -3308,10 +3308,27 @@ def main():
                         else:
                             st.info(f"No regional summary data available for {param_key}")
 
+                    # ===== If no layer is active, show a placeholder message =====
+                    _any_layer_on = (
+                        st.session_state.sel_abs != "Off"
+                        or st.session_state.sel_rc != "Off"
+                        or st.session_state.sel_ana != "Off"
+                    )
+
+                    if not _any_layer_on:
+                        st.markdown(
+                            '<div style="background-color: #1a0a2e; color: #ffffff; '
+                            'padding: 20px; border-radius: 8px; text-align: center; '
+                            'border: 1px solid #B429F9; font-weight: 600;">'
+                            '📊 Select a layer (Abstraction, Recharge, or Analysis) to view the Regional Monthly Summary'
+                            '</div>',
+                            unsafe_allow_html=True
+                        )
+
             except Exception as e:
                 st.error(f"{t('error_map')}: {str(e)}")
                 st.error(traceback.format_exc())
-                
+
     # ---- Related Resources ----
     st.markdown(f"### {t('related_resources')}")
     st.markdown("<div style='margin-bottom: 15px;'></div>", unsafe_allow_html=True)
