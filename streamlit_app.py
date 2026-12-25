@@ -2307,6 +2307,27 @@ def main():
             box-shadow: 0 0 12px rgba(232, 28, 255, 0.7) !important;
         }
 
+        /* ===== Keep Map Layer chips dark purple even when selected ===== */
+        div[class*="st-key-map_layer_chip_"] .stButton > button[kind="primary"],
+        div[class*="st-key-map_layer_chip_"] .stButton > button[kind="primary"]:hover,
+        div[class*="st-key-map_layer_chip_"] .stButton > button[kind="primary"]:focus,
+        div[class*="st-key-map_layer_chip_"] .stButton > button[kind="primary"]:active {
+            background-color: #1a0a2e !important;
+            background: #1a0a2e !important;
+            color: #ffffff !important;
+            border: 1px solid #B429F9 !important;
+            box-shadow: none !important;
+            transform: none !important;
+        }
+
+        div[class*="st-key-map_layer_chip_"] .stButton > button[kind="primary"] *,
+        div[class*="st-key-map_layer_chip_"] .stButton > button[kind="primary"]:hover * {
+            color: #ffffff !important;
+            fill: #ffffff !important;
+            font-weight: 700 !important;
+            font-size: 14px !important;
+        }
+
     </style>
     """
     
