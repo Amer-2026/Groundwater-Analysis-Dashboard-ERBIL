@@ -3020,7 +3020,13 @@ def main():
                         or st.session_state.get("applied_map_layer")
                     )
 
-                    search_param = selected_map_layer or available_layers[0] or "abstraction_mm"
+                    search_param = (
+                       st.session_state.get("applied_map_layer")
+                       or selected_map_layer
+                       or available_layers[0]
+                       or "abstraction_mm"
+                     )
+                    
 
                     if search_param == "recharge_mm":
                         search_param = "recharge"
