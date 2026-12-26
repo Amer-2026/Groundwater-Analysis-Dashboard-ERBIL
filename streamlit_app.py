@@ -183,6 +183,19 @@ Iraq — Erbil
         "invalid_utm": "Invalid UTM coordinates:",
         "invalid_mgrs": "Invalid MGRS string. Please ensure it includes the Zone, Band, Grid Square, and an even number of digits (e.g., 38SMB4130004000).",
         "could_not_convert": "Could not convert coordinates. Please check your input.",
+        "me_tool": "📊 M&E Water Resources",
+        "me_text": """**Monitoring & Evaluation — Water Resources**
+
+**Monitoring** tracks routine data (water levels, abstraction, storage, functionality, spending).
+**Evaluation** periodically assesses outcomes, equity, and sustainability.
+
+**🏞️ Groundwater** — abstraction vs. recharge, aquifer storage, water quality
+**🌊 Surface Water** — river flow, reservoir levels, water allocation, quality
+**🏗️ Dams** — storage, structural safety, functionality, sedimentation
+
+**Cross-cutting:** equity of access · sustainability over time · financial and operational performance
+
+*Contact the team to contribute M&E data or review the full framework.*""",
     },
     "ar": {
         "page_title": "تحليل المياه الجوفية",
@@ -327,6 +340,19 @@ OpenLandMap (خصائص التربة)، تمت المعالجة في Google Eart
         "invalid_utm": "إحداثيات UTM غير صالحة:",
         "invalid_mgrs": "نص MGRS غير صالح. يرجى التأكد من تضمين المنطقة والنطاق ومربع الشبكة وعدد زوجي من الأرقام (مثال: 38SMB4130004000).",
         "could_not_convert": "تعذر تحويل الإحداثيات. يرجى التحقق من المدخلات.",
+        "me_tool": "📊 الرصد والتقييم للموارد المائية",
+        "me_text": """**الرصد والتقييم — الموارد المائية**
+
+**الرصد** يتابع البيانات الروتينية (مناسيب المياه، السحب، الخزن، الفعالية، الإنفاق).
+**التقييم** يقيّم دورياً النتائج والعدالة والاستدامة.
+
+**🏞️ المياه الجوفية** — السحب مقابل التغذية، خزن الخزان الجوفي، جودة المياه
+**🌊 المياه السطحية** — تصريف الأنهار، مناسيب الخزانات، توزيع المياه، الجودة
+**🏗️ السدود** — الخزن، السلامة الإنشائية، الفعالية، التوضع الرسوبي
+
+**قضايا شاملة:** عدالة الوصول · الاستدامة عبر الزمن · الأداء المالي والتشغيلي
+
+*تواصل مع الفريق للمساهمة ببيانات الرصد والتقييم أو مراجعة الإطار الكامل.*""",
     },
     "ku": {
         "page_title": "شیکردنەوەی ئاوی ژێرزەوی",
@@ -470,6 +496,19 @@ OpenLandMap (خصائص التربة)، تمت المعالجة في Google Eart
         "invalid_utm": "کۆئۆردیناتەکانی UTM نادروستن:",
         "invalid_mgrs": "دەقی MGRS نادروستە. تکایە دڵنیابەرەوە کە ناوچە و پشت و چوارگۆشەی تۆڕ و ژمارەی جووت لەخۆدەگرێت (بۆ نموونە: 38SMB4130004000).",
         "could_not_convert": "نەتوانرا کۆئۆردیناتەکان بگۆڕدرێن. تکایە پشکنینی خانەکان بکە.",
+        "me_tool": "📊 چاودێری و هەڵسەنگاندنی سەرچاوەکانی ئاو",
+        "me_text": """**چاودێری و هەڵسەنگاندن — سەرچاوەکانی ئاو**
+
+**چاودێری** داتای ڕۆتینی دەپشکنێت (ئاستی ئاو، دەرهێنان، خەزن، کارایی، خەرجی).
+**هەڵسەنگاندن** بە شێوەیەکی خولاوە ئەنجام، دادپەروەری و بەردەوامی هەڵدەسەنگێنێت.
+
+**🏞️ ئاوی ژێرزەوی** — دەرهێنان بەرامبەر پڕبوونەوە، خەزنی کۆئاوی، کوالێتی ئاو
+**🌊 ئاوی سەرزەوی** — ڕژانی ڕووبار، ئاستی بەنداو، دابەشکردنی ئاو، کوالێتی
+**🏗️ بەنداوەکان** — خەزن، سەلامەتی پێکهاتەیی، کارایی، نیشتەجێبوونی رسوب
+
+**هێڵە گشتییەکان:** دادپەروەری دەستگەیشتن · بەردەوامی بەدرێژایی کات · کارایی دارایی و کارگێڕی
+
+*پەیوەندی بە تیمەکەوە بکە بۆ بەشداریکردن لە داتای چاودێری و هەڵسەنگاندن یان پێداچوونەوەی چوارچێوەی تەواو.*""",
     },
 }
 
