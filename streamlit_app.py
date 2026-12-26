@@ -2295,12 +2295,12 @@ def main():
         div[class*="st-key-me_wrap"] [data-testid="stPopover"] [data-baseweb="popover"] > div p,
         div[class*="st-key-me_wrap"] [data-testid="stPopover"] [data-baseweb="popover"] > div strong {
             color: #1a0a2e !important;
-            font-size: 15px !important;
+            font-size: 14px !important;
         }
 
         /* ===== Constrain and right-align the footer row ===== */
         div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-about_wrap"]) {
-            max-width: 1050px !important;
+            max-width: 1400px !important;
             margin-right: auto !important;
             margin-left: 0 !important;
             justify-content: flex-end !important;
