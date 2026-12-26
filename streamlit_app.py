@@ -2608,8 +2608,12 @@ def main():
         
         if new_ana != "climate_header" and new_ana != current_ana:
             st.session_state.sel_ana = new_ana
+            # If Analysis is turned ON, turn OFF Abstraction and Recharge
+            if new_ana != "Off":
+                st.session_state.sel_abs = "Off"
+                st.session_state.sel_rc = "Off"
             st.session_state.map_generated = False
-            st.session_state.applied_map_layer = None   # ← add this
+            st.session_state.applied_map_layer = None
             st.rerun()
 
     # --- START DATE & END DATE ---
