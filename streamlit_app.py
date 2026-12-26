@@ -189,9 +189,9 @@ Iraq — Erbil
 **Monitoring** tracks routine data (water levels, abstraction, storage, functionality, spending).
 **Evaluation** periodically assesses outcomes, equity, and sustainability.
 
-**🏞️ Groundwater** — abstraction vs. recharge, aquifer storage, water quality
-**🌊 Surface Water** — river flow, reservoir levels, water allocation, quality
-**🏗️ Dams** — storage, structural safety, functionality, sedimentation
+- 🏞️ **Groundwater** — abstraction vs. recharge, aquifer storage, water quality
+- 🌊 **Surface Water** — river flow, reservoir levels, water allocation, quality
+- 🏗️ **Dams** — storage, structural safety, functionality, sedimentation
 
 **Cross-cutting:** equity of access · sustainability over time · financial and operational performance
 
