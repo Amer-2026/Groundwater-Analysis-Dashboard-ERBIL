@@ -2524,7 +2524,6 @@ def main():
     with nav_col2:
         abs_options = ["Off", "abstraction_mm", "abstraction_m3"]
         
-        # The first item is always red. The others are green.
         abs_labels = [f"🔴 {t('nav_abstraction_mm')} (Off)", f"🟢 {t('nav_abstraction_mm')}", f"🟢 {t('nav_abstraction_m3')}"]
         
         current_abs = st.session_state.get("sel_abs", "abstraction_mm")
@@ -2541,8 +2540,12 @@ def main():
         new_abs = abs_options[abs_labels.index(selected_abs_label)]
         if new_abs != current_abs:
             st.session_state.sel_abs = new_abs
+            # If Abstraction is turned ON, turn OFF Recharge and Analysis
+            if new_abs != "Off":
+                st.session_state.sel_rc = "Off"
+                st.session_state.sel_ana = "Off"
             st.session_state.map_generated = False
-            st.session_state.applied_map_layer = None   # ← add this
+            st.session_state.applied_map_layer = None
             st.rerun()
 
     # --- Column 3: Recharge Dropdown ---
