@@ -2552,7 +2552,6 @@ def main():
     with nav_col3:
         rc_options = ["Off", "recharge_mm", "recharge_m3"]
         
-        # The first item is always red. The others are green.
         rc_labels = [f"🔴 {t('nav_recharge_mm')} (Off)", f"🟢 {t('nav_recharge_mm')}", f"🟢 {t('nav_recharge_m3')}"]
         
         current_rc = st.session_state.get("sel_rc", "Off")
@@ -2569,8 +2568,12 @@ def main():
         new_rc = rc_options[rc_labels.index(selected_rc_label)]
         if new_rc != current_rc:
             st.session_state.sel_rc = new_rc
+            # If Recharge is turned ON, turn OFF Abstraction and Analysis
+            if new_rc != "Off":
+                st.session_state.sel_abs = "Off"
+                st.session_state.sel_ana = "Off"
             st.session_state.map_generated = False
-            st.session_state.applied_map_layer = None   # ← add this
+            st.session_state.applied_map_layer = None
             st.rerun()
 
     # --- Column 4: Analysis Dropdown (Native Selectbox) ---
