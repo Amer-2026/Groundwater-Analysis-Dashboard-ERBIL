@@ -2920,6 +2920,7 @@ def main():
                                     type="primary" if is_selected else "secondary"
                                 ):
                                     st.session_state["map_layer_selector"] = layer
+                                    st.session_state["applied_map_layer"] = layer  # <-- NEW LINE
                                     st.rerun()
                         selected_map_layer = (
                             st.session_state.get("map_layer_selector")
