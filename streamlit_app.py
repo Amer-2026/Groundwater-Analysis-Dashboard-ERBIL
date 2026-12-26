@@ -2241,7 +2241,7 @@ def main():
             height: 42px !important;
             width: 100% !important;
             padding: 0 12px !important;
-            font-size: 15px !important;
+            font-size: 14px !important;
             display: flex !important;
             align-items: center !important;
             justify-content: flex-start !important;
