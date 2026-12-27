@@ -3138,7 +3138,12 @@ def main():
                             st.warning(t("no_data_month"))
 
                     # ===== Boundary (always drawn, even when no raster) =====
-                    boundary_asset = cfg.get("boundary_asset")
+                    # Use the applied region (deferred until Generate Analysis)
+                    applied_region = st.session_state.get("applied_region") or st.session_state.get("selected_location", "erbil_shamamk")
+                    regions_cfg = cfg.get("regions", {})
+                    region_info = regions_cfg.get(applied_region, {})
+                    boundary_asset = region_info.get("boundary_asset", cfg.get("boundary_asset"))
+
                     if boundary_asset:
                         try:
                             boundary_fc = ee.FeatureCollection(boundary_asset)
@@ -3156,6 +3161,26 @@ def main():
                                     "smoothFactor": 2,
                                 }
                             ).add_to(m)
+
+                            # Compute bounding box → zoom the map to fit the region
+                            coords_all = []
+
+                            def _collect_coords(geom):
+                                if isinstance(geom, list):
+                                    if len(geom) == 2 and isinstance(geom[0], (int, float)):
+                                        coords_all.append(geom)
+                                    else:
+                                        for g in geom:
+                                            _collect_coords(g)
+
+                            for feature in geojson_data.get("features", []):
+                                _collect_coords(feature.get("geometry", {}).get("coordinates", []))
+
+                            if coords_all:
+                                lons = [c[0] for c in coords_all]
+                                lats = [c[1] for c in coords_all]
+                                bbox = [[min(lats), min(lons)], [max(lats), max(lons)]]
+                                m.fit_bounds(bbox)
 
                         except Exception as e:
                             st.warning(f"Could not load boundary: {e}")
