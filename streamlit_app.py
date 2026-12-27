@@ -3166,7 +3166,7 @@ def main():
                                 geojson_data,
                                 name="Region Boundary",
                                 style_function=lambda x: {
-                                    "color": "#a8f368",
+                                    "color": "#000000",
                                     "weight": 4,
                                     "fillColor": "rgba(168, 243, 104, 0.1)",
                                     "fillOpacity": 0.1,
