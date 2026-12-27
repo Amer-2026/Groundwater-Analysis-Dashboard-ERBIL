@@ -2868,6 +2868,7 @@ def main():
         "stats_recharge": None,
         "stats_analysis": None,
         "applied_map_layer": None,
+        "applied_region": None,        # ← NEW LINE
     }
     for key, default in defaults.items():
         if key not in st.session_state:
