@@ -2377,27 +2377,6 @@ def main():
             font-size: 14px !important;
         }
 
-        /* ===== Hide the X (clear) button inside the Region selectbox (strong) ===== */
-        div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) button,
-        div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) [role="button"],
-        div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) [data-baseweb="select"] button,
-        div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) [data-baseweb="select"] div[role="button"],
-        div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) svg[aria-label="Clear"],
-        div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) svg[data-testid="stSelectboxClearIcon"],
-        div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) [data-testid="stClearButton"],
-        div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) .st-emotion-cache-1gulkj5,
-        div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) [class*="emotion"]:has(svg) {
-            display: none !important;
-            visibility: hidden !important;
-            opacity: 0 !important;
-            width: 0 !important;
-            height: 0 !important;
-            pointer-events: none !important;
-            margin: 0 !important;
-            padding: 0 !important;
-            border: none !important;
-        }
-
     </style>
     """
     
