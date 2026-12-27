@@ -2377,6 +2377,18 @@ def main():
             font-size: 14px !important;
         }
 
+        /* ===== Hide the X (clear) button inside the Region selectbox ===== */
+        div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) svg[aria-label="Clear"],
+        div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) [data-baseweb="select"] svg[aria-label="Clear"],
+        div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) [data-baseweb="select"] div[role="button"]:not(:last-child) {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+            width: 0 !important;
+            height: 0 !important;
+            pointer-events: none !important;
+        }
+
     </style>
     """
     
