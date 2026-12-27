@@ -5,6 +5,28 @@
     "flag": "🇮🇶",
     "asset_path": "projects/grandwateranalysis-sep2026/assets/GW_Analysis_ERB_9_Sep_2026",
     "boundary_asset": "projects/grandwateranalysis-sep2026/assets/Erbil-Shamamk",
+    "regions": {
+        "erbil_shamamk": {
+            "name_en": "Erbil-Shamamk",
+            "boundary_asset": "projects/grandwateranalysis-sep2026/assets/Erbil-Shamamk"
+        },
+        "duhok": {
+            "name_en": "Duhok",
+            "boundary_asset": "projects/grandwateranalysis-sep2026/assets/Duhok"
+        },
+        "hawler": {
+            "name_en": "Hawler-Erbil",
+            "boundary_asset": "projects/grandwateranalysis-sep2026/assets/Hawler-Erbil"
+        },
+        "sulaimaniy": {
+            "name_en": "Sulaimaniy",
+            "boundary_asset": "projects/grandwateranalysis-sep2026/assets/Sulaimaniy"
+        },
+        "halabja": {
+            "name_en": "Halabja",
+            "boundary_asset": "projects/grandwateranalysis-sep2026/assets/Halabja"
+        }
+    },
     "center_lat": 36.05,
     "center_lon": 43.82,
     "zoom": 10,
