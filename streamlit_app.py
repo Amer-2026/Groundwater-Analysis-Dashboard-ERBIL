@@ -2803,7 +2803,10 @@ def main():
     with nav_col7:
         if st.button("🚀 " + t("generate_analysis"), key="top_generate", use_container_width=True, type="primary"):
             st.session_state.map_generated = True
-            
+
+            # Commit the selected region (deferred to Generate)
+            st.session_state["applied_region"] = st.session_state.get("selected_location", "erbil_shamamk")
+
             # === Priority: dropdowns first, then chip ===
             if st.session_state.sel_abs != "Off":
                 st.session_state["applied_map_layer"] = st.session_state.sel_abs
