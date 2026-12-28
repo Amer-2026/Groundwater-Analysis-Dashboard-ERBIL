@@ -2388,7 +2388,6 @@ def main():
         }
 
         /* ===== Hide ONLY the X icon inside the Region selectbox (keep arrow + text) ===== */
-        div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) button[aria-label="Open"] svg[aria-label="Clear"],
         div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) button[aria-label="Open"] svg[data-testid="stSelectboxClearIcon"],
         div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) [data-testid="stClearButton"],
         div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) .st-emotion-cache-1gulkj5 {
@@ -2401,7 +2400,6 @@ def main():
         } 
         
         /* ===== Fallback — hide the SECOND svg inside the Open button ===== */
-        div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) button[aria-label="Open"] svg:nth-of-type(2) {
             display: none !important;
             visibility: hidden !important;
             opacity: 0 !important;
