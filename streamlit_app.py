@@ -196,6 +196,9 @@ Iraq — Erbil
 **Cross-cutting:** equity of access · sustainability over time · financial and operational performance
 
 *Contact the team to contribute M&E data or review the full framework.*""",
+        "tab_groundwater": "GROUNDWATER",
+        "tab_surface_water": "SURFACE WATER",
+        "tab_dams": "DAMS",
     },
     "ar": {
         "page_title": "تحليل المياه الجوفية",
@@ -353,6 +356,9 @@ OpenLandMap (خصائص التربة)، تمت المعالجة في Google Eart
 **قضايا شاملة:** عدالة الوصول · الاستدامة عبر الزمن · الأداء المالي والتشغيلي
 
 *تواصل مع الفريق للمساهمة ببيانات الرصد والتقييم أو مراجعة الإطار الكامل.*""",
+        "tab_groundwater": "المياه الجوفية",
+        "tab_surface_water": "المياه السطحية",
+        "tab_dams": "السدود",
     },
     "ku": {
         "page_title": "شیکردنەوەی ئاوی ژێرزەوی",
@@ -509,6 +515,9 @@ OpenLandMap (خصائص التربة)، تمت المعالجة في Google Eart
 **هێڵە گشتییەکان:** دادپەروەری دەستگەیشتن · بەردەوامی بەدرێژایی کات · کارایی دارایی و کارگێڕی
 
 *پەیوەندی بە تیمەکەوە بکە بۆ بەشداریکردن لە داتای چاودێری و هەڵسەنگاندن یان پێداچوونەوەی چوارچێوەی تەواو.*""",
+        "tab_groundwater": "ئاوی ژێرزەوی",
+        "tab_surface_water": "ئاوی سەرزەوی",
+        "tab_dams": "بەنداوەکان",
     },
 }
 
