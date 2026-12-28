@@ -1814,23 +1814,33 @@ def main():
             margin-top: 0px !important;
         }
         
-        div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) > div > div * {
+        /* The text inside the box — target everything — dark bold */
+        div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) > div > div *,
+        div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) > div > div span,
+        div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) > div > div div {
             color: #0e1117 !important;
+            -webkit-text-fill-color: #0e1117 !important;
             font-weight: 700 !important;
             font-size: 14px !important;
         }
         
-        div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) input::placeholder {
+        /* The placeholder text — Streamlit renders it inside a span (not an input) */
+        div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) input::placeholder,
+        div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) [data-baseweb="select"] span,
+        div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) [role="combobox"] span {
             color: #0e1117 !important;
+            -webkit-text-fill-color: #0e1117 !important;
             font-weight: 700 !important;
             opacity: 1 !important;
         }
         
+        /* The dropdown arrow — dark */
         div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) > div > div svg {
             fill: #0e1117 !important;
             background-color: transparent !important;
         }
         
+        /* Hover — darker light blue */
         div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) > div > div:hover,
         div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) > div > div:focus,
         div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) > div > div:active {
