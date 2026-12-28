@@ -1207,6 +1207,43 @@ def main():
         initial_sidebar_state="collapsed",
     )
 
+    # ---- Initialize current page in session state ----
+    if "current_page" not in st.session_state:
+        st.session_state.current_page = "groundwater"
+
+    # ---- Tab bar (above the banner) ----
+    tab_col1, tab_col2, tab_col3 = st.columns([1, 1, 1])
+
+    with tab_col1:
+        if st.button(
+            t("tab_groundwater"),
+            key="tab_gw_btn",
+            use_container_width=True,
+            type="primary" if st.session_state.current_page == "groundwater" else "secondary"
+        ):
+            st.session_state.current_page = "groundwater"
+            st.rerun()
+
+    with tab_col2:
+        if st.button(
+            t("tab_surface_water"),
+            key="tab_sw_btn",
+            use_container_width=True,
+            type="primary" if st.session_state.current_page == "surface_water" else "secondary"
+        ):
+            st.session_state.current_page = "surface_water"
+            st.rerun()
+
+    with tab_col3:
+        if st.button(
+            t("tab_dams"),
+            key="tab_dams_btn",
+            use_container_width=True,
+            type="primary" if st.session_state.current_page == "dams" else "secondary"
+        ):
+            st.session_state.current_page = "dams"
+            st.rerun()
+
     # ============================================================
     # ✅ FIX: Initialize Earth Engine FIRST — before any widget that
     # calls get_ee_assets(). Previously this was further down inside
