@@ -2377,11 +2377,11 @@ def main():
             font-size: 14px !important;
         }
 
-        /* ===== Hide the X button inside the Region selectbox (exact selector) ===== */
-        div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) button[aria-label="Open"],
-        div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) button.st-emotion-cache-1v3jgis,
-        div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) .react-aria-ComboBox button,
-        div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) div[role="group"] button {
+        /* ===== Hide ONLY the X icon inside the Region selectbox (keep arrow + text) ===== */
+        div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) button[aria-label="Open"] svg[aria-label="Clear"],
+        div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) button[aria-label="Open"] svg[data-testid="stSelectboxClearIcon"],
+        div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) [data-testid="stClearButton"],
+        div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) .st-emotion-cache-1gulkj5 {
             display: none !important;
             visibility: hidden !important;
             opacity: 0 !important;
