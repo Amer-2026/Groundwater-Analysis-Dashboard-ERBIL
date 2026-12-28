@@ -2377,10 +2377,16 @@ def main():
             font-size: 14px !important;
         }
 
-        /* ===== Hide the X inside the Region selectbox (safe — only the X, not the container) ===== */
-        div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) [data-baseweb="select"] div[role="button"]:not(:has(svg[aria-label="Clear"])) {
-            /* This catches the X wrapper if it's a div[role=button] but not the whole dropdown */
-            display: inline-flex !important;
+        /* ===== Hide ONLY the X icon on Region ===== */
+        div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) [data-baseweb="select"] > div > div:last-child > div[role="button"],
+        div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) [data-baseweb="select"] svg[aria-label="Clear"],
+        div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) [data-baseweb="select"] [data-testid="stClearButton"] {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+            width: 0 !important;
+            height: 0 !important;
+            pointer-events: none !important;
         }
 
     </style>
