@@ -2388,6 +2388,16 @@ def main():
             width: 0 !important;
             height: 0 !important;
             pointer-events: none !important;
+        } 
+        
+        /* ===== Fallback — hide the SECOND svg inside the Open button ===== */
+        div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) button[aria-label="Open"] svg:nth-of-type(2) {
+            display: none !important;
+            visibility: hidden !important;
+            opacity: 0 !important;
+            width: 0 !important;
+            height: 0 !important;
+            pointer-events: none !important;
         }
 
     </style>
