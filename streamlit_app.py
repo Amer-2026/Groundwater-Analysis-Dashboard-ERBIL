@@ -1830,12 +1830,12 @@ def main():
             fill: #ffffff !important;
             background-color: transparent !important;
         }
-        
+
         div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) > div > div:hover,
         div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) > div > div:focus,
         div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) > div > div:active {
-            background-color: #9a22d9 !important; 
-            border-color: #9a22d9 !important;
+            background-color: #004ecc !important; 
+            border-color: #004ecc !important;
         }
         
         /* ===== Fix Expander Text Color ===== */
