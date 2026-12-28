@@ -1803,10 +1803,10 @@ def main():
             border-color: #004ecc !important;
         }
         
-        /* ===== REGION SELECTBOX (Light Blue, Bold) ===== */
+        /* ===== REGION SELECTBOX (dark blue, matching Abstraction/Recharge/Analysis) ===== */
         div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) > div > div {
-            background-color: #cae9ff !important;
-            border: 1px solid #cae9ff !important;
+            background-color: #0d41e1 !important;
+            border: 1px solid #0d41e1 !important;
             border-radius: 8px !important; 
             height: 38px !important;
             min-height: 38px !important;
@@ -1814,38 +1814,38 @@ def main():
             margin-top: 0px !important;
         }
         
-        /* The text inside the box — target everything — dark bold */
+        /* The text inside the box — white bold */
         div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) > div > div *,
         div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) > div > div span,
         div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) > div > div div {
-            color: #0e1117 !important;
-            -webkit-text-fill-color: #0e1117 !important;
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
             font-weight: 700 !important;
             font-size: 14px !important;
         }
         
-        /* The placeholder text — Streamlit renders it inside a span (not an input) */
+        /* The placeholder text */
         div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) input::placeholder,
         div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) [data-baseweb="select"] span,
         div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) [role="combobox"] span {
-            color: #0e1117 !important;
-            -webkit-text-fill-color: #0e1117 !important;
+            color: #ffffff !important;
+            -webkit-text-fill-color: #ffffff !important;
             font-weight: 700 !important;
             opacity: 1 !important;
         }
         
-        /* The dropdown arrow — dark */
+        /* The dropdown arrow — white */
         div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) > div > div svg {
-            fill: #0e1117 !important;
+            fill: #ffffff !important;
             background-color: transparent !important;
         }
         
-        /* Hover — darker light blue */
+        /* Hover — darker blue */
         div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) > div > div:hover,
         div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) > div > div:focus,
         div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) > div > div:active {
-            background-color: #a8d8f0 !important; 
-            border-color: #a8d8f0 !important;
+            background-color: #004ecc !important; 
+            border-color: #004ecc !important;
         }
         
         /* ===== Fix Expander Text Color ===== */
