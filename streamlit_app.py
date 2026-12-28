@@ -2582,11 +2582,24 @@ def main():
             f"    {t('city_halabja')}": "halabja"
         }
 
+        # Determine current index from selected_location
+        current_loc_map = {
+            "erbil_shamamk": f"    {t('city_erbil')}",
+            "duhok": f"    {t('city_duhok')}",
+            "hawler": f"    {t('city_hawler')}",
+            "sulaimaniy": f"    {t('city_sulaimaniy')}",
+            "halabja": f"    {t('city_halabja')}",
+        }
+        current_loc_label = current_loc_map.get(
+            st.session_state.selected_location,
+            f"    {t('city_erbil')}"
+        )
+        current_idx = loc_labels.index(current_loc_label) if current_loc_label in loc_labels else 1
+
         selected_label = st.selectbox(
             "Region",
             options=loc_labels,
-            index=None,
-            placeholder=f"📍 {t('nav_region')}",
+            index=current_idx,
             key="region_selector",
             label_visibility="collapsed"
         )
