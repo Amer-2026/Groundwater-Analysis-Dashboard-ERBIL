@@ -1803,10 +1803,10 @@ def main():
             border-color: #004ecc !important;
         }
         
-        /* ===== REGION SELECTBOX (Purple & Bold) ===== */
+        /* ===== REGION SELECTBOX (Light Blue, Bold) ===== */
         div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) > div > div {
-            background-color: #0d41e1 !important;
-            border: 1px solid #0d41e1 !important;
+            background-color: #cae9ff !important;
+            border: 1px solid #cae9ff !important;
             border-radius: 8px !important; 
             height: 38px !important;
             min-height: 38px !important;
@@ -1815,19 +1815,19 @@ def main():
         }
         
         div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) > div > div * {
-            color: #ffffff !important;
+            color: #0e1117 !important;
             font-weight: 700 !important;
             font-size: 14px !important;
         }
         
         div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) input::placeholder {
-            color: #ffffff !important;
+            color: #0e1117 !important;
             font-weight: 700 !important;
             opacity: 1 !important;
         }
         
         div[data-testid="stSelectbox"]:has(input[aria-label="Region"]) > div > div svg {
-            fill: #ffffff !important;
+            fill: #0e1117 !important;
             background-color: transparent !important;
         }
         
