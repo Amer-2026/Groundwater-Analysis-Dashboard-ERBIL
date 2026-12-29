@@ -3,8 +3,6 @@ import pyproj
 import mgrs
 import uuid
 
-from shared.translations import TRANSLATIONS, t
-"""
 import streamlit as st
 
 
