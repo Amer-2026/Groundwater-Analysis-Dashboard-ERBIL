@@ -33,6 +33,7 @@ import uuid
 from shared.translations import TRANSLATIONS, t
 from shared.css import css_content
 from shared.config_loader import APP_DIR, CONFIG_DIR, load_country_configs, country_label
+from shared.ee_setup import initialize_ee, get_ee_assets, parse_asset_date
 
 def get_base64_image(image_path):
     try:
