@@ -486,3 +486,11 @@ OpenLandMap (خصائص التربة)، تمت المعالجة في Google Eart
         "tab_dams": "بەنداوەکان",
     },
 }
+
+def t(key, **kwargs):
+    """Get translated string for the current language"""
+    lang = st.session_state.get("lang", "en")
+    text = TRANSLATIONS.get(lang, TRANSLATIONS["en"]).get(key, key)
+    if kwargs:
+        text = text.format(**kwargs)
+    return text
