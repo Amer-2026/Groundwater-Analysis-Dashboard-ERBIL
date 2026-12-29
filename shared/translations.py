@@ -487,6 +487,7 @@ OpenLandMap (خصائص التربة)، تمت المعالجة في Google Eart
     },
 }
 
+
 def t(key, **kwargs):
     """Get translated string for the current language"""
     lang = st.session_state.get("lang", "en")
