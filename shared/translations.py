@@ -5,7 +5,6 @@ import uuid
 
 import streamlit as st
 
-
 # ==================== Translations ====================
 TRANSLATIONS = {
     "en": {
