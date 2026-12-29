@@ -768,7 +768,6 @@ def main():
         st.error(traceback.format_exc())
         st.stop()
 
-
     
     st.markdown(css_content, unsafe_allow_html=True)
 
