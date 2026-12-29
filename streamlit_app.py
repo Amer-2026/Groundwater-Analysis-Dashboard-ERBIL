@@ -32,6 +32,7 @@ import mgrs
 import uuid
 from shared.translations import TRANSLATIONS, t
 from shared.css import css_content
+from shared.config_loader import APP_DIR, CONFIG_DIR, load_country_configs, country_label
 
 def get_base64_image(image_path):
     try:
