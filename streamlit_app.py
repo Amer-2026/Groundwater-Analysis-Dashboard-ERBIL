@@ -31,6 +31,7 @@ import pyproj
 import mgrs
 import uuid
 from shared.translations import TRANSLATIONS, t
+from shared.css import css_content
 
 def get_base64_image(image_path):
     try:
