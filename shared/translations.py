@@ -1,3 +1,7 @@
+"""
+Shared translations — English, Arabic, Kurdish.
+"""
+import streamlit as st
 
 
 # ==================== Translations ====================
