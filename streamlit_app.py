@@ -50,29 +50,6 @@ def get_base64_image(image_path):
     except FileNotFoundError:
         return ""
 
-
-# ==================== Analysis ====================
-def _collection_with_dates(assets, parameter):
-    """ImageCollection of one parameter with time_start parsed from asset names"""
-    parameter_assets = [a for a in assets if parameter in a]
-    images = ee.ImageCollection.fromImages([ee.Image(a) for a in parameter_assets])
-
-    def add_date(img):
-        parts = ee.String(img.get("system:id")).split("_")
-        year = ee.Number.parse(parts.get(-2))
-        month = ee.Number.parse(parts.get(-1))
-        return img.set("system:time_start", ee.Date.fromYMD(year, month, 1).millis())
-
-    return images.map(add_date).sort("system:time_start")
-
-
-@st.cache_data(ttl=3600)
-def get_time_series_data(point, parameter, assets):
-    """Monthly values of `parameter` at a clicked point. point = [lat, lon]"""
-    ee_geom = ee.Geometry.Point([point[1], point[0]])
-    return _time_series_for_geometry(ee_geom, parameter, assets, scale=30)
-
-
 def create_empty_time_series_plot(parameter, lat, lon):
     """Create an empty time series plot with a message to click on the map"""
     fig = go.Figure()
