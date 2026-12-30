@@ -35,13 +35,13 @@ from shared.css import css_content
 from shared.config_loader import APP_DIR, CONFIG_DIR, load_country_configs, country_label
 from shared.ee_setup import initialize_ee, get_ee_assets, parse_asset_date
 
+
 def get_base64_image(image_path):
     try:
         with open(image_path, "rb") as img_file:
             return base64.b64encode(img_file.read()).decode()
     except FileNotFoundError:
         return ""
-
 
 # ==================== Map helpers ====================
 def create_base_map(center_lat, center_lon, zoom):
