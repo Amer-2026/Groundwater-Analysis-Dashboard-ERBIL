@@ -1233,8 +1233,8 @@ def main():
 
 
                 # ---- Related Resources & Footer ----
-render_related_resources()
-render_footer()
+                render_related_resources()
+                render_footer()
 
 
 if __name__ == "__main__":
