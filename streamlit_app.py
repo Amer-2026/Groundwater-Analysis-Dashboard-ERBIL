@@ -1232,5 +1232,10 @@ def main():
                 st.error(traceback.format_exc())
 
 
+                # ---- Related Resources & Footer ----
+render_related_resources()
+render_footer()
+
+
 if __name__ == "__main__":
     main()
