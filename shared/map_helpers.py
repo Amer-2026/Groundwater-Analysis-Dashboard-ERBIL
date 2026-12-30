@@ -257,3 +257,86 @@ def add_colormap(m, vis_params, parameter):
     </div>
     """
     m.get_root().html.add_child(folium.Element(legend_html))
+    # ==================== Analysis helpers ====================
+def _collection_with_dates(assets, parameter):
+    """ImageCollection of one parameter with time_start parsed from asset names"""
+    parameter_assets = [a for a in assets if parameter in a]
+    images = ee.ImageCollection.fromImages([ee.Image(a) for a in parameter_assets])
+
+    def add_date(img):
+        parts = ee.String(img.get("system:id")).split("_")
+        year = ee.Number.parse(parts.get(-2))
+        month = ee.Number.parse(parts.get(-1))
+        return img.set("system:time_start", ee.Date.fromYMD(year, month, 1).millis())
+
+    return images.map(add_date).sort("system:time_start")
+
+
+def _time_series_for_geometry(ee_geom, parameter, assets, scale=100):
+    """Monthly mean of `parameter` over an arbitrary Earth Engine geometry."""
+    images = _collection_with_dates(assets, parameter)
+
+    def compute_mean(img):
+        return ee.Feature(
+            None,
+            {
+                "date": img.get("system:time_start"),
+                "value": img.reduceRegion(
+                    reducer=ee.Reducer.mean(),
+                    geometry=ee_geom,
+                    scale=scale,
+                    maxPixels=1e9,
+                ).values().get(0),
+            },
+        )
+
+    results = images.map(compute_mean).getInfo()
+    processed = []
+    for feature in results["features"]:
+        props = feature["properties"]
+        if props["value"] is not None:
+            processed.append(
+                {
+                    "date": datetime.fromtimestamp(props["date"] / 1000),
+                    "value": float(props["value"]),
+                }
+            )
+    processed.sort(key=lambda x: x["date"])
+    return processed
+
+
+@st.cache_data(ttl=3600, show_spinner=False)
+def get_regional_summary(parameter, assets, scale):
+    """Mean value of `parameter` over the whole study area, for every month"""
+    images = _collection_with_dates(assets, parameter)
+
+    def region_mean(img):
+        mean = img.reduceRegion(
+            reducer=ee.Reducer.mean(),
+            geometry=img.geometry(),
+            scale=1000,
+            maxPixels=1e12,
+            bestEffort=True
+        ).values().get(0)
+        return ee.Feature(None, {"date": img.get("system:time_start"), "mean": mean})
+
+    results = images.map(region_mean).getInfo()
+    rows = []
+    for feature in results["features"]:
+        props = feature["properties"]
+        if props.get("mean") is not None:
+            rows.append(
+                {
+                    "date": datetime.fromtimestamp(props["date"] / 1000),
+                    "mean": float(props["mean"]),
+                }
+            )
+    rows.sort(key=lambda x: x["date"])
+    return rows
+
+
+@st.cache_data(ttl=3600)
+def get_time_series_data(point, parameter, assets):
+    """Monthly values of `parameter` at a clicked point. point = [lat, lon]"""
+    ee_geom = ee.Geometry.Point([point[1], point[0]])
+    return _time_series_for_geometry(ee_geom, parameter, assets, scale=30)
