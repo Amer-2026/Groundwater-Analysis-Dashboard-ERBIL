@@ -295,9 +295,9 @@ def main():
         render_groundwater_page(cfg, _assets)
 
 
-            # ---- Related Resources & Footer ----
-            render_related_resources()
-            render_footer()
+    # ---- Related Resources & Footer ----
+    render_related_resources()
+    render_footer()
 
 
 if __name__ == "__main__":
