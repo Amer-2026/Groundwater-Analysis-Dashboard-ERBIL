@@ -2,7 +2,6 @@ import streamlit as st
 
 from shared.translations import t
 
-
 def render_related_resources():
     """Render the Related Resources links."""
     st.markdown("<div style='height: 30px;'></div>", unsafe_allow_html=True)
