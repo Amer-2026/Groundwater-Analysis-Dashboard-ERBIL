@@ -24,12 +24,12 @@ css_content = r'''<style>
 
         /* COSMIC BLOOM BANNER */
         .banner {
-            background: linear-gradient(135deg, #0d41e1 0%, #07c8f9 100%) !important; /* Forced Blue Gradient */
+            background: linear-gradient(135deg, #0d41e1 0%, #07c8f9 100%) !important;
             padding: 1rem 3rem 1rem 3rem;
-            margin: 0 !important;
-            color: #ffffff !important; /* Force white text */
+            margin: 0 0 18px 0 !important;   /* <-- add 18px bottom margin */
+            color: #ffffff !important;
             text-shadow: 0 2px 4px rgba(0,0,0,0.4);
-            box-shadow: 0 4px 30px rgba(13, 65, 225, 0.3); 
+            box-shadow: 0 4px 30px rgba(13, 65, 225, 0.3);
             position: relative;
             overflow: hidden;
             width: 100% !important;
