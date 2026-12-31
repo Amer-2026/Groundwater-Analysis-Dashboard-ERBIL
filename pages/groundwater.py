@@ -1,10 +1,3 @@
-import streamlit as st
-
-
-def render():
-    st.markdown("### 🚧 Groundwater page — coming next step")
-
-
 import ee
 import pandas as pd
 import streamlit as st
