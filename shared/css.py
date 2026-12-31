@@ -1323,4 +1323,9 @@ css_content = r'''<style>
             padding-bottom: 0 !important;
         }
 
+        /* Add space between the Start/End Date buttons row and the timeline bar below */
+        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-btn_start_cal_top"]) {
+            margin-bottom: 14px !important;
+        }
+
 </style>'''
