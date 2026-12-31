@@ -773,11 +773,11 @@ def render(cfg, assets, selected_date_str=None):
                             start_ym = st.session_state.date_range[0].strftime("%Y_%m")
                             end_ym = st.session_state.date_range[1].strftime("%Y_%m")
                             ranged_assets = [
-                                a for a in assets
+                                a for a in assets_filtered
                                 if start_ym <= "_".join(a.split("_")[-2:]) <= end_ym
                             ]
                         else:
-                            ranged_assets = assets
+                            ranged_assets = assets_filtered
 
                         # Get the summary data from GEE
                         with st.spinner(t("computing")):
