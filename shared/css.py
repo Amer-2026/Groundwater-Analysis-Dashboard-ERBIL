@@ -1185,12 +1185,33 @@ css_content = r'''<style>
         } 
         
         /* ===== PAGE TABS (top of page — Groundwater / Surface Water / Dams) ===== */
+        /* Remove default gap + center padding from the row holding the 3 tab columns */
+        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-tab_gw_btn"]) {
+            gap: 0 !important;
+            column-gap: 0 !important;
+            margin-top: 0 !important;
+            margin-bottom: 0 !important;
+            justify-content: flex-start !important;
+            width: fit-content !important;
+        }
+
+        /* Make each column shrink to its button width */
+        div[data-testid="stColumn"]:has(div[class*="st-key-tab_gw_btn"]),
+        div[data-testid="stColumn"]:has(div[class*="st-key-tab_sw_btn"]),
+        div[data-testid="stColumn"]:has(div[class*="st-key-tab_dams_btn"]) {
+            flex: 0 0 auto !important;
+            width: auto !important;
+            min-width: 0 !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+
         div[class*="st-key-tab_gw_btn"] .stButton,
         div[class*="st-key-tab_sw_btn"] .stButton,
         div[class*="st-key-tab_dams_btn"] .stButton {
             display: flex !important;
-            justify-content: flex-start !important;   /* <-- align left, flush with banner */
-            width: 100% !important;
+            justify-content: flex-start !important;
+            width: auto !important;
         }
 
         div[class*="st-key-tab_gw_btn"] .stButton > button,
@@ -1215,12 +1236,29 @@ css_content = r'''<style>
             letter-spacing: 0.5px !important;
             text-transform: uppercase !important;
         }
-        
-        /* Remove gap between the three tab buttons + zero space to banner */
-        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-tab_gw_btn"]) {
-            gap: 0 !important;
-            margin-bottom: 0 !important;
-            justify-content: flex-start !important;   /* <-- keeps all 3 on the left */
+
+        div[class*="st-key-tab_gw_btn"] .stButton > button[kind="primary"],
+        div[class*="st-key-tab_sw_btn"] .stButton > button[kind="primary"],
+        div[class*="st-key-tab_dams_btn"] .stButton > button[kind="primary"] {
+            background-color: #a8f368 !important;
+            background: #a8f368 !important;
+            color: #1a0a2e !important;
+            border-right: 3px solid #a8f368 !important;
+        }
+
+        div[class*="st-key-tab_gw_btn"] .stButton > button:hover,
+        div[class*="st-key-tab_sw_btn"] .stButton > button:hover,
+        div[class*="st-key-tab_dams_btn"] .stButton > button:hover {
+            background-color: #3d3d3d !important;
+            border-right: 3px solid #a8f368 !important;
+            color: #ffffff !important;
+        }
+
+        div[class*="st-key-tab_gw_btn"] .stButton > button p,
+        div[class*="st-key-tab_sw_btn"] .stButton > button p,
+        div[class*="st-key-tab_dams_btn"] .stButton > button p {
+            font-weight: 700 !important;
+            font-size: 16px !important;
         }
 
 </style>'''
