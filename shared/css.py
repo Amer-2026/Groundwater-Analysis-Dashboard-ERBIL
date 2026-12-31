@@ -1277,39 +1277,35 @@ css_content = r'''<style>
         }
 
         /* ===== Remove ALL top whitespace above the tabs ===== */
-        .stApp > header {
+        header[data-testid="stHeader"],
+        .stApp > header,
+        div[data-testid="stToolbar"] {
             display: none !important;
             height: 0 !important;
             min-height: 0 !important;
             max-height: 0 !important;
         }
 
-        section[data-testid="stMain"] > div,
+        section[data-testid="stMain"],
+        section.main,
         div[data-testid="stAppViewContainer"],
-        div[data-testid="stAppViewContainer"] > section,
-        div[data-testid="stAppViewContainer"] > section > div {
+        div[data-testid="stAppViewContainer"] > section {
             padding-top: 0 !important;
             margin-top: 0 !important;
         }
 
-        .main .block-container,
-        div[class*="block-container"],
-        div[data-testid="stAppViewBlockContainer"] {
+        .block-container,
+        div[data-testid="stAppViewBlockContainer"],
+        div[data-testid="stMainBlockContainer"] {
             padding-top: 0 !important;
             margin-top: 0 !important;
         }
 
-        /* First element inside main — no top margin */
-        div[data-testid="stVerticalBlock"] > div:first-child,
-        div[data-testid="stVerticalBlock"] > div:first-child > div:first-child {
-            margin-top: 0 !important;
+        /* Remove the top gap of the very first vertical block in main */
+        section[data-testid="stMain"] > div > div > div[data-testid="stVerticalBlock"] {
             padding-top: 0 !important;
-        }
-
-        /* Make the tab row itself sit flush at the top */
-        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-tab_gw_btn"]) {
             margin-top: 0 !important;
-            padding-top: 0 !important;
+            gap: 0 !important;
         }
 
 </style>'''
