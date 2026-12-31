@@ -47,6 +47,7 @@ from shared.charts import (
     create_regional_summary_plot,
 )
 from shared.footer import render_related_resources, render_footer
+from pages.groundwater import render as render_groundwater_page
 
 
 
