@@ -315,6 +315,99 @@ def render(cfg, assets, selected_date_str=None):
             with col8: st.metric(t('maximum'), "—")
             with col9: st.metric(t('mean'), "—")
         else:
-            # ==== (The rest of the generated map/stats/charts content) ====
-            # For now, placeholder — we will fill this in Step 1B next.
-            st.success("Groundwater page skeleton is live — map/stats/charts to be moved next.")
+            try:
+                with st.container(key="map_stats_row"):
+                    map_col, stats_col = st.columns([1, 1])
+
+                # ---- LEFT COLUMN: MAP ----
+                with map_col:
+                    _h_col1, _h_col2, _h_col3 = st.columns([2.3, 2.5, 1.2])
+
+                    with _h_col1:
+                        st.markdown(
+                            f"<h3 style='margin:0; padding-top:4px;'>🗺️ {t('interactive_map')}</h3>",
+                            unsafe_allow_html=True,
+                        )
+
+                    available_layers = []
+                    if st.session_state.sel_abs != "Off":
+                        available_layers.append(st.session_state.sel_abs)
+                    if st.session_state.sel_rc != "Off":
+                        available_layers.append(st.session_state.sel_rc)
+                    if st.session_state.sel_ana != "Off":
+                        available_layers.append(st.session_state.sel_ana)
+
+                    if not available_layers:
+                        available_layers = ["abstraction_mm", "recharge_mm"]
+
+                    with _h_col2:
+                        chip_cols = st.columns(len(available_layers))
+                        for i, layer in enumerate(available_layers):
+                            with chip_cols[i]:
+                                is_selected = st.session_state.get("applied_map_layer") == layer
+                                emoji = "🟢" if is_selected else "🔴"
+                                if st.button(
+                                    f"{emoji} {t(f'nav_{layer}')}",
+                                    key=f"map_layer_chip_{layer}",
+                                    use_container_width=True,
+                                    type="primary" if is_selected else "secondary"
+                                ):
+                                    st.session_state["map_layer_selector"] = layer
+                                    st.session_state["applied_map_layer"] = layer
+                                    st.rerun()
+                        selected_map_layer = (
+                            st.session_state.get("map_layer_selector")
+                            or st.session_state.get("applied_map_layer")
+                            or available_layers[0]
+                        )
+                        st.session_state["map_layer_selector"] = selected_map_layer
+
+                    with _h_col3:
+                        if st.button(t("specify_location"), key="open_specify_location", use_container_width=True):
+                            st.session_state.show_location_form = not st.session_state.get("show_location_form", False)
+                            st.rerun()
+
+                    if st.session_state.get("show_location_form", False):
+                        with st.container(key="location_form_wrap"):
+                            st.markdown(f"### {t('specify_location')}")
+                            st.markdown("*(coordinate form — will be fully restored in Step 1C)*")
+
+                    selected_date = datetime.strptime(st.session_state.current_date, "%Y-%m")
+                    selected_year_month = selected_date.strftime("%Y_%m")
+
+                    any_layer_on = (
+                        st.session_state.sel_abs != "Off"
+                        or st.session_state.sel_rc != "Off"
+                        or st.session_state.sel_ana != "Off"
+                        or st.session_state.get("applied_map_layer")
+                    )
+
+                    search_param = (
+                        st.session_state.get("applied_map_layer")
+                        or selected_map_layer
+                        or available_layers[0]
+                        or "abstraction_mm"
+                    )
+
+                    center_lat = float(cfg["center_lat"])
+                    center_lon = float(cfg["center_lon"])
+                    zoom = int(cfg["zoom"])
+
+                    m = create_base_map(center_lat, center_lon, zoom)
+
+                    if any_layer_on:
+                        selected_asset = next(
+                            (a for a in assets_filtered if search_param in a and selected_year_month in a),
+                            None,
+                        )
+                        if selected_asset:
+                            ee_image = ee.Image(selected_asset)
+                            vis_params = get_vis_params(selected_map_layer, selected_asset)
+                            add_ee_layer(m, ee_image, vis_params, f"{t(selected_map_layer)} {t('layer')}")
+                            add_colormap(m, vis_params, selected_map_layer)
+                        else:
+                            st.warning(t("no_data_month"))
+
+                    st.success("Map + stats will be fully restored in Step 1C — skeleton structure is in place.")
+            except Exception as e:
+                st.error(f"{t('error_map')}: {str(e)}")
