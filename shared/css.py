@@ -1327,5 +1327,13 @@ css_content = r'''<style>
         div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-btn_start_cal_top"]) {
             margin-bottom: 14px !important;
         }
+        
+        /* Add breathing room above the Related Resources heading */
+        div[data-testid="stMarkdownContainer"]:has(h3:contains("Related Resources")),
+        div[data-testid="stMarkdownContainer"]:has(h3:contains("الموارد ذات الصلة")),
+        div[data-testid="stMarkdownContainer"]:has(h3:contains("سەرچاوە پەیوەندیدارەکان")) {
+            margin-top: 25px !important;
+            padding-top: 10px !important;
+        }
 
 </style>'''
