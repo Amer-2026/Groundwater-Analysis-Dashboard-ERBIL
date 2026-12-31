@@ -627,7 +627,7 @@ def render(cfg, assets, selected_date_str=None):
                                     _ts = _time_series_for_geometry(
                                         sel_geom,
                                         st.session_state.current_parameter,
-                                        tuple(assets),
+                                        tuple(assets_filtered),
                                         scale=100,
                                     )
                                     st.session_state.time_series_data = _ts
