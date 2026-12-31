@@ -1215,5 +1215,12 @@ css_content = r'''<style>
             letter-spacing: 0.5px !important;
             text-transform: uppercase !important;
         }
+        
+        /* Remove gap between the three tab buttons + zero space to banner */
+        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-tab_gw_btn"]) {
+            gap: 0 !important;
+            margin-bottom: 0 !important;
+            justify-content: flex-start !important;   /* <-- keeps all 3 on the left */
+        }
 
 </style>'''
