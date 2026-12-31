@@ -1261,4 +1261,19 @@ css_content = r'''<style>
             font-size: 16px !important;
         }
 
+                /* Pull the tabs flush against the top of the banner */
+        div[data-testid="stVerticalBlock"]:has(div[class*="st-key-tab_gw_btn"]) {
+            gap: 0 !important;
+        }
+
+        /* Ensure the banner starts immediately below the tabs */
+        div[class*="st-key-tab_gw_btn"] ~ div .banner,
+        div[data-testid="stVerticalBlock"]:has(div[class*="st-key-tab_gw_btn"]) + div .banner {
+            margin-top: 0 !important;
+        }
+
+        .banner {
+            margin-top: 0 !important;
+        }
+
 </style>'''
