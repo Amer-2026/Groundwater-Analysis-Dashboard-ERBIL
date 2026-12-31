@@ -285,6 +285,11 @@ def main():
             st.rerun()
             
     st.markdown('</div>', unsafe_allow_html=True)
+    
+    # ---- Temporary router test ----
+    if st.session_state.current_page == "groundwater":
+        render_groundwater_page()
+        st.stop()
 
     # ---- Navigation Buttons (6 columns with date range + view month) ----
     st.markdown("---")
