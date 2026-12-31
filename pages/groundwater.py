@@ -706,7 +706,7 @@ def render(cfg, assets, selected_date_str=None):
                         selected_ym = selected_date.strftime("%Y_%m")
                         
                         # Find the specific asset for this parameter and month
-                        asset = next((a for a in assets if search_p in a and selected_ym in a), None)
+                        asset = next((a for a in assets_filtered if search_p in a and selected_ym in a), None)
                         
                         if not asset:
                             st.warning(f"No data for {label_text} this month.")
