@@ -1261,7 +1261,7 @@ css_content = r'''<style>
             font-size: 16px !important;
         }
 
-                /* Pull the tabs flush against the top of the banner */
+        /* Pull the tabs flush against the top of the banner */
         div[data-testid="stVerticalBlock"]:has(div[class*="st-key-tab_gw_btn"]) {
             gap: 0 !important;
         }
@@ -1314,7 +1314,7 @@ css_content = r'''<style>
         /* Keep the tab row visible and flush at the top */
         div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-tab_gw_btn"]) {
             margin-top: 0 !important;
-            padding-top: 0 !important;
+            padding-top: 8px !important;
         }
 
 </style>'''
