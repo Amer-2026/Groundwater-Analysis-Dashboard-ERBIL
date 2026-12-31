@@ -1276,4 +1276,40 @@ css_content = r'''<style>
             margin-top: 0 !important;
         }
 
+        /* ===== Remove ALL top whitespace above the tabs ===== */
+        .stApp > header {
+            display: none !important;
+            height: 0 !important;
+            min-height: 0 !important;
+            max-height: 0 !important;
+        }
+
+        section[data-testid="stMain"] > div,
+        div[data-testid="stAppViewContainer"],
+        div[data-testid="stAppViewContainer"] > section,
+        div[data-testid="stAppViewContainer"] > section > div {
+            padding-top: 0 !important;
+            margin-top: 0 !important;
+        }
+
+        .main .block-container,
+        div[class*="block-container"],
+        div[data-testid="stAppViewBlockContainer"] {
+            padding-top: 0 !important;
+            margin-top: 0 !important;
+        }
+
+        /* First element inside main — no top margin */
+        div[data-testid="stVerticalBlock"] > div:first-child,
+        div[data-testid="stVerticalBlock"] > div:first-child > div:first-child {
+            margin-top: 0 !important;
+            padding-top: 0 !important;
+        }
+
+        /* Make the tab row itself sit flush at the top */
+        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-tab_gw_btn"]) {
+            margin-top: 0 !important;
+            padding-top: 0 !important;
+        }
+
 </style>'''
