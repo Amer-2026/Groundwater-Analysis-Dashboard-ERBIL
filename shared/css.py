@@ -26,7 +26,7 @@ css_content = r'''<style>
         .banner {
             background: linear-gradient(135deg, #0d41e1 0%, #07c8f9 100%) !important;
             padding: 1rem 3rem 1rem 3rem;
-            margin: 0 0 18px 0 !important;   /* <-- add 18px bottom margin */
+            margin: 0 0 40px 0 !important;   /* <-- add 18px bottom margin */
             color: #ffffff !important;
             text-shadow: 0 2px 4px rgba(0,0,0,0.4);
             box-shadow: 0 4px 30px rgba(13, 65, 225, 0.3);
