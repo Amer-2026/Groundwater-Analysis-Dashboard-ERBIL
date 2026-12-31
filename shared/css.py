@@ -1189,7 +1189,7 @@ css_content = r'''<style>
         div[class*="st-key-tab_sw_btn"] .stButton,
         div[class*="st-key-tab_dams_btn"] .stButton {
             display: flex !important;
-            justify-content: center !important;
+            justify-content: flex-start !important;   /* <-- align left, flush with banner */
             width: 100% !important;
         }
 
@@ -1207,44 +1207,13 @@ css_content = r'''<style>
             border-radius: 0 !important;
             height: 42px !important;
             min-height: 42px !important;
-            width: auto !important;          /* <-- stops full-width stretch */
-            min-width: 180px !important;     /* <-- compact width like the red box */
+            width: auto !important;
+            min-width: 180px !important;
             padding: 0 28px !important;
             font-weight: 700 !important;
-            font-size: 16px !important;      /* <-- 16px as requested */
+            font-size: 16px !important;
             letter-spacing: 0.5px !important;
             text-transform: uppercase !important;
-        }
-
-        /* Active tab — lime green */
-        div[class*="st-key-tab_gw_btn"] .stButton > button[kind="primary"],
-        div[class*="st-key-tab_sw_btn"] .stButton > button[kind="primary"],
-        div[class*="st-key-tab_dams_btn"] .stButton > button[kind="primary"] {
-            background-color: #a8f368 !important;
-            background: #a8f368 !important;
-            color: #1a0a2e !important;
-            border-right: 3px solid #a8f368 !important;
-        }
-
-        div[class*="st-key-tab_gw_btn"] .stButton > button:hover,
-        div[class*="st-key-tab_sw_btn"] .stButton > button:hover,
-        div[class*="st-key-tab_dams_btn"] .stButton > button:hover {
-            background-color: #3d3d3d !important;
-            border-right: 3px solid #a8f368 !important;
-            color: #ffffff !important;
-        }
-
-        div[class*="st-key-tab_gw_btn"] .stButton > button p,
-        div[class*="st-key-tab_sw_btn"] .stButton > button p,
-        div[class*="st-key-tab_dams_btn"] .stButton > button p {
-            font-weight: 700 !important;
-            font-size: 16px !important;      /* <-- 16px inside <p> too */
-        }
-
-        /* Remove gap between the three tab buttons + zero space to banner */
-        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-tab_gw_btn"]) {
-            gap: 0 !important;
-            margin-bottom: 0 !important;
         }
 
 </style>'''
