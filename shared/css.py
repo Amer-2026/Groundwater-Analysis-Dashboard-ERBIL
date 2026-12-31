@@ -1184,13 +1184,52 @@ css_content = r'''<style>
             pointer-events: none !important;
         } 
         
-        /* ===== Fallback — hide the SECOND svg inside the Open button ===== */
-            display: none !important;
-            visibility: hidden !important;
-            opacity: 0 !important;
-            width: 0 !important;
-            height: 0 !important;
-            pointer-events: none !important;
+        /* ===== PAGE TABS (top of page — Groundwater / Surface Water / Dams) ===== */
+        div[class*="st-key-tab_gw_btn"] .stButton > button,
+        div[class*="st-key-tab_sw_btn"] .stButton > button,
+        div[class*="st-key-tab_dams_btn"] .stButton > button {
+            background-color: #2d2d2d !important;
+            background: #2d2d2d !important;
+            color: #ffffff !important;
+            border: none !important;
+            border-right: 3px solid #a8f368 !important;
+            border-radius: 0 !important;
+            height: 36px !important;
+            min-height: 36px !important;
+            font-weight: 700 !important;
+            font-size: 11px !important;
+            letter-spacing: 0.5px !important;
+            text-transform: uppercase !important;
+        }
+
+        div[class*="st-key-tab_gw_btn"] .stButton > button[kind="primary"],
+        div[class*="st-key-tab_sw_btn"] .stButton > button[kind="primary"],
+        div[class*="st-key-tab_dams_btn"] .stButton > button[kind="primary"] {
+            background-color: #a8f368 !important;
+            background: #a8f368 !important;
+            color: #1a0a2e !important;
+            border-right: 3px solid #a8f368 !important;
+        }
+
+        div[class*="st-key-tab_gw_btn"] .stButton > button:hover,
+        div[class*="st-key-tab_sw_btn"] .stButton > button:hover,
+        div[class*="st-key-tab_dams_btn"] .stButton > button:hover {
+            background-color: #3d3d3d !important;
+            border-right: 3px solid #a8f368 !important;
+            color: #ffffff !important;
+        }
+
+        div[class*="st-key-tab_gw_btn"] .stButton > button p,
+        div[class*="st-key-tab_sw_btn"] .stButton > button p,
+        div[class*="st-key-tab_dams_btn"] .stButton > button p {
+            font-weight: 700 !important;
+            font-size: 11px !important;
+        }
+
+        /* Remove gap between the three tab buttons + zero space to banner */
+        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-tab_gw_btn"]) {
+            gap: 0 !important;
+            margin-bottom: 0 !important;
         }
 
 </style>'''
