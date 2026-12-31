@@ -286,10 +286,13 @@ def main():
             
     st.markdown('</div>', unsafe_allow_html=True)
     
-    # ---- Temporary router test ----
+    # ---- Page router ----
     if st.session_state.current_page == "groundwater":
-        render_groundwater_page()
-        st.stop()
+        try:
+            _assets = get_ee_assets(cfg["asset_path"])
+        except Exception:
+            _assets = []
+        render_groundwater_page(cfg, _assets)
 
     # ---- Navigation Buttons (6 columns with date range + view month) ----
     st.markdown("---")
