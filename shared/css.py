@@ -1,5 +1,5 @@
 # ---- DARK THEME CSS ----
-css_content = r'''<style>1
+css_content = r'''<style>
 
         .stApp > header button { display: none !important; }
         header button { display: none !important; }
