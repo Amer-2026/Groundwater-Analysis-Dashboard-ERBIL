@@ -1185,23 +1185,38 @@ css_content = r'''<style>
         } 
         
         /* ===== PAGE TABS (top of page — Groundwater / Surface Water / Dams) ===== */
+        div[class*="st-key-tab_gw_btn"] .stButton,
+        div[class*="st-key-tab_sw_btn"] .stButton,
+        div[class*="st-key-tab_dams_btn"] .stButton {
+            display: flex !important;
+            justify-content: center !important;
+            width: 100% !important;
+        }
+
         div[class*="st-key-tab_gw_btn"] .stButton > button,
         div[class*="st-key-tab_sw_btn"] .stButton > button,
-        div[class*="st-key-tab_dams_btn"] .stButton > button {
+        div[class*="st-key-tab_dams_btn"] .stButton > button,
+        div[class*="st-key-tab_gw_btn"] .stButton > button[kind="primary"],
+        div[class*="st-key-tab_sw_btn"] .stButton > button[kind="primary"],
+        div[class*="st-key-tab_dams_btn"] .stButton > button[kind="primary"] {
             background-color: #2d2d2d !important;
             background: #2d2d2d !important;
             color: #ffffff !important;
             border: none !important;
             border-right: 3px solid #a8f368 !important;
             border-radius: 0 !important;
-            height: 36px !important;
-            min-height: 36px !important;
+            height: 42px !important;
+            min-height: 42px !important;
+            width: auto !important;          /* <-- stops full-width stretch */
+            min-width: 180px !important;     /* <-- compact width like the red box */
+            padding: 0 28px !important;
             font-weight: 700 !important;
-            font-size: 11px !important;
+            font-size: 16px !important;      /* <-- 16px as requested */
             letter-spacing: 0.5px !important;
             text-transform: uppercase !important;
         }
 
+        /* Active tab — lime green */
         div[class*="st-key-tab_gw_btn"] .stButton > button[kind="primary"],
         div[class*="st-key-tab_sw_btn"] .stButton > button[kind="primary"],
         div[class*="st-key-tab_dams_btn"] .stButton > button[kind="primary"] {
@@ -1223,7 +1238,7 @@ css_content = r'''<style>
         div[class*="st-key-tab_sw_btn"] .stButton > button p,
         div[class*="st-key-tab_dams_btn"] .stButton > button p {
             font-weight: 700 !important;
-            font-size: 11px !important;
+            font-size: 16px !important;      /* <-- 16px inside <p> too */
         }
 
         /* Remove gap between the three tab buttons + zero space to banner */
