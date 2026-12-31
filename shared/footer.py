@@ -11,7 +11,7 @@ def render_related_resources():
     resources_html = """<div style="display: flex; gap: 15px; flex-wrap: wrap;"> <a href="https://data.apps.fao.org/wapor/?lang=en" target="_blank" class="resource-btn-fao"> 🌍 FAO WaPOR Data Portal </a> <a href="https://www.un-ihe.org/" target="_blank" class="resource-btn-ihe"> 🎓 IHE Delft Institute for Water Education </a> </div>"""
 
     st.markdown(resources_html, unsafe_allow_html=True)
-    st.markdown("<br>", unsafe_allow_html=True)
+    st.markdown("<div style='height: 30px;'></div>", unsafe_allow_html=True)
 
 
 def render_footer():
