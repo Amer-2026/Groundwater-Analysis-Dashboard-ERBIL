@@ -1314,7 +1314,7 @@ css_content = r'''<style>
         /* Keep the tab row visible and flush at the top */
         div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-tab_gw_btn"]) {
             margin-top: 0 !important;
-            padding-top: 8px !important;
+            padding-top: 12px !important;
         }
 
 </style>'''
