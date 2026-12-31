@@ -1338,7 +1338,7 @@ css_content = r'''<style>
 
         /* Add space between the blue divider line and the map header/chips/specify-location row */
         div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-open_specify_location"]) {
-            margin-top: 18px !important;
+            margin-top: 10px !important;
             padding-top: 0 !important;
         }
 
