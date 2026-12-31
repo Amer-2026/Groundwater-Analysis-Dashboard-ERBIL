@@ -1317,4 +1317,10 @@ css_content = r'''<style>
             padding-top: 12px !important;
         }
 
+        /* Add space between the top-right button row (Info/Reset/Download/Language) and the blue divider */
+        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-info_btn"]) {
+            margin-bottom: 18px !important;
+            padding-bottom: 0 !important;
+        }
+
 </style>'''
