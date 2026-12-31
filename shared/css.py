@@ -1286,6 +1286,7 @@ css_content = r'''<style>
             max-height: 0 !important;
         }
 
+        /* Streamlit's main wrapper — kill default top padding */
         section[data-testid="stMain"],
         section.main,
         div[data-testid="stAppViewContainer"],
@@ -1294,18 +1295,26 @@ css_content = r'''<style>
             margin-top: 0 !important;
         }
 
+        /* The block container that actually adds the big top padding */
         .block-container,
         div[data-testid="stAppViewBlockContainer"],
-        div[data-testid="stMainBlockContainer"] {
+        div[data-testid="stMainBlockContainer"],
+        div[class*="stMainBlockContainer"] {
             padding-top: 0 !important;
             margin-top: 0 !important;
         }
 
-        /* Remove the top gap of the very first vertical block in main */
-        section[data-testid="stMain"] > div > div > div[data-testid="stVerticalBlock"] {
+        /* First vertical block inside main — no top gap */
+        section[data-testid="stMain"] > div > div > div[data-testid="stVerticalBlock"],
+        div[data-testid="stMainBlockContainer"] > div > div[data-testid="stVerticalBlock"] {
             padding-top: 0 !important;
             margin-top: 0 !important;
-            gap: 0 !important;
+        }
+
+        /* Keep the tab row visible and flush at the top */
+        div[data-testid="stHorizontalBlock"]:has(div[class*="st-key-tab_gw_btn"]) {
+            margin-top: 0 !important;
+            padding-top: 0 !important;
         }
 
 </style>'''
