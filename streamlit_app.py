@@ -295,6 +295,18 @@ def main():
         except Exception:
             _assets = []
         render_groundwater_page(cfg, _assets)
+    elif st.session_state.current_page == "surface_water":
+        try:
+            _assets = get_ee_assets(cfg["asset_path"])
+        except Exception:
+            _assets = []
+        render_surface_water_page(cfg, _assets)
+    elif st.session_state.current_page == "dams":
+        try:
+            _assets = get_ee_assets(cfg["asset_path"])
+        except Exception:
+            _assets = []
+        render_dams_page(cfg, _assets)
 
 
     # ---- Related Resources & Footer ----
