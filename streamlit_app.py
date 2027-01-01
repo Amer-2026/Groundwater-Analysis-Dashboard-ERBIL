@@ -48,6 +48,8 @@ from shared.charts import (
 )
 from shared.footer import render_related_resources, render_footer
 from pages.groundwater import render as render_groundwater_page
+from pages.surface_water import render as render_surface_water_page
+from pages.dams import render as render_dams_page
 
 
 
