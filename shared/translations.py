@@ -162,14 +162,7 @@ Iraq — Erbil
 
 **Cross-cutting:** equity of access · sustainability over time · financial and operational performance
 
-*Contact the team to contribute M&E data or review the full framework.*""",
-     # ---- Surface Water ----
-     "nav_river_basin": "River / Basin",
-     "nav_all_basins": "All Basins",
-     "basin_greater_zab": "Greater Zab",
-     ...
-     "nav_wqi": "Water Quality Index",
-     "tab_groundwater": "GROUNDWATER",
+        *Contact the team to contribute M&E data or review the full framework.*""",
 
         # ---- Surface Water ----
         "nav_river_basin": "River / Basin",
@@ -204,7 +197,7 @@ Iraq — Erbil
         "nav_salinity_ec": "Salinity / EC",
         "nav_water_temp": "Water Temperature",
         "nav_wqi": "Water Quality Index",
-        
+
         "tab_groundwater": "GROUNDWATER",
         "tab_surface_water": "SURFACE WATER",
         "tab_dams": "DAMS",
@@ -560,11 +553,6 @@ OpenLandMap (خصائص التربة)، تمت المعالجة في Google Eart
 
 *پەیوەندی بە تیمەکەوە بکە بۆ بەشداریکردن لە داتای چاودێری و هەڵسەنگاندن یان پێداچوونەوەی چوارچێوەی تەواو.*""",
         # ---- Surface Water ----
-        "nav_river_basin": "River / Basin",
-        ...
-        "nav_wqi": "Water Quality Index",
-
-        # ---- Surface Water ----
         "nav_river_basin": "ڕووبار / حەوضە",
         "nav_all_basins": "هەموو حەوضەکان",
         "basin_greater_zab": "زابی گەورە",
@@ -597,7 +585,6 @@ OpenLandMap (خصائص التربة)، تمت المعالجة في Google Eart
         "nav_salinity_ec": "شۆڕی / گەیاندنی کارەبا",
         "nav_water_temp": "پلەی گەرمی ئاو",
         "nav_wqi": "پێوەرەی کوالێتی ئاو",
-        "tab_groundwater": "GROUNDWATER",
         "tab_groundwater": "ئاوی ژێرزەوی",
         "tab_surface_water": "ئاوی سەرزەوی",
         "tab_dams": "بەنداوەکان",
