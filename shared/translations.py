@@ -163,6 +163,46 @@ Iraq — Erbil
 **Cross-cutting:** equity of access · sustainability over time · financial and operational performance
 
 *Contact the team to contribute M&E data or review the full framework.*""",
+        # ---- Surface Water ----
+        "nav_river_basin": "River / Basin",
+        ...
+        "nav_wqi": "Water Quality Index",
+        "tab_groundwater": "GROUNDWATER",
+
+        # ---- Surface Water ----
+        "nav_river_basin": "River / Basin",
+        "nav_all_basins": "All Basins",
+        "basin_greater_zab": "Greater Zab",
+        "basin_lesser_zab": "Lesser Zab",
+        "basin_sirwan": "Sirwan-Diyala",
+        "basin_khabur": "Khabur",
+        "basin_local_wadies": "Local Wadies",
+
+        "nav_flow": "Flow & Hydrology",
+        "nav_river_discharge": "River Discharge (m³/s)",
+        "nav_runoff": "Runoff (mm)",
+        "nav_streamflow_anomaly": "Streamflow Anomaly",
+        "nav_baseflow_index": "Baseflow Index",
+
+        "nav_storage": "Storage & Reservoirs",
+        "nav_reservoir_level": "Reservoir Level (m)",
+        "nav_reservoir_storage": "Reservoir Storage (MCM)",
+        "nav_storage_change": "Storage Change",
+        "nav_inflow_outflow": "Inflow / Outflow",
+
+        "floods_btn": "🌊 Floods",
+        "nav_flood_susceptibility": "Flood Susceptibility",
+        "nav_flood_extent": "Flood Extent (km²)",
+        "nav_heavy_rainfall": "Heavy Rainfall Trigger (mm)",
+        "nav_flood_risk_zones": "Flood Risk Zones",
+        "nav_historical_floods": "Historical Flood Events",
+
+        "nav_water_quality": "Water Quality",
+        "nav_turbidity": "Turbidity",
+        "nav_salinity_ec": "Salinity / EC",
+        "nav_water_temp": "Water Temperature",
+        "nav_wqi": "Water Quality Index",
+        
         "tab_groundwater": "GROUNDWATER",
         "tab_surface_water": "SURFACE WATER",
         "tab_dams": "DAMS",
@@ -323,6 +363,45 @@ OpenLandMap (خصائص التربة)، تمت المعالجة في Google Eart
 **قضايا شاملة:** عدالة الوصول · الاستدامة عبر الزمن · الأداء المالي والتشغيلي
 
 *تواصل مع الفريق للمساهمة ببيانات الرصد والتقييم أو مراجعة الإطار الكامل.*""",
+        # ---- Surface Water ----
+        "nav_river_basin": "River / Basin",
+        ...
+        "nav_wqi": "Water Quality Index",
+
+        # ---- Surface Water ----
+        "nav_river_basin": "النهر / الحوض",
+        "nav_all_basins": "جميع الأحواض",
+        "basin_greater_zab": "الزاب الكبير",
+        "basin_lesser_zab": "الزاب الصغير",
+        "basin_sirwan": "سيروان - ديالى",
+        "basin_khabur": "الخابور",
+        "basin_local_wadies": "الأودية المحلية",
+
+        "nav_flow": "التدفق والهيدرولوجيا",
+        "nav_river_discharge": "تصريف النهر (م³/ث)",
+        "nav_runoff": "الجريان السطحي (مم)",
+        "nav_streamflow_anomaly": "شذوذ التدفق",
+        "nav_baseflow_index": "مؤشر التدفق الأساسي",
+
+        "nav_storage": "الخزن والخزانات",
+        "nav_reservoir_level": "مستوى الخزان (م)",
+        "nav_reservoir_storage": "خزن الخزان (مليون م³)",
+        "nav_storage_change": "تغير الخزن",
+        "nav_inflow_outflow": "الداخل / الخارج",
+
+        "floods_btn": "🌊 الفيضانات",
+        "nav_flood_susceptibility": "قابلية الفيضان",
+        "nav_flood_extent": "امتداد الفيضان (كم²)",
+        "nav_heavy_rainfall": "محفز الأمطار الغزيرة (مم)",
+        "nav_flood_risk_zones": "مناطق خطر الفيضان",
+        "nav_historical_floods": "أحداث الفيضانات التاريخية",
+
+        "nav_water_quality": "جودة المياه",
+        "nav_turbidity": "العكارة",
+        "nav_salinity_ec": "الملوحة / التوصيل الكهربائي",
+        "nav_water_temp": "درجة حرارة المياه",
+        "nav_wqi": "مؤشر جودة المياه",
+        "tab_groundwater": "GROUNDWATER",
         "tab_groundwater": "المياه الجوفية",
         "tab_surface_water": "المياه السطحية",
         "tab_dams": "السدود",
@@ -482,6 +561,45 @@ OpenLandMap (خصائص التربة)، تمت المعالجة في Google Eart
 **هێڵە گشتییەکان:** دادپەروەری دەستگەیشتن · بەردەوامی بەدرێژایی کات · کارایی دارایی و کارگێڕی
 
 *پەیوەندی بە تیمەکەوە بکە بۆ بەشداریکردن لە داتای چاودێری و هەڵسەنگاندن یان پێداچوونەوەی چوارچێوەی تەواو.*""",
+        # ---- Surface Water ----
+        "nav_river_basin": "River / Basin",
+        ...
+        "nav_wqi": "Water Quality Index",
+
+        # ---- Surface Water ----
+        "nav_river_basin": "ڕووبار / حەوضە",
+        "nav_all_basins": "هەموو حەوضەکان",
+        "basin_greater_zab": "زابی گەورە",
+        "basin_lesser_zab": "زابی بچووک",
+        "basin_sirwan": "سیروان - دیالە",
+        "basin_khabur": "خابور",
+        "basin_local_wadies": "دۆڵە ناوخۆییەکان",
+
+        "nav_flow": "ڕژان و هیدرۆلۆجیا",
+        "nav_river_discharge": "ڕژانی ڕووبار (م³/چ)",
+        "nav_runoff": "ڕژانی سەرزەوی (مم)",
+        "nav_streamflow_anomaly": "لادانی ڕژان",
+        "nav_baseflow_index": "پێوەرەی ڕژانی بنەڕەتی",
+
+        "nav_storage": "خەزن و بەنداوەکان",
+        "nav_reservoir_level": "ئاستی خەزن (م)",
+        "nav_reservoir_storage": "خەزنی بەنداو (ملیۆن م³)",
+        "nav_storage_change": "گۆڕانی خەزن",
+        "nav_inflow_outflow": "هاتنەژوورەوە / چوونەدەرەوە",
+
+        "floods_btn": "🌊 لافاوەکان",
+        "nav_flood_susceptibility": "ئەگەری لافاو",
+        "nav_flood_extent": "بڵاوبوونەوەی لافاو (كم²)",
+        "nav_heavy_rainfall": "هۆکاری بارانبارینی توند (مم)",
+        "nav_flood_risk_zones": "ناوچەکانی مەترسی لافاو",
+        "nav_historical_floods": "ڕووداوەکانی لافاوی مێژوویی",
+
+        "nav_water_quality": "کوالێتی ئاو",
+        "nav_turbidity": "تێکەڵاوی",
+        "nav_salinity_ec": "شۆڕی / گەیاندنی کارەبا",
+        "nav_water_temp": "پلەی گەرمی ئاو",
+        "nav_wqi": "پێوەرەی کوالێتی ئاو",
+        "tab_groundwater": "GROUNDWATER",
         "tab_groundwater": "ئاوی ژێرزەوی",
         "tab_surface_water": "ئاوی سەرزەوی",
         "tab_dams": "بەنداوەکان",
