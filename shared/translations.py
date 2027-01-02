@@ -163,11 +163,13 @@ Iraq — Erbil
 **Cross-cutting:** equity of access · sustainability over time · financial and operational performance
 
 *Contact the team to contribute M&E data or review the full framework.*""",
-        # ---- Surface Water ----
-        "nav_river_basin": "River / Basin",
-        ...
-        "nav_wqi": "Water Quality Index",
-        "tab_groundwater": "GROUNDWATER",
+     # ---- Surface Water ----
+     "nav_river_basin": "River / Basin",
+     "nav_all_basins": "All Basins",
+     "basin_greater_zab": "Greater Zab",
+     ...
+     "nav_wqi": "Water Quality Index",
+     "tab_groundwater": "GROUNDWATER",
 
         # ---- Surface Water ----
         "nav_river_basin": "River / Basin",
@@ -363,10 +365,6 @@ OpenLandMap (خصائص التربة)، تمت المعالجة في Google Eart
 **قضايا شاملة:** عدالة الوصول · الاستدامة عبر الزمن · الأداء المالي والتشغيلي
 
 *تواصل مع الفريق للمساهمة ببيانات الرصد والتقييم أو مراجعة الإطار الكامل.*""",
-        # ---- Surface Water ----
-        "nav_river_basin": "River / Basin",
-        ...
-        "nav_wqi": "Water Quality Index",
 
         # ---- Surface Water ----
         "nav_river_basin": "النهر / الحوض",
