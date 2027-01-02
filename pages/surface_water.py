@@ -27,14 +27,14 @@ def render(cfg, assets, selected_date_str=None):
 
     # ---- Navigation Buttons row ----
     st.markdown("---")
-    nav_col1, nav_col2, nav_col3, nav_col_month, nav_col_range, nav_col6, nav_col7 = st.columns(
-        [1, 1, 1, 1, 1.2, 1.2, 1.1]
+    nav_col1, nav_col2, nav_col3, nav_col4, nav_col5, nav_col6, nav_col_range, nav_col8, nav_col9 = st.columns(
+        [1, 1, 1, 1, 1, 0.8, 1, 1, 1.1]
     )
 
     if "selected_location" not in st.session_state:
         st.session_state.selected_location = "subnational"
 
-    # --- Column 1: Region Dropdown ---
+    # --- Column 1: Region Dropdown (same as Groundwater) ---
     with nav_col1:
         loc_labels = [
             f"▼ {t('nav_subnational')}",
@@ -78,78 +78,124 @@ def render(cfg, assets, selected_date_str=None):
                 st.session_state.selected_location = new_location
                 st.rerun()
 
-    # --- Column 2: Abstraction Dropdown ---
+    # --- Column 2: River / Basin Dropdown ---
     with nav_col2:
-        abs_options = ["Off", "abstraction_mm", "abstraction_m3"]
-        abs_labels = [
-            f"🔴 {t('nav_abstraction_mm')} (Off)",
-            f"🟢 {t('nav_abstraction_mm')}",
-            f"🟢 {t('nav_abstraction_m3')}",
+        basin_options = ["all_basins", "greater_zab", "lesser_zab", "sirwan", "khabur", "local_wadies"]
+        basin_labels = [
+            f"▼ {t('nav_all_basins')}",
+            f"    {t('basin_greater_zab')}",
+            f"    {t('basin_lesser_zab')}",
+            f"    {t('basin_sirwan')}",
+            f"    {t('basin_khabur')}",
+            f"    {t('basin_local_wadies')}",
         ]
-        current_abs = st.session_state.get("sel_abs", "abstraction_mm")
-        current_abs_idx = abs_options.index(current_abs) if current_abs in abs_options else 1
+        current_basin = st.session_state.get("sel_basin", "all_basins")
+        current_basin_idx = basin_options.index(current_basin) if current_basin in basin_options else 0
 
-        selected_abs_label = st.selectbox(
-            "Abstraction", options=abs_labels, index=current_abs_idx,
-            key="abs_selector", label_visibility="collapsed",
+        selected_basin_label = st.selectbox(
+            "River / Basin", options=basin_labels, index=current_basin_idx,
+            key="basin_selector", label_visibility="collapsed",
         )
-        new_abs = abs_options[abs_labels.index(selected_abs_label)]
-        if new_abs != current_abs:
-            st.session_state.sel_abs = new_abs
+        new_basin = basin_options[basin_labels.index(selected_basin_label)]
+        if new_basin != current_basin:
+            st.session_state.sel_basin = new_basin
             st.session_state.map_generated = False
             st.session_state.applied_map_layer = None
             st.rerun()
 
-    # --- Column 3: Recharge Dropdown ---
+    # --- Column 3: Flow & Hydrology Dropdown ---
     with nav_col3:
-        rc_options = ["Off", "recharge_mm", "recharge_m3"]
-        rc_labels = [
-            f"🔴 {t('nav_recharge_mm')} (Off)",
-            f"🟢 {t('nav_recharge_mm')}",
-            f"🟢 {t('nav_recharge_m3')}",
+        flow_options = ["Off", "river_discharge", "runoff", "streamflow_anomaly", "baseflow_index"]
+        flow_labels = [
+            f"🔴 {t('nav_flow')} (Off)",
+            f"🟢 {t('nav_river_discharge')}",
+            f"🟢 {t('nav_runoff')}",
+            f"🟢 {t('nav_streamflow_anomaly')}",
+            f"🟢 {t('nav_baseflow_index')}",
         ]
-        current_rc = st.session_state.get("sel_rc", "Off")
-        current_rc_idx = rc_options.index(current_rc) if current_rc in rc_options else 0
+        current_flow = st.session_state.get("sel_flow", "Off")
+        current_flow_idx = flow_options.index(current_flow) if current_flow in flow_options else 0
 
-        selected_rc_label = st.selectbox(
-            "Recharge", options=rc_labels, index=current_rc_idx,
-            key="rc_selector", label_visibility="collapsed",
+        selected_flow_label = st.selectbox(
+            "Flow & Hydrology", options=flow_labels, index=current_flow_idx,
+            key="flow_selector", label_visibility="collapsed",
         )
-        new_rc = rc_options[rc_labels.index(selected_rc_label)]
-        if new_rc != current_rc:
-            st.session_state.sel_rc = new_rc
+        new_flow = flow_options[flow_labels.index(selected_flow_label)]
+        if new_flow != current_flow:
+            st.session_state.sel_flow = new_flow
             st.session_state.map_generated = False
             st.session_state.applied_map_layer = None
             st.rerun()
 
-    # --- Column 4: Analysis Dropdown ---
-    with nav_col_month:
-        ana_options = ["Off", "wsi", "water_balance", "irrigation", "climate_header", "aeti", "pet", "precip", "pwl"]
-        ana_labels = [
-            f"🔴 {t('nav_analysis')} (Off)",
-            f"🟢 {t('nav_wsi')}",
-            f"🟢 {t('nav_water_balance')}",
-            f"🟢 {t('nav_irrigation')}",
-            f"▼ {t('nav_climate_et')}",
-            f"    🟢 {t('nav_aeti')}",
-            f"    🟢 {t('nav_pet')}",
-            f"    🟢 {t('nav_precip')}",
-            f"    🟢 {t('nav_pwl')}",
+    # --- Column 4: Storage & Reservoirs Dropdown ---
+    with nav_col4:
+        storage_options = ["Off", "reservoir_level", "reservoir_storage", "storage_change", "inflow_outflow"]
+        storage_labels = [
+            f"🔴 {t('nav_storage')} (Off)",
+            f"🟢 {t('nav_reservoir_level')}",
+            f"🟢 {t('nav_reservoir_storage')}",
+            f"🟢 {t('nav_storage_change')}",
+            f"🟢 {t('nav_inflow_outflow')}",
         ]
-        current_ana = st.session_state.get("sel_ana", "Off")
-        current_ana_idx = ana_options.index(current_ana) if current_ana in ana_options else 0
+        current_storage = st.session_state.get("sel_storage", "Off")
+        current_storage_idx = storage_options.index(current_storage) if current_storage in storage_options else 0
 
-        selected_ana_label = st.selectbox(
-            "Analysis", options=ana_labels, index=current_ana_idx,
-            key="analysis_selector", label_visibility="collapsed",
+        selected_storage_label = st.selectbox(
+            "Storage & Reservoirs", options=storage_labels, index=current_storage_idx,
+            key="storage_selector", label_visibility="collapsed",
         )
-        selected_idx = ana_labels.index(selected_ana_label)
-        new_ana = ana_options[selected_idx]
-        if new_ana != "climate_header" and new_ana != current_ana:
-            st.session_state.sel_ana = new_ana
+        new_storage = storage_options[storage_labels.index(selected_storage_label)]
+        if new_storage != current_storage:
+            st.session_state.sel_storage = new_storage
             st.session_state.map_generated = False
             st.session_state.applied_map_layer = None
             st.rerun()
+
+    # --- Column 5: Water Quality Dropdown ---
+    with nav_col5:
+        quality_options = ["Off", "turbidity", "salinity_ec", "water_temp", "wqi"]
+        quality_labels = [
+            f"🔴 {t('nav_water_quality')} (Off)",
+            f"🟢 {t('nav_turbidity')}",
+            f"🟢 {t('nav_salinity_ec')}",
+            f"🟢 {t('nav_water_temp')}",
+            f"🟢 {t('nav_wqi')}",
+        ]
+        current_quality = st.session_state.get("sel_quality", "Off")
+        current_quality_idx = quality_options.index(current_quality) if current_quality in quality_options else 0
+
+        selected_quality_label = st.selectbox(
+            "Water Quality", options=quality_labels, index=current_quality_idx,
+            key="quality_selector", label_visibility="collapsed",
+        )
+        new_quality = quality_options[quality_labels.index(selected_quality_label)]
+        if new_quality != current_quality:
+            st.session_state.sel_quality = new_quality
+            st.session_state.map_generated = False
+            st.session_state.applied_map_layer = None
+            st.rerun()
+
+    # --- Column 6: 🌊 Floods Popover Button ---
+    with nav_col6:
+        with st.popover(t("floods_btn"), use_container_width=True):
+            flood_options = [
+                ("flood_susceptibility", t("nav_flood_susceptibility")),
+                ("flood_extent", t("nav_flood_extent")),
+                ("heavy_rainfall", t("nav_heavy_rainfall")),
+                ("flood_risk_zones", t("nav_flood_risk_zones")),
+                ("historical_floods", t("nav_historical_floods")),
+            ]
+            for f_key, f_label in flood_options:
+                if st.button(f"🌊 {f_label}", key=f"flood_btn_{f_key}", use_container_width=True):
+                    st.session_state.sel_flood = f_key
+                    st.session_state.map_generated = False
+                    st.session_state.applied_map_layer = None
+                    st.rerun()
+            if st.button(f"🔴 {t('nav_analysis')} (Off)", key="flood_btn_off", use_container_width=True):
+                st.session_state.sel_flood = "Off"
+                st.session_state.map_generated = False
+                st.session_state.applied_map_layer = None
+                st.rerun()
 
     # --- START DATE & END DATE ---
     try:
