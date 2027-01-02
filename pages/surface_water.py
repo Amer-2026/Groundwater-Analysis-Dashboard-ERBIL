@@ -215,7 +215,7 @@ def render(cfg, assets, selected_date_str=None):
             st.session_state.active_cal = "start"
             st.rerun()
 
-    with nav_col6:
+    with nav_col8:
         if st.button("📅 End date", key="btn_end_cal_top", use_container_width=True):
             st.session_state.active_cal = "end"
             st.rerun()
@@ -265,30 +265,30 @@ def render(cfg, assets, selected_date_str=None):
     ranged_months = sorted({"_".join(a.split("_")[-2:]) for a in assets_filtered})
     st.session_state.ranged_months_disp = [m.replace("_", "-") for m in ranged_months]
 
-    with nav_col7:
+    with nav_col9:
         if st.button("🚀 " + t("generate_analysis"), key="top_generate", use_container_width=True, type="primary"):
             st.session_state.map_generated = True
             st.session_state["applied_region"] = st.session_state.get("selected_location", "erbil_shamamk")
 
-            if st.session_state.sel_abs != "Off":
-                st.session_state["applied_map_layer"] = st.session_state.sel_abs
-            elif st.session_state.sel_rc != "Off":
-                st.session_state["applied_map_layer"] = st.session_state.sel_rc
-            elif st.session_state.sel_ana != "Off":
-                st.session_state["applied_map_layer"] = st.session_state.sel_ana
+            # Priority: Flow → Storage → Water Quality → Floods → chip
+            if st.session_state.get("sel_flow", "Off") != "Off":
+                st.session_state["applied_map_layer"] = st.session_state.sel_flow
+                st.session_state.current_parameter = st.session_state.sel_flow
+            elif st.session_state.get("sel_storage", "Off") != "Off":
+                st.session_state["applied_map_layer"] = st.session_state.sel_storage
+                st.session_state.current_parameter = st.session_state.sel_storage
+            elif st.session_state.get("sel_quality", "Off") != "Off":
+                st.session_state["applied_map_layer"] = st.session_state.sel_quality
+                st.session_state.current_parameter = st.session_state.sel_quality
+            elif st.session_state.get("sel_flood", "Off") != "Off":
+                st.session_state["applied_map_layer"] = st.session_state.sel_flood
+                st.session_state.current_parameter = st.session_state.sel_flood
             elif st.session_state.get("map_layer_selector"):
                 st.session_state["applied_map_layer"] = st.session_state["map_layer_selector"]
+                st.session_state.current_parameter = st.session_state["map_layer_selector"]
             else:
                 st.session_state["applied_map_layer"] = None
-
-            if st.session_state.sel_abs != "Off":
-                st.session_state.current_parameter = st.session_state.sel_abs
-            elif st.session_state.sel_rc != "Off":
-                st.session_state.current_parameter = st.session_state.sel_rc
-            elif st.session_state.sel_ana != "Off":
-                st.session_state.current_parameter = st.session_state.sel_ana
-            else:
-                st.session_state.current_parameter = "abstraction_mm"
+                st.session_state.current_parameter = "river_discharge"
 
             st.session_state.current_date = st.session_state.date_range[0].strftime("%Y-%m")
             st.session_state.regional_summary_data = None
