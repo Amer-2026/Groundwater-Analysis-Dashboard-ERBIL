@@ -347,21 +347,20 @@ def render(cfg, assets, selected_date_str=None):
 
     # ===== MAIN CONTENT =====
     with st.container():
-        if not st.session_state.map_generated:
             st.markdown(f"### 📊 {t('statistics')}")
-            st.markdown(f"**{t('nav_abstraction_mm')}**")
+            st.markdown(f"**{t('nav_flow')}**")
             col1, col2, col3 = st.columns(3)
             with col1: st.metric(t('minimum'), "—")
             with col2: st.metric(t('maximum'), "—")
             with col3: st.metric(t('mean'), "—")
             st.markdown("<br>", unsafe_allow_html=True)
-            st.markdown(f"**{t('nav_recharge_mm')}**")
+            st.markdown(f"**{t('nav_storage')}**")
             col4, col5, col6 = st.columns(3)
             with col4: st.metric(t('minimum'), "—")
             with col5: st.metric(t('maximum'), "—")
             with col6: st.metric(t('mean'), "—")
             st.markdown("<br>", unsafe_allow_html=True)
-            st.markdown(f"**{t('nav_analysis')}**")
+            st.markdown(f"**{t('nav_water_quality')}**")
             col7, col8, col9 = st.columns(3)
             with col7: st.metric(t('minimum'), "—")
             with col8: st.metric(t('maximum'), "—")
